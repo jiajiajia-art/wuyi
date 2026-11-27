@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>乌衣深院 · 位份晋升</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: { DEFAULT: '#1f1b16', 800: '#2b261f', 600: '#4a4236', 400: '#7a6f5e', 200: '#b9ad97' },
+        paper: { DEFAULT: '#efe5cf', light: '#f6efdf', dark: '#e2d4b6' },
+        zhu: { DEFAULT: '#a8322a', light: '#c4553f' },
+        dai: '#3f5a56',
+        jin: '#a8843f'
+      },
+      fontFamily: {
+        song: ['"Songti SC"', '"STSong"', '"Noto Serif SC"', '"SimSun"', 'serif'],
+        kai: ['"Kaiti SC"', '"STKaiti"', '"KaiTi"', '"Songti SC"', 'serif']
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#15120e] font-song">
+<div class="absolute left-1/2 top-1/2 w-[1280px] h-[720px] origin-center overflow-hidden bg-paper text-ink flex flex-col" id="stage">
+<script>
+(function () {
+  var s = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    s.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_15%,rgba(120,95,60,0.16),transparent_40%),radial-gradient(circle_at_5%_95%,rgba(60,50,40,0.14),transparent_45%)]"></div>
+<header class="relative z-20 shrink-0 h-[58px] px-5 flex items-center gap-4 whitespace-nowrap border-b border-ink/15 bg-paper-light/70">
+<a class="flex items-center gap-2 shrink-0" href="home.html">
+<span class="w-8 h-8 bg-zhu text-paper-light font-kai text-[12px] leading-[12px] grid place-items-center rounded-[3px]">晋<br/>宅</span>
+<span class="font-kai text-[21px] tracking-[0.15em]">乌衣深院</span>
+</a>
+<div class="text-[12px] text-ink-600 leading-tight shrink-0">
+<p><span id="tName"></span> · 女君</p>
+<p><b class="text-ink text-[13px]" id="tDate"></b></p>
+</div>
+<div class="flex items-center gap-2 text-[12px]">
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="主中馈之威"><iconify-icon class="text-zhu" icon="mdi:shield-crown-outline"></iconify-icon>威望<b id="tWei"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="宗族与士林之评"><iconify-icon class="text-dai" icon="mdi:feather"></iconify-icon>贤名<b id="tXian"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="郎君之宠"><iconify-icon class="text-zhu" icon="mdi:heart-outline"></iconify-icon>宠<b id="tChong"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="阿家之意"><iconify-icon class="text-jin" icon="mdi:home-heart"></iconify-icon>阿家<b id="tJia"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="女君私库"><iconify-icon class="text-jin" icon="mdi:treasure-chest-outline"></iconify-icon><b id="tZi"></b>缗</span>
+</div>
+<nav class="ml-auto flex items-center gap-1 text-[14px] shrink-0">
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="mansion.html"><iconify-icon icon="mdi:home-group"></iconify-icon>后宅</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="schedule.html"><iconify-icon icon="mdi:map-marker-path"></iconify-icon>踩点</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="event.html"><iconify-icon icon="mdi:chat-processing-outline"></iconify-icon>宅事</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="roster.html"><iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon>位份册</a>
+<a class="px-3 py-1.5 rounded-[3px] bg-ink text-paper-light flex items-center gap-1" href="promote.html"><iconify-icon icon="mdi:stairs-up"></iconify-icon>晋升</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="chronicle.html"><iconify-icon icon="mdi:script-text-outline"></iconify-icon>纪事</a>
+</nav>
+<div class="relative shrink-0" id="wuyiMenu">
+<button aria-expanded="false" aria-label="打开页面菜单" class="w-9 h-9 grid place-items-center rounded-[3px] border border-ink/30 hover:bg-ink/10" id="wuyiMenuBtn" onclick="wuyiMenuToggle(event)" title="卷目 · 诸页"><iconify-icon class="text-[20px]" icon="mdi:menu"></iconify-icon></button>
+<div class="hidden absolute right-0 top-[calc(100%+10px)] w-[248px] flex-col gap-[2px] p-2 rounded-[4px] bg-paper-light border border-ink/20 shadow-[0_12px_30px_rgba(31,27,22,0.28)] z-50" id="wuyiMenuDrop">
+<p class="px-3 pt-1 pb-2 mb-1 text-[11px] tracking-[0.4em] text-zhu border-b border-dashed border-ink/20">卷 目 · 诸 页</p>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="home.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:book-open-variant"></iconify-icon><span class="flex-1 font-kai text-[16px]">启卷</span><span class="text-[11px] text-ink-400">闺阁 · 说亲 · 于归</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="mansion.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:home-group"></iconify-icon><span class="flex-1 font-kai text-[16px]">后宅</span><span class="text-[11px] text-ink-400">诸院全景</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="schedule.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:map-marker-path"></iconify-icon><span class="flex-1 font-kai text-[16px]">踩点</span><span class="text-[11px] text-ink-400">墨书 · 舆图 · 叙话</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="event.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:chat-processing-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">宅事</span><span class="text-[11px] text-ink-400">处置家事</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="roster.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:book-open-page-variant-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">位份册</span><span class="text-[11px] text-ink-400">人物 · 心结</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="kid.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:baby-face-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">子嗣</span><span class="text-[11px] text-ink-400">教养 · 婚宦 · 生平</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="match.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:ring"></iconify-icon><span class="flex-1 font-kai text-[16px]">婚配</span><span class="text-[11px] text-ink-400">议婚 · 遣媒 · 六礼</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="clans.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:bank-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">世家</span><span class="text-[11px] text-ink-400">诸姓人物 · 交游</span></a>
+<a class="flex items-center gap-2 pl-9 pr-3 py-1.5 rounded-[3px] hover:bg-ink/10 text-[13px]" href="clan.html"><iconify-icon class="text-[16px] text-zhu" icon="mdi:family-tree"></iconify-icon><span class="flex-1 font-kai text-[15px]">世家谱牒</span><span class="text-[11px] text-ink-400">一姓详情 · 姻亲</span></a>
+<a aria-current="page" class="flex items-center gap-2 px-3 py-2 rounded-[3px] bg-ink text-paper-light text-[14px]" href="promote.html"><iconify-icon class="text-[18px]" icon="mdi:stairs-up"></iconify-icon><span class="flex-1 font-kai text-[16px]">晋升</span><span class="text-[11px] text-paper-dark/70">月终议位</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="chronicle.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:script-text-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">纪事</span><span class="text-[11px] text-ink-400">生平 · 子孙谱</span></a>
+</div>
+</div>
+<script>
+    function wuyiMenuToggle(e) {
+      e.stopPropagation();
+      const d = document.getElementById('wuyiMenuDrop');
+      const open = d.classList.contains('hidden');
+      d.classList.toggle('hidden', !open);
+      d.classList.toggle('flex', open);
+      document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    document.addEventListener('click', function (e) {
+      const w = document.getElementById('wuyiMenu');
+      const d = document.getElementById('wuyiMenuDrop');
+      if (w && d && !w.contains(e.target)) {
+        d.classList.add('hidden');
+        d.classList.remove('flex');
+        document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', 'false');
+      }
+    });
+    </script>
+</header>
+<!-- 考课状态条 -->
+<div class="relative z-10 shrink-0 mx-4 mt-3 px-4 py-2.5 rounded-[4px] flex items-center gap-3" id="statusBar"></div>
+<main class="relative z-10 flex-1 min-h-0 flex gap-4 p-4 pt-3">
+<!-- 位份阶梯 -->
+<section class="flex-1 min-w-0 flex flex-col min-h-0">
+<div class="flex items-end gap-3 shrink-0">
+<h2 class="font-kai text-[28px] leading-none">后宅阶序</h2>
+<p class="text-[12px] text-ink-400">择一人，议其升黜</p>
+</div>
+<div class="mt-3 flex-1 min-h-0 overflow-y-auto space-y-1.5 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="ladder"></div>
+</section>
+<!-- 议位 -->
+<section class="flex-[1.35] min-w-0 flex flex-col min-h-0">
+<div class="flex items-end gap-3 shrink-0">
+<h2 class="font-kai text-[28px] leading-none">议位</h2>
+<p class="text-[12px] text-ink-400">荐晋需合礼法、量私库；降黜立威，亦结深怨</p>
+</div>
+<div class="mt-3 flex-1 min-h-0 overflow-y-auto rounded-[4px] bg-paper-light/80 border border-ink/10 p-4 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="detail"></div>
+</section>
+<!-- 记录与礼注 -->
+<aside class="w-[290px] shrink-0 flex flex-col min-h-0 gap-3">
+<div class="flex-1 min-h-0 flex flex-col rounded-[4px] bg-paper-light/80 border border-ink/10">
+<div class="px-3 py-2 border-b border-dashed border-ink/20 flex items-center gap-2"><iconify-icon class="text-jin text-[20px]" icon="mdi:script-text-outline"></iconify-icon><b class="font-kai text-[18px]">升黜簿</b></div>
+<ul class="flex-1 min-h-0 overflow-y-auto p-3 space-y-2 text-[12px] leading-relaxed [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="promoLog"></ul>
+</div>
+<div class="shrink-0 rounded-[4px] bg-ink text-paper-light p-3 text-[12px] leading-relaxed">
+<p class="font-kai text-[16px] text-jin mb-1">礼制注</p>
+<p>媵为女君随嫁之妹侄，身份自来，非由妾晋，故良妾即妾之极位。〔考〕</p>
+<p class="mt-1">婢入妾列，须先由家主放免为良，方可称妾。〔考〕</p>
+<p class="mt-1 text-paper-dark">每至月终考课，女君可议一人升黜；郎君所请之自然升降，另载于旬终录。</p>
+</div>
+</aside>
+</main>
+<!-- 议决结果 -->
+<div class="hidden absolute inset-0 z-40 bg-ink/60 items-center justify-center" id="resultMask">
+<div class="w-[520px] max-h-[86%] flex flex-col rounded-[4px] bg-paper-light border border-ink/20 shadow-2xl overflow-hidden">
+<div class="px-6 py-4 bg-ink text-paper-light flex items-center gap-3">
+<iconify-icon class="text-[24px] text-zhu-light" icon="mdi:seal"></iconify-icon>
+<p class="font-kai text-[22px]" id="resTitle">议决</p>
+<span class="ml-auto text-[13px] opacity-80" id="resDate"></span>
+</div>
+<ul class="flex-1 min-h-0 overflow-y-auto px-6 py-4 space-y-2 text-[14px] leading-relaxed [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="resList"></ul>
+<div class="px-6 py-4 border-t border-dashed border-ink/20 flex items-center justify-end gap-3">
+<button class="px-4 py-2 border border-ink/30 rounded-[3px] text-[14px]" onclick="closeResult()">留在此处</button>
+<a class="px-4 py-2 border border-ink/30 rounded-[3px] text-[14px]" href="roster.html">查位份册</a>
+<a class="px-5 py-2 bg-zhu text-paper-light rounded-[3px] text-[14px]" href="schedule.html">排下一旬</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+/* ===== 共用核心（各页一致） ===== */
+const KEY = 'wuyi_jin_save_v1';
+const CLAN_MIN = { wang: ['王', '琅琊'], xie: ['谢', '陈郡'], yu: ['庾', '颍川'], huan: ['桓', '谯国'], xi: ['郗', '高平'], gu: ['顾', '吴郡'], lu: ['陆', '吴郡'], yu2: ['虞', '会稽'] };
+const RANKS = ['婢', '御婢', '侍妾', '良妾', '媵'];
+const XUN = ['上旬', '中旬', '下旬'];
+function cn(n) {
+  const d = '〇一二三四五六七八九十';
+  if (n <= 10) return d[n];
+  if (n < 20) return '十' + d[n - 10];
+  return d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : '');
+}
+function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+function defaultSave() {
+  return {
+    natal: 'wang', house: 'xie', year: 2, month: 10, xun: 0, turn: 1,
+    me: { xiao: '令则', age: 15, wei: 48, xian: 50, chong: 42, zi: 320, jia: 45 },
+    lord: { name: '谢朗', zi: '玄度', office: '尚书吏部郎', age: 20 },
+    jia: { name: '庾氏', clan: 'yu', age: 45 },
+    people: [
+      { id: 'ying', name: '王蕖', call: '阿蕖', rank: 4, age: 15, role: '媵 · 女君从妹，随嫁而来', origin: '琅琊王氏旁支', chong: 28, yuan: 18, ye: 22, knot: '同为本家之女，阿姊为女君，自己却只得为媵，心有不甘', home: 'dongxiang', status: 'ok' },
+      { id: 'song', name: '宋碧玉', call: '宋氏', rank: 3, age: 20, role: '良妾 · 郎君房中旧人', origin: '丹阳宋氏，寒门良家', chong: 58, yuan: 40, ye: 55, knot: '先于女君侍奉郎君，惟恐新妇入门、嫡子降生后己身无所依', home: 'xiyuan', status: 'ok' },
+      { id: 'tao', name: '桃叶', call: '桃叶', rank: 2, age: 17, role: '侍妾 · 秦淮歌者', origin: '秦淮渡口歌伎，无宗族可依', chong: 66, yuan: 20, ye: 35, knot: '出身伎家，惧色衰爱弛、无所依托', home: 'shuige', status: 'ok' },
+      { id: 'man', name: '阿蛮', call: '阿蛮', rank: 0, age: 16, role: '婢 · 西院使女', origin: '家生婢，籍属谢氏', chong: 8, yuan: 30, ye: 40, knot: '受宋氏役使多年，暗慕郎君', home: 'bishe', status: 'ok' }
+    ],
+    kids: [],
+    flags: {}, done: {}, pending: null, settle: null,
+    log: [{ t: '永和二年十月上旬', x: '新妇入府，女君始主中馈。' }]
+  };
+}
+function saveGame(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+function loadSave() {
+  try {
+    const r = localStorage.getItem(KEY);
+    if (r) {
+      const o = JSON.parse(r);
+      if (!o.v || o.v < 2) { upgradeSave(o); saveGame(o); }
+      return o;
+    }
+  } catch (e) {}
+  const s = upgradeSave(defaultSave());
+  saveGame(s);
+  return s;
+}
+/* ===== 一世传家扩展（各页一致，兼容旧存档） ===== */
+const ERAS = [[345, '永和'], [357, '升平'], [362, '隆和'], [363, '兴宁'], [366, '太和'], [371, '咸安'], [373, '宁康'], [376, '太元'], [397, '隆安'], [402, '元兴'], [405, '义熙'], [419, '元熙'], [420, '永初'], [423, '景平'], [424, '元嘉'], [454, '孝建'], [457, '大明'], [465, '泰始'], [472, '泰豫'], [473, '元徽'], [477, '昇明'], [479, '建元'], [483, '永明']];
+const TRAITS = ['敏慧', '憨直', '温婉', '倔强', '多情', '疏放', '沉静', '好武', '善谋', '孤高'];
+const WAYS = {
+  yan: { n: '严教', d: '督课极严，才学进益快，亲近渐疏' },
+  kuan: { n: '慈养', d: '温言抚育，亲近日深，进益平平' },
+  fang: { n: '任其天性', d: '不加拘束，所长随性情而显' },
+  li: { n: '礼法立身', d: '重仪容德行，日后宜婚宜仕' }
+};
+function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+function eraOf(y) {
+  const ad = 344 + y;
+  let e = ERAS[0];
+  ERAS.forEach(function (x) { if (ad >= x[0]) e = x; });
+  return [e[1], ad - e[0] + 1];
+}
+function yearStr(y) {
+  const e = eraOf(y);
+  return e[0] + (e[1] === 1 ? '元' : (e[1] < 100 ? cn(e[1]) : String(e[1]))) + '年';
+}
+function relName(v) { return v >= 80 ? '世交' : (v >= 60 ? '通好' : (v >= 40 ? '泛泛' : (v >= 20 ? '嫌隙' : '世仇'))); }
+function fillKid(s, k) {
+  if (!k.trait) k.trait = pickOne(TRAITS);
+  if (!k.way) k.way = k.raise === 'me' ? 'li' : pickOne(['yan', 'kuan', 'fang', 'li']);
+  if (k.bond === undefined) k.bond = k.raise === 'me' ? 55 : 30;
+  if (!k.life) k.life = [];
+  if (!k.gen) k.gen = s.gen || 1;
+  if (k.father === undefined) k.father = null;
+  if (k.alive === undefined) k.alive = true;
+  return k;
+}
+function upgradeSave(s) {
+  if (!s || s.v >= 2) return s;
+  s.v = 2;
+  s.gen = s.gen || 1;
+  if (!s.me.age) s.me.age = 23;
+  if (s.lord.alive === undefined) s.lord.alive = true;
+  if (!s.jia.age) s.jia.age = 52;
+  if (s.jia.alive === undefined) s.jia.alive = true;
+  const ages = { ying: 20, song: 27, tao: 21, man: 19 };
+  s.people.forEach(function (p) { if (!p.age) p.age = ages[p.id] || 22; });
+  s.kids.forEach(function (k) { fillKid(s, k); });
+  s.clans = s.clans || {};
+  Object.keys(CLAN_MIN).forEach(function (c) {
+    if (c !== s.house && !s.clans[c]) s.clans[c] = { rel: c === s.natal ? 72 : (c === s.jia.clan ? 60 : 40 + Math.floor(Math.random() * 15)) };
+  });
+  if (!s.chron) s.chron = [{ t: yearStr(s.year), age: s.me.age, x: (s.year > 2 ? '嫁入' + CLAN_MIN[s.house][1] + CLAN_MIN[s.house][0] + '氏已' + cn(s.year - 2) + '载，主中馈。' : '新妇入' + CLAN_MIN[s.house][1] + CLAN_MIN[s.house][0] + '氏，始主中馈。') + '家族纪事自此落笔。', tag: '入府' }];
+  if (!s.asks) s.asks = [];
+  if (!s.favor) s.favor = {};
+  return s;
+}
+function chronAdd(s, x, tag) {
+  if (!s.chron) s.chron = [];
+  s.chron.unshift({ t: yearStr(s.year), age: s.me.age, x: x, tag: tag || '' });
+  if (s.chron.length > 400) s.chron.length = 400;
+}
+function dateStr(s) { return yearStr(s.year) + cn(s.month) + '月' + XUN[s.xun]; }
+function meName(s) { return s.meName || (CLAN_MIN[s.natal][0] + '氏'); }
+function P(s, id) { return s.people.find(function (p) { return p.id === id; }); }
+function addLog(s, x) {
+  s.log.unshift({ t: dateStr(s), x: x });
+  if (s.log.length > 30) s.log.length = 30;
+}
+function renderTop(s) {
+  document.getElementById('tName').textContent = meName(s);
+  document.getElementById('tDate').textContent = dateStr(s) + ' · ' + (s.me.age || 23) + '岁';
+  document.getElementById('tWei').textContent = s.me.wei;
+  document.getElementById('tXian').textContent = s.me.xian;
+  document.getElementById('tChong').textContent = s.me.chong;
+  document.getElementById('tJia').textContent = s.me.jia;
+  document.getElementById('tZi').textContent = s.me.zi;
+}
+/* ===== 共用核心结束 ===== */
+
+const S = loadSave();
+if (!S.promoLog) S.promoLog = [];
+
+const RANK_INFO = [
+  { n: '婢', d: '家生或买入之奴婢，籍属主家', c: 'bg-ink-400' },
+  { n: '御婢', d: '经郎君幸御之婢，身份仍为奴婢〔考〕', c: 'bg-ink-600' },
+  { n: '侍妾', d: '已放免为良，侍奉巾栉', c: 'bg-jin' },
+  { n: '良妾', d: '良家之女纳为妾，妾之极位〔考〕', c: 'bg-zhu' },
+  { n: '媵', d: '女君随嫁之妹侄，位在诸妾之上', c: 'bg-dai' }
+];
+
+function alivePeople() { return S.people.filter(function (p) { return p.status !== 'gone'; }); }
+function initial(p) { return p.name.charAt(p.name.length > 2 ? 0 : p.name.length - 1); }
+
+/* 晋升所需 */
+function reqOf(p) {
+  const m = S.me;
+  if (p.rank >= 4) return { to: null, note: '媵乃随嫁身份，不在妾列升黜之内。' };
+  if (p.rank === 3) return { to: null, note: '良妾已为妾之极位；媵由随嫁而定，不可由妾晋入。〔考〕' };
+  const to = p.rank + 1;
+  const items = [];
+  let cost = 0;
+  if (p.rank === 0) {
+    items.push({ t: '郎君之宠 ≥ 20（已得幸御）', ok: p.chong >= 20 });
+    cost = 20;
+  } else if (p.rank === 1) {
+    items.push({ t: '郎君之宠 ≥ 40', ok: p.chong >= 40 });
+    items.push({ t: '女君威望 ≥ 30（主持放良文书）', ok: m.wei >= 30 });
+    cost = 60;
+  } else {
+    items.push({ t: '郎君之宠 ≥ 60', ok: p.chong >= 60 });
+    items.push({ t: '怨气 < 70', ok: p.yuan < 70 });
+    items.push({ t: '女君威望 ≥ 40', ok: m.wei >= 40 });
+    if (p.origin.indexOf('伎') >= 0 || p.origin.indexOf('婢') >= 0) items.push({ t: '出身微贱，须阿家首肯（阿家 ≥ 50）', ok: m.jia >= 50 });
+    cost = 100;
+  }
+  items.push({ t: '私库 ≥ ' + cost + ' 缗（礼物与文书之费）', ok: m.zi >= cost });
+  const can = items.every(function (x) { return x.ok; });
+  return { to: to, items: items, cost: cost, can: can };
+}
+function canDemote(p) { return p.rank >= 1 && p.rank <= 3 && S.me.wei >= 45; }
+
+/* 郎君属意：宠最盛且达宠爱门槛者 */
+function lordWish() {
+  const th = [20, 40, 60];
+  const c = alivePeople().filter(function (p) { return p.rank <= 2 && p.chong >= th[p.rank]; }).sort(function (a, b) { return b.chong - a.chong; });
+  return c[0] || null;
+}
+function xunLeft() { return 3 - S.xun; }
+
+let sel = (lordWish() || alivePeople().find(function (p) { return p.rank < 4; }) || alivePeople()[0] || {}).id;
+(function () {
+  const q = new URLSearchParams(location.search).get('id');
+  if (q && alivePeople().some(function (p) { return p.id === q; })) sel = q;
+})();
+
+function renderStatus() {
+  const el = document.getElementById('statusBar');
+  const w = lordWish();
+  const wishTxt = w ? '郎君属意 <b class="font-kai text-[15px]">' + w.call + '</b>，盼晋为' + RANKS[w.rank + 1] : '郎君暂无所请';
+  if (S.promoReady) {
+    el.className = 'relative z-10 shrink-0 mx-4 mt-3 px-4 py-2.5 rounded-[4px] flex items-center gap-3 bg-zhu text-paper-light';
+    el.innerHTML = '<iconify-icon icon="mdi:seal-variant" class="text-[24px]"></iconify-icon>' +
+      '<p class="font-kai text-[18px] tracking-[0.15em]">月终考课 · 已开</p>' +
+      '<p class="text-[13px] opacity-90">本月女君可议一人升黜　·　' + wishTxt + '</p>' +
+      '<button onclick="skipMonth()" class="ml-auto px-4 py-1.5 border border-paper-light/60 rounded-[3px] text-[13px] hover:bg-paper-light/10">本月不议</button>';
+  } else {
+    el.className = 'relative z-10 shrink-0 mx-4 mt-3 px-4 py-2.5 rounded-[4px] flex items-center gap-3 bg-ink/5 border border-ink/15';
+    el.innerHTML = '<iconify-icon icon="mdi:timer-sand" class="text-[22px] text-jin"></iconify-icon>' +
+      '<p class="font-kai text-[18px] tracking-[0.15em]">考课未至</p>' +
+      '<p class="text-[13px] text-ink-600">再结 <b class="text-zhu">' + xunLeft() + '</b> 旬至月终，方可议位　·　' + wishTxt + '</p>' +
+      '<a href="schedule.html" class="ml-auto px-4 py-1.5 bg-ink text-paper-light rounded-[3px] text-[13px] flex items-center gap-1"><iconify-icon icon="mdi:calendar-clock"></iconify-icon>去排日程</a>';
+  }
+}
+
+function renderLadder() {
+  const ppl = alivePeople();
+  let html = '<div class="flex items-center gap-3 p-2.5 rounded-[4px] bg-ink text-paper-light">' +
+    '<span class="w-14 shrink-0 font-kai text-[20px] text-center text-jin">女君</span>' +
+    '<span class="w-9 h-9 rounded-full bg-zhu grid place-items-center font-kai text-[16px]">' + CLAN_MIN[S.natal][0] + '</span>' +
+    '<span class="text-[13px]">' + meName(S) + ' · 正室，主中馈</span></div>';
+  for (let r = 4; r >= 0; r--) {
+    const info = RANK_INFO[r];
+    const here = ppl.filter(function (p) { return p.rank === r; });
+    const chips = here.length ? here.map(function (p) {
+      const on = p.id === sel;
+      return '<button onclick="choose(\'' + p.id + '\')" class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full border transition ' + (on ? 'bg-ink text-paper-light border-ink' : 'bg-paper/70 border-ink/20 hover:border-ink/60') + '">' +
+        '<span class="w-7 h-7 rounded-full ' + info.c + ' text-paper-light grid place-items-center font-kai text-[14px]">' + initial(p) + '</span>' +
+        '<span class="text-[13px] font-semibold">' + p.call + '</span>' +
+        (p.status === 'yuan' ? '<span class="text-[10px] px-1 rounded-[2px] bg-zhu text-paper-light">怨</span>' : '') + '</button>';
+    }).join('') : '<span class="text-[12px] text-ink-200">— 虚位 —</span>';
+    html += '<div class="flex items-center gap-3 p-2.5 rounded-[4px] bg-paper-light/80 border border-ink/10">' +
+      '<div class="w-14 shrink-0 text-center"><p class="font-kai text-[19px]">' + info.n + '</p></div>' +
+      '<div class="flex-1 min-w-0"><div class="flex flex-wrap gap-1.5">' + chips + '</div><p class="mt-1 text-[11px] text-ink-400">' + info.d + '</p></div></div>';
+  }
+  document.getElementById('ladder').innerHTML = html;
+}
+
+function bar(label, v, color) {
+  return '<div class="flex items-center gap-2 text-[12px]"><span class="w-8 text-ink-400">' + label + '</span><div class="flex-1 h-2 bg-ink/10 rounded-full overflow-hidden"><div class="h-full ' + color + '" style="width:' + v + '%"></div></div><span class="w-7 text-right">' + v + '</span></div>';
+}
+
+function renderDetail() {
+  const el = document.getElementById('detail');
+  const p = P(S, sel);
+  if (!p) { el.innerHTML = '<p class="text-[13px] text-ink-400">后宅无人可议。</p>'; return; }
+  const info = RANK_INFO[p.rank];
+  const rq = reqOf(p);
+  const w = lordWish();
+  let html = '<div class="flex gap-4">' +
+    '<span class="w-16 h-16 shrink-0 rounded-full ' + info.c + ' text-paper-light grid place-items-center font-kai text-[30px]">' + initial(p) + '</span>' +
+    '<div class="flex-1 min-w-0"><div class="flex items-center gap-2"><b class="font-kai text-[24px]">' + p.name + '</b><span class="text-[12px] text-ink-400">称「' + p.call + '」</span>' +
+    '<span class="text-[12px] px-2 py-[1px] border border-zhu text-zhu rounded-[2px]">' + RANKS[p.rank] + '</span>' +
+    (w && w.id === p.id ? '<span class="text-[11px] px-1.5 py-[1px] bg-zhu text-paper-light rounded-[2px] flex items-center gap-0.5"><iconify-icon icon="mdi:heart"></iconify-icon>郎君属意</span>' : '') + '</div>' +
+    '<p class="text-[12px] text-ink-600 mt-1">' + p.role + '</p><p class="text-[12px] text-ink-400">' + p.origin + '</p></div></div>' +
+    '<div class="mt-3 grid grid-cols-3 gap-3">' + bar('宠爱', p.chong, 'bg-zhu') + bar('怨气', p.yuan, 'bg-ink-600') + bar('野心', p.ye, 'bg-jin') + '</div>' +
+    '<p class="mt-2 text-[12px] text-dai flex items-start gap-1"><iconify-icon icon="mdi:heart-broken-outline" class="mt-[2px]"></iconify-icon>心结：' + p.knot + '</p>';
+
+  // 晋升
+  html += '<div class="mt-4 p-3 rounded-[4px] border border-dashed border-ink/25">';
+  if (!rq.to) {
+    html += '<p class="font-kai text-[17px] flex items-center gap-1"><iconify-icon icon="mdi:stairs-up" class="text-ink-200"></iconify-icon>不可再晋</p><p class="mt-1 text-[12px] text-ink-600">' + rq.note + '</p>';
+  } else {
+    html += '<div class="flex items-center gap-2"><iconify-icon icon="mdi:stairs-up" class="text-zhu text-[20px]"></iconify-icon><b class="font-kai text-[17px]">荐晋为' + RANKS[rq.to] + '</b><span class="ml-auto text-[12px] text-jin">费 ' + rq.cost + ' 缗</span></div>' +
+      '<ul class="mt-2 space-y-1 text-[12px]">' + rq.items.map(function (x) {
+        return '<li class="flex items-center gap-1.5 ' + (x.ok ? 'text-dai' : 'text-zhu') + '"><iconify-icon icon="' + (x.ok ? 'mdi:check-circle-outline' : 'mdi:close-circle-outline') + '"></iconify-icon>' + x.t + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="mt-2 text-[11px] text-ink-400">其人怨-15 野心+8；女君贤名+4；同列诸妾心生嫉妒（怨+6）。' + (w && w.id !== p.id ? '<span class="text-zhu">郎君别有所属，恐不悦（女君宠-2）</span>' : '顺郎君之意（女君宠+3）') + '</p>' +
+      '<button onclick="doPromote()" ' + (S.promoReady && rq.can ? '' : 'disabled') + ' class="mt-3 w-full py-2 bg-zhu text-paper-light rounded-[3px] text-[15px] tracking-[0.2em] hover:bg-zhu-light disabled:opacity-40 disabled:cursor-not-allowed">荐 晋</button>';
+  }
+  html += '</div>';
+
+  // 降黜
+  if (p.rank >= 1 && p.rank <= 3) {
+    const ok = canDemote(p);
+    html += '<div class="mt-3 p-3 rounded-[4px] border border-dashed border-ink/25">' +
+      '<div class="flex items-center gap-2"><iconify-icon icon="mdi:stairs-down" class="text-ink-600 text-[20px]"></iconify-icon><b class="font-kai text-[17px]">降为' + RANKS[p.rank - 1] + '</b></div>' +
+      '<p class="mt-1 text-[12px] flex items-center gap-1.5 ' + (S.me.wei >= 45 ? 'text-dai' : 'text-zhu') + '"><iconify-icon icon="' + (S.me.wei >= 45 ? 'mdi:check-circle-outline' : 'mdi:close-circle-outline') + '"></iconify-icon>女君威望 ≥ 45（以家法正位次）</p>' +
+      '<p class="mt-1 text-[11px] text-ink-400">其人怨+25 野心+10 宠-5；女君威望+4 贤名-4' + (w && w.id === p.id ? '；黜郎君所爱，女君宠-4' : '') + '。</p>' +
+      '<button onclick="doDemote()" ' + (S.promoReady && ok ? '' : 'disabled') + ' class="mt-3 w-full py-2 border border-ink/40 rounded-[3px] text-[15px] tracking-[0.2em] hover:bg-ink/5 disabled:opacity-40 disabled:cursor-not-allowed">降 黜</button></div>';
+  }
+  if (!S.promoReady) html += '<p class="mt-3 text-[12px] text-ink-400 flex items-center gap-1"><iconify-icon icon="mdi:information-outline"></iconify-icon>升黜须待月终考课；可先察其条件，回日程推进旬日。</p>';
+  el.innerHTML = html;
+}
+
+function renderLog() {
+  const el = document.getElementById('promoLog');
+  el.innerHTML = S.promoLog.length ? S.promoLog.map(function (x) {
+    return '<li class="pb-2 border-b border-dashed border-ink/15"><p class="text-ink-400">' + x.t + '</p><p>' + x.x + '</p></li>';
+  }).join('') : '<li class="text-ink-400">尚无升黜之事。</li>';
+}
+
+function renderAll() { renderTop(S); renderStatus(); renderLadder(); renderDetail(); renderLog(); }
+function choose(id) { sel = id; renderLadder(); renderDetail(); }
+
+function record(x, title, res) {
+  S.promoLog.unshift({ t: dateStr(S), x: x });
+  if (S.promoLog.length > 30) S.promoLog.length = 30;
+  addLog(S, x);
+  S.promoReady = false;
+  saveGame(S);
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resDate').textContent = dateStr(S);
+  document.getElementById('resList').innerHTML = res.map(function (r) {
+    return '<li class="flex gap-2"><span class="mt-[8px] w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span><span>' + r + '</span></li>';
+  }).join('');
+  const mask = document.getElementById('resultMask');
+  mask.classList.remove('hidden');
+  mask.classList.add('flex');
+  renderAll();
+}
+function closeResult() {
+  const mask = document.getElementById('resultMask');
+  mask.classList.add('hidden');
+  mask.classList.remove('flex');
+}
+
+function doPromote() {
+  const p = P(S, sel);
+  if (!S.promoReady || !p) return;
+  const rq = reqOf(p);
+  if (!rq.to || !rq.can) return;
+  const w = lordWish();
+  const m = S.me;
+  const from = RANKS[p.rank];
+  p.rank = rq.to;
+  m.zi -= rq.cost;
+  p.yuan = clamp(p.yuan - 15); p.ye = clamp(p.ye + 8); p.chong = clamp(p.chong + 3);
+  m.xian = clamp(m.xian + 4);
+  const res = ['女君具礼，' + p.call + ' 由' + from + '晋为<b class="text-zhu">' + RANKS[p.rank] + '</b>。私库-' + rq.cost + ' 贤名+4'];
+  if (rq.to === 2) res.push('依例为其放免奴籍，立券为良。〔考〕');
+  if (w && w.id === p.id) { m.chong = clamp(m.chong + 3); res.push('郎君闻之甚悦，夜里称女君“有容人之量”。宠+3'); }
+  else if (w) { m.chong = clamp(m.chong - 2); res.push('<span class="text-zhu">郎君本属意' + w.call + '，面上不言，神色淡了几分。宠-2</span>'); }
+  const jealous = alivePeople().filter(function (o) { return o.id !== p.id && o.rank >= 1 && o.rank >= p.rank - 1 && o.rank <= 3; });
+  jealous.forEach(function (o) { o.yuan = clamp(o.yuan + 6); });
+  if (jealous.length) res.push(jealous.map(function (o) { return o.call; }).join('、') + ' 见其骤升，心生不平。怨+6');
+  if (p.ye >= 70) res.push('<span class="text-zhu">' + p.call + ' 野心日炽，恐不以此为足。</span>');
+  if (p.status === 'yuan' && p.yuan < 60) { p.status = 'ok'; res.push(p.call + ' 心结稍解，怨气渐平。'); }
+  record(p.call + ' 晋为' + RANKS[p.rank], '荐晋', res);
+}
+
+function doDemote() {
+  const p = P(S, sel);
+  if (!S.promoReady || !p || !canDemote(p)) return;
+  const w = lordWish();
+  const m = S.me;
+  const from = RANKS[p.rank];
+  p.rank--;
+  p.yuan = clamp(p.yuan + 25); p.ye = clamp(p.ye + 10); p.chong = clamp(p.chong - 5);
+  m.wei = clamp(m.wei + 4); m.xian = clamp(m.xian - 4);
+  const res = ['女君以家法正位次，' + p.call + ' 由' + from + '降为<b class="text-zhu">' + RANKS[p.rank] + '</b>。威望+4 贤名-4'];
+  if (w && w.id === p.id) { m.chong = clamp(m.chong - 4); res.push('<span class="text-zhu">郎君所爱遭黜，数日不入正寝。宠-4</span>'); }
+  if (p.yuan >= 85 && p.status !== 'yuan') { p.status = 'yuan'; res.push('<span class="text-zhu">' + p.call + ' 积怨已深，心结转为「怨」，恐生事端。</span>'); }
+  else res.push(p.call + ' 叩首谢恩，退下时指节发白。');
+  record(p.call + ' 降为' + RANKS[p.rank], '降黜', res);
+}
+
+function skipMonth() {
+  if (!S.promoReady) return;
+  S.me.wei = clamp(S.me.wei + 1);
+  record('本月考课，女君不议升黜', '不议', ['女君言“诸院各安其分”，本月位份不动。威望+1']);
+}
+
+renderAll();
+</script>
+</body>
+</html>

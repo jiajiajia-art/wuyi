@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>乌衣深院 · 开局说亲</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: { DEFAULT: '#1f1b16', 800: '#2b261f', 600: '#4a4236', 400: '#7a6f5e', 200: '#b9ad97' },
+        paper: { DEFAULT: '#efe5cf', light: '#f6efdf', dark: '#e2d4b6' },
+        zhu: { DEFAULT: '#a8322a', light: '#c4553f' },
+        dai: '#3f5a56',
+        jin: '#a8843f'
+      },
+      fontFamily: {
+        song: ['"Songti SC"', '"STSong"', '"Noto Serif SC"', '"SimSun"', 'serif'],
+        kai: ['"Kaiti SC"', '"STKaiti"', '"KaiTi"', '"Songti SC"', 'serif']
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#15120e] font-song">
+<div class="absolute left-1/2 top-1/2 w-[1280px] h-[720px] origin-center overflow-hidden bg-paper text-ink" id="stage">
+<script>
+(function () {
+  var s = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    s.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+<!-- 宣纸与水墨底 -->
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_12%_18%,rgba(120,95,60,0.18),transparent_42%),radial-gradient(circle_at_88%_82%,rgba(60,50,40,0.16),transparent_48%),radial-gradient(circle_at_60%_40%,rgba(255,250,235,0.6),transparent_60%)]"></div>
+<svg class="absolute bottom-0 left-0 w-full h-[48%] pointer-events-none" preserveaspectratio="none" viewbox="0 0 1280 360">
+<defs>
+<filter id="inkBlur"><fegaussianblur stddeviation="5"></fegaussianblur></filter>
+<lineargradient id="mtA" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#2b261f" stop-opacity="0.38"></stop>
+<stop offset="1" stop-color="#2b261f" stop-opacity="0"></stop>
+</lineargradient>
+<lineargradient id="mtB" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#3f5a56" stop-opacity="0.28"></stop>
+<stop offset="1" stop-color="#3f5a56" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0 220 C90 170 160 120 250 150 C330 175 390 80 500 110 C600 140 660 200 760 170 C860 140 940 60 1050 100 C1150 135 1220 170 1280 160 L1280 360 L0 360 Z" fill="url(#mtB)" filter="url(#inkBlur)"></path>
+<path d="M0 290 C120 240 210 210 320 245 C420 275 520 200 640 230 C760 260 840 300 960 260 C1070 225 1170 250 1280 270 L1280 360 L0 360 Z" fill="url(#mtA)" filter="url(#inkBlur)"></path>
+</svg>
+<div class="absolute top-4 right-5 z-30" id="wuyiMenu">
+<button aria-expanded="false" aria-label="打开页面菜单" class="w-9 h-9 grid place-items-center rounded-[3px] border border-ink/30 bg-paper-light/70 hover:bg-ink/10" id="wuyiMenuBtn" onclick="wuyiMenuToggle(event)" title="卷目 · 诸页"><iconify-icon class="text-[20px]" icon="mdi:menu"></iconify-icon></button>
+<div class="hidden absolute right-0 top-[calc(100%+10px)] w-[248px] flex-col gap-[2px] p-2 rounded-[4px] bg-paper-light border border-ink/20 shadow-[0_12px_30px_rgba(31,27,22,0.28)] z-50" id="wuyiMenuDrop">
+<p class="px-3 pt-1 pb-2 mb-1 text-[11px] tracking-[0.4em] text-zhu border-b border-dashed border-ink/20">卷 目 · 诸 页</p>
+<a aria-current="page" class="flex items-center gap-2 px-3 py-2 rounded-[3px] bg-ink text-paper-light text-[14px]" href="home.html"><iconify-icon class="text-[18px]" icon="mdi:book-open-variant"></iconify-icon><span class="flex-1 font-kai text-[16px]">启卷</span><span class="text-[11px] text-paper-dark/70">闺阁 · 说亲 · 于归</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="mansion.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:home-group"></iconify-icon><span class="flex-1 font-kai text-[16px]">后宅</span><span class="text-[11px] text-ink-400">诸院全景</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="schedule.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:map-marker-path"></iconify-icon><span class="flex-1 font-kai text-[16px]">踩点</span><span class="text-[11px] text-ink-400">墨书 · 舆图 · 叙话</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="event.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:chat-processing-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">宅事</span><span class="text-[11px] text-ink-400">处置家事</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="roster.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:book-open-page-variant-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">位份册</span><span class="text-[11px] text-ink-400">人物 · 心结</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="kid.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:baby-face-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">子嗣</span><span class="text-[11px] text-ink-400">教养 · 婚宦 · 生平</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="match.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:ring"></iconify-icon><span class="flex-1 font-kai text-[16px]">婚配</span><span class="text-[11px] text-ink-400">议婚 · 遣媒 · 六礼</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="clans.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:bank-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">世家</span><span class="text-[11px] text-ink-400">诸姓人物 · 交游</span></a>
+<a class="flex items-center gap-2 pl-9 pr-3 py-1.5 rounded-[3px] hover:bg-ink/10 text-[13px]" href="clan.html"><iconify-icon class="text-[16px] text-zhu" icon="mdi:family-tree"></iconify-icon><span class="flex-1 font-kai text-[15px]">世家谱牒</span><span class="text-[11px] text-ink-400">一姓详情 · 姻亲</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="promote.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:stairs-up"></iconify-icon><span class="flex-1 font-kai text-[16px]">晋升</span><span class="text-[11px] text-ink-400">月终议位</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="chronicle.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:script-text-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">纪事</span><span class="text-[11px] text-ink-400">生平 · 子孙谱</span></a>
+</div>
+</div>
+<div class="relative z-10 flex h-full">
+<!-- 左：题卷 -->
+<section class="w-[38%] h-full relative flex items-center justify-center">
+<div class="absolute inset-[5%] rounded-[4px] overflow-hidden border border-ink/20 bg-gradient-to-b from-[#e8dcc0] via-[#ddcfae] to-[#cdbb93] shadow-[0_10px_30px_rgba(31,27,22,0.25)]">
+<img alt="Ink wash painting of an Eastern Jin aristocratic mansion by the Qinhuai river with willows, misty mountains and a moored boat" class="absolute inset-0 w-full h-full object-cover opacity-75 mix-blend-multiply" onerror="this.remove()" src="https://modao.cc/agent-py/media/generated_images/2026-11-27/e6dcd2ee3d9045948fc8373b963ddac8.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#efe5cf] via-[#efe5cf]/30 to-transparent"></div>
+<div class="absolute top-3 left-3 right-3 bottom-3 border border-ink/15 rounded-[2px]"></div>
+<div class="absolute bottom-6 left-6 text-[12px] text-ink-600 tracking-[0.2em]">建康 · 秦淮北岸 · 乌衣巷</div>
+</div>
+<div class="relative flex flex-row-reverse items-start gap-5">
+<h1 class="font-kai text-[76px] leading-none tracking-[0.25em] text-ink [writing-mode:vertical-rl] drop-shadow-[0_2px_0_rgba(246,239,223,0.8)]">乌衣深院</h1>
+<div class="flex flex-col items-center gap-4 pt-3">
+<span class="w-12 h-12 bg-zhu text-paper-light font-kai text-[18px] leading-[18px] grid place-items-center rounded-[4px] rotate-[-4deg] shadow-md">晋<br/>宅</span>
+<p class="text-[15px] text-ink-600 tracking-[0.35em] [writing-mode:vertical-rl]">东晋世家 · 后宅录</p>
+</div>
+</div>
+</section>
+<!-- 右：流程 -->
+<section class="flex-1 h-full py-9 pr-12 pl-6 flex flex-col min-h-0">
+<ol class="flex items-center gap-2 pr-6 text-[13px] text-ink-400 shrink-0 whitespace-nowrap" id="steps"></ol>
+<div class="relative flex-1 min-h-0 mt-5">
+<!-- 步 0：启卷 -->
+<div class="absolute inset-0 flex flex-col" id="step-0">
+<p class="text-[13px] tracking-[0.4em] text-zhu">序 · 建元二年</p>
+<h2 class="font-kai text-[40px] mt-2 leading-tight">江左衣冠，婚宦以门第为重</h2>
+<p class="mt-4 text-[16px] leading-[1.95] text-ink-600 max-w-[640px]">永嘉南渡已四十年，北来侨姓与江东吴姓并立朝野。士庶之际，实自天隔——婚姻不出门阀，仕宦不离品第。你生于高门，年方十三，尚居闺中，读书、习琴、随母理家。三载之后及笄，冰人便要登门；那一纸婚书，将定你半生荣辱：入夫家为女君，主中馈，正嫡庶，护子嗣，于深院之中，以礼为刃。</p>
+<div class="mt-6 grid grid-cols-4 gap-3 max-w-[780px]">
+<div class="p-4 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<iconify-icon class="text-[24px] text-zhu" icon="mdi:dice-multiple-outline"></iconify-icon>
+<p class="mt-2 font-semibold">掣门第签</p>
+<p class="text-[13px] text-ink-400 mt-1 leading-relaxed">本家、夫家皆随机自侨姓、吴姓八家望族</p>
+</div>
+<div class="p-4 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<iconify-icon class="text-[24px] text-zhu" icon="mdi:flower-tulip-outline"></iconify-icon>
+<p class="mt-2 font-semibold">居闺阁</p>
+<p class="text-[13px] text-ink-400 mt-1 leading-relaxed">十三岁至及笄，三度抉择习业、雅集与心事，化为入府起点</p>
+</div>
+<div class="p-4 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<iconify-icon class="text-[24px] text-zhu" icon="mdi:script-text-outline"></iconify-icon>
+<p class="mt-2 font-semibold">行六礼</p>
+<p class="text-[13px] text-ink-400 mt-1 leading-relaxed">纳采、问名、纳吉、纳征、请期、亲迎</p>
+</div>
+<div class="p-4 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<iconify-icon class="text-[24px] text-zhu" icon="mdi:shield-crown-outline"></iconify-icon>
+<p class="mt-2 font-semibold">主中馈</p>
+<p class="text-[13px] text-ink-400 mt-1 leading-relaxed">新妇入府主中馈，子嗣皆在府中降生，养儿育孙至百岁；生男生女、旁人心意皆不由你</p>
+</div>
+</div>
+<div class="mt-auto flex items-center gap-4">
+<button class="px-8 py-3 bg-ink text-paper-light text-[17px] tracking-[0.3em] rounded-[3px] shadow-md hover:bg-ink-800 transition" onclick="startNew()">启 新 卷</button>
+<a class="hidden px-6 py-3 border border-ink/40 text-ink text-[16px] tracking-[0.2em] rounded-[3px] hover:bg-ink/5 transition" href="mansion.html" id="contLink">续前卷 · 回后宅</a>
+<button class="px-5 py-3 border border-zhu/60 text-zhu text-[15px] tracking-[0.15em] rounded-[3px] hover:bg-zhu/5 transition flex items-center gap-1.5" onclick="openAi()"><iconify-icon icon="mdi:brain"></iconify-icon>墨灵 AI 配置</button>
+<span class="text-[12px] text-ink-400 leading-relaxed">AI 叙事引擎「墨灵」推演宅事、驱动舆图人物对话<br/><span id="aiState">未配置 · 将以本地模拟应答</span></span>
+</div>
+</div>
+<!-- 步 1：本家 -->
+<div class="hidden absolute inset-0 flex-col" id="step-1">
+<p class="text-[13px] tracking-[0.4em] text-zhu">其一 · 掣门第签</p>
+<h2 class="font-kai text-[34px] mt-1">你生于何家</h2>
+<div class="mt-4 flex gap-6 flex-1 min-h-0">
+<div class="w-[180px] shrink-0 flex flex-col items-center">
+<div class="relative w-[160px] h-[160px] rounded-full bg-[radial-gradient(circle,#2b261f_0%,#2b261f_55%,rgba(43,38,31,0.6)_70%,transparent_72%)] grid place-items-center">
+<span class="font-kai text-[84px] text-paper-light leading-none" id="nSur">王</span>
+</div>
+<span class="mt-3 px-3 py-1 bg-zhu text-paper-light text-[13px] tracking-[0.3em] rounded-[2px]" id="nTypeSeal">侨姓</span>
+<p class="mt-2 text-[12px] text-ink-400">余签 <b class="text-zhu" id="natalLeft">2</b> 次</p>
+</div>
+<div class="flex-1 min-w-0 bg-paper-light/80 border border-ink/10 rounded-[4px] p-5 overflow-y-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-baseline gap-3">
+<p class="font-kai text-[28px]" id="nTitle">琅琊王氏</p>
+<span class="text-[13px] px-2 py-[2px] border border-jin text-jin rounded-[2px]" id="nTier">甲族</span>
+</div>
+<dl class="mt-3 grid grid-cols-[72px_1fr] gap-y-2 text-[14px]">
+<dt class="text-ink-400">宗族</dt><dd id="nRoot"></dd>
+<dt class="text-ink-400">居处</dt><dd id="nSeat"></dd>
+<dt class="text-ink-400">家风</dt><dd id="nFeng"></dd>
+<dt class="text-ink-400">掌故</dt><dd class="text-ink-600" id="nNote"></dd>
+</dl>
+<div class="mt-4 p-3 border-l-4 border-zhu bg-zhu/5 text-[15px] leading-relaxed" id="nIdent"></div>
+<p class="mt-3 text-[12px] text-ink-400 leading-relaxed">侨姓：永嘉之乱后随晋室南渡的北方士族；吴姓：江东本土旧族。二者同为士族，而侨姓居朝廷枢要，吴姓多据乡里庄园。</p>
+</div>
+</div>
+<div class="mt-4 flex gap-3">
+<button class="px-5 py-2.5 border border-ink/40 rounded-[3px] hover:bg-ink/5 flex items-center gap-2" id="btnReNatal" onclick="rollNatal()"><iconify-icon icon="mdi:dice-5-outline"></iconify-icon>再掣一签</button>
+<button class="px-7 py-2.5 bg-ink text-paper-light rounded-[3px] tracking-[0.2em] hover:bg-ink-800 flex items-center gap-2" onclick="toGui()"><iconify-icon icon="mdi:flower-tulip-outline"></iconify-icon>入闺阁 · 度少年时</button>
+</div>
+</div>
+<!-- 步 1.5：闺阁岁时 -->
+<div class="hidden absolute inset-0 flex-col" id="step-g">
+<p class="text-[13px] tracking-[0.4em] text-zhu" id="guiAt">其二 · 闺阁岁时</p>
+<h2 class="font-kai text-[34px] mt-1" id="guiHead">女师入府</h2>
+<div class="mt-2 flex items-center gap-2 text-[12px] text-ink-600" id="guiDots"></div>
+<div class="mt-3 flex-1 min-h-0 flex gap-4">
+<div class="flex-1 min-w-0 bg-paper-light/80 border border-ink/10 rounded-[4px] px-6 py-5 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden flex flex-col gap-3" id="guiBox"></div>
+<div class="w-[200px] shrink-0 bg-ink text-paper-light rounded-[4px] p-4 flex flex-col gap-2 text-[13px]" id="guiStat"></div>
+</div>
+<div class="mt-4 grid grid-cols-2 gap-3" id="guiOpts"></div>
+<div class="mt-4 hidden items-center gap-4" id="guiNextRow">
+<button class="px-8 py-2.5 bg-ink text-paper-light rounded-[3px] tracking-[0.2em] hover:bg-ink-800 flex items-center gap-2" onclick="guiNext()"><iconify-icon icon="mdi:feather"></iconify-icon><span id="guiNextText">续 · 又一岁</span></button>
+<p class="text-[12px] text-ink-400 leading-relaxed">闺中所积，将化为入府后女君的威望、贤名与人情起点</p>
+</div>
+</div>
+<!-- 步 2：冰人说亲 -->
+<div class="hidden absolute inset-0 flex-col" id="step-2">
+<p class="text-[13px] tracking-[0.4em] text-zhu">其三 · 冰人说亲</p>
+<h2 class="font-kai text-[34px] mt-1">及笄之年，冰人登门议婚</h2>
+<div class="mt-4 grid grid-cols-[1fr_1fr] gap-4 flex-1 min-h-0">
+<div class="bg-paper-light/80 border border-ink/10 rounded-[4px] p-5 flex flex-col min-h-0">
+<div class="flex items-center gap-4">
+<div class="w-[72px] h-[72px] rounded-full bg-dai grid place-items-center shrink-0"><span class="font-kai text-[40px] text-paper-light" id="hSur">谢</span></div>
+<div>
+<p class="font-kai text-[24px]" id="hTitle">陈郡谢氏</p>
+<p class="text-[13px] text-ink-400"><span id="hType">侨姓</span> · <span id="hTier">甲族</span></p>
+</div>
+</div>
+<p class="mt-3 text-[14px]" id="hRoot"></p>
+<p class="mt-1 text-[13px] text-ink-600" id="hFeng"></p>
+<div class="mt-4 pt-3 border-t border-dashed border-ink/20 text-[14px] leading-relaxed">
+<p class="text-ink-400 text-[12px] tracking-widest">所议郎君</p>
+<p class="mt-1" id="lordInfo"></p>
+</div>
+</div>
+<div class="flex flex-col gap-3 min-h-0">
+<div class="flex-1 bg-ink text-paper-light rounded-[4px] p-5 relative overflow-hidden">
+<iconify-icon class="absolute top-2 right-3 text-[48px] text-paper/10" icon="mdi:format-quote-open"></iconify-icon>
+<p class="text-[12px] tracking-[0.3em] text-paper-dark/70">冰人之言</p>
+<p class="mt-2 text-[15px] leading-[1.9] font-kai" id="matchWord"></p>
+</div>
+<div class="bg-paper-light/80 border border-ink/10 rounded-[4px] p-4">
+<p class="text-[12px] text-ink-400">门户相当</p>
+<div class="flex items-center gap-3 mt-1">
+<div class="flex-1 h-2 bg-ink/10 rounded-full overflow-hidden"><div class="h-full bg-zhu rounded-full w-[60%] transition-all duration-700" id="matchBar"></div></div>
+<b class="text-zhu text-[15px]" id="matchVal">中上</b>
+</div>
+<p class="mt-2 text-[12px] text-ink-600 leading-relaxed" id="matchNote"></p>
+</div>
+</div>
+</div>
+<div class="mt-4 flex gap-3 items-center">
+<button class="px-5 py-2.5 border border-ink/40 rounded-[3px] hover:bg-ink/5 flex items-center gap-2" id="btnReHouse" onclick="rollHouse()"><iconify-icon icon="mdi:account-switch-outline"></iconify-icon>辞婚另议（余 <b id="houseLeft">2</b> 次）</button>
+<button class="px-7 py-2.5 bg-zhu text-paper-light rounded-[3px] tracking-[0.2em] hover:bg-zhu-light" onclick="toRites()">允婚 · 行六礼</button>
+</div>
+</div>
+<!-- 步 3：开局剧情 · 六礼于归 -->
+<div class="hidden absolute inset-0 flex-col" id="step-3">
+<p class="text-[13px] tracking-[0.4em] text-zhu" id="storyAt">永和二年 · 春</p>
+<h2 class="font-kai text-[34px] mt-1" id="storyHead">雁至中堂</h2>
+<div class="mt-4 flex-1 min-h-0 bg-paper-light/80 border border-ink/10 rounded-[4px] px-7 py-5 overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden flex flex-col gap-3" id="storyBox"></div>
+<div class="mt-4 flex items-center gap-4">
+<button class="px-8 py-2.5 bg-ink text-paper-light rounded-[3px] tracking-[0.2em] hover:bg-ink-800 flex items-center gap-2" id="btnRite" onclick="nextRite()"><iconify-icon icon="mdi:feather"></iconify-icon><span id="btnRiteText">续 读</span></button>
+<p class="text-[12px] text-ink-400 leading-relaxed" id="riteNote"></p>
+</div>
+</div>
+<!-- 步 4：新妇入府 -->
+<div class="hidden absolute inset-0 flex-col" id="step-4">
+<p class="text-[13px] tracking-[0.4em] text-zhu">其五 · 新妇入府</p>
+<h2 class="font-kai text-[34px] mt-1">永和二年孟冬，你已是 <span class="text-zhu" id="sumMe">王氏</span> 女君</h2>
+<p class="mt-3 text-[15px] leading-[1.9] text-ink-600" id="sumIntro"></p>
+<div class="mt-4 grid grid-cols-4 gap-3">
+<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<p class="text-[12px] text-ink-400">北堂 · 阿家</p>
+<p class="font-semibold mt-1" id="sumJia">庾氏太夫人</p>
+<p class="text-[12px] text-ink-600 mt-1">寡居，治家甚严，日日盼抱长孙</p>
+</div>
+<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<p class="text-[12px] text-ink-400">西院 · 妾</p>
+<p class="font-semibold mt-1">宋氏碧玉</p>
+<p class="text-[12px] text-ink-600 mt-1">郎君未娶时已在房中，侍奉多年，尚无所出</p>
+</div>
+<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<p class="text-[12px] text-ink-400">水阁 · 侍妾</p>
+<p class="font-semibold mt-1">桃叶</p>
+<p class="text-[12px] text-ink-600 mt-1">去岁郎君得于秦淮渡口，善歌</p>
+</div>
+<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">
+<p class="text-[12px] text-ink-400">东厢 · 媵</p>
+<p class="font-semibold mt-1" id="sumYing">阿蕖</p>
+<p class="text-[12px] text-ink-600 mt-1">你的从妹，随嫁而来</p>
+</div>
+</div>
+<div class="mt-3 p-3 rounded-[4px] bg-zhu/5 border border-zhu/30 text-[14px] leading-relaxed">
+<b class="text-zhu">子嗣：</b>膝下尚空，府中亦尚无一儿半女。谁先有娠、生男生女、嫡庶长幼之序如何排定，都将在你入府之后才一一落笔——宋氏侍奉在先，你名分在上，“长”与“嫡”之争，或许就从第一声啼哭开始。
+          </div>
+<p class="mt-2 text-[13px] text-ink-600 leading-relaxed" id="sumGui"></p>
+<p class="mt-2 text-[13px] text-ink-600 leading-relaxed">此后郎君宿于何处、谁人有娠、生男生女、儿女心属何人，皆非你所能定；你能定的，是如何养育他们、如何处置宅事、与谁交好或结仇。数值无“不达标”之死，你可一直过到百岁，再传中馈于后人。</p>
+<div class="mt-auto flex items-center gap-4">
+<a class="px-8 py-3 bg-zhu text-paper-light text-[17px] tracking-[0.3em] rounded-[3px] shadow-md hover:bg-zhu-light flex items-center gap-2" href="mansion.html"><iconify-icon icon="mdi:gate"></iconify-icon>入府 · 主中馈</a>
+<a class="px-5 py-3 border border-ink/30 text-[14px] rounded-[3px] hover:bg-ink/5 flex items-center gap-1" href="chronicle.html"><iconify-icon icon="mdi:script-text-outline"></iconify-icon>家族纪事</a>
+<span class="text-[12px] text-ink-400">存档已写入，此后各院、日程、宅事、位份册、纪事皆据此卷推演</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<script>
+const KEY = 'wuyi_jin_save_v1';
+const CLANS = [
+  { id: 'wang', sur: '王', jun: '琅琊临沂', type: '侨姓', tier: '甲族·第一流', seat: '建康乌衣巷', root: '故丞相王导之族', feng: '书法传家，世称“王与马，共天下”', note: '南渡侨姓之首，与司马氏共治江左' },
+  { id: 'xie', sur: '谢', jun: '陈郡阳夏', type: '侨姓', tier: '甲族·新出', seat: '建康乌衣巷', root: '豫州刺史谢尚之族', feng: '雅量清谈，子弟如“芝兰玉树”', note: '谢安石尚高卧东山，门第方盛' },
+  { id: 'yu', sur: '庾', jun: '颍川鄢陵', type: '侨姓', tier: '甲族·外戚', seat: '建康', root: '故太尉庾亮之族', feng: '以外戚执政，门风峻整', note: '明穆皇后母家，近年权势稍退' },
+  { id: 'huan', sur: '桓', jun: '谯国龙亢', type: '侨姓', tier: '次门·军功新贵', seat: '荆州江陵', root: '征西大将军桓温之族', feng: '以兵权起家，士林颇有轻之者', note: '太原王氏曾拒桓氏求婚，门第之争可见' },
+  { id: 'xi', sur: '郗', jun: '高平金乡', type: '侨姓', tier: '甲族', seat: '京口', root: '故太尉郗鉴之族', feng: '奉天师道，京口北府旧部', note: '“东床快婿”典出郗家择婿' },
+  { id: 'gu', sur: '顾', jun: '吴郡吴县', type: '吴姓', tier: '江东望族', seat: '吴郡', root: '故骠骑将军顾荣之族', feng: '吴中“顾陆朱张”之首，重礼守土', note: '吴姓与侨姓通婚尚少' },
+  { id: 'lu', sur: '陆', jun: '吴郡吴县', type: '吴姓', tier: '江东望族', seat: '吴郡华亭', root: '孙吴丞相陆逊之后', feng: '世为吴将相，儒素传家', note: '陆玩曾辞王导联姻，言“培塿无松柏”' },
+  { id: 'yu2', sur: '虞', jun: '会稽余姚', type: '吴姓', tier: '江东望族', seat: '会稽', root: '孙吴虞翻之后', feng: '以《易》学传家，庄园广布', note: '会稽“虞魏孔贺”四姓之一' }
+];
+const LORDS = [
+  { m: '徽', z: '子和', o: '秘书郎' },
+  { m: '邃', z: '深源', o: '著作佐郎' },
+  { m: '朗', z: '玄度', o: '尚书吏部郎' },
+  { m: '澄', z: '叔清', o: '司徒左西属' },
+  { m: '恺', z: '伯和', o: '丹阳尹丞' }
+];
+const XIAO = ['令则', '道荣', '阿姝', '妙容', '季姜'];
+const RITES = [
+  { n: '纳采', at: '永和二年 · 春', h: '雁至中堂', note: '雁随阳往来，取其顺阴阳、不失时之义。', lines: [
+    ['', '春社方过，{H}家使者执雁至门。阿父与兄长于中堂受雁，你隔着云母屏风，只听得廊下一阵低语。'],
+    ['使者', '吾家{L}郎君，字{Z}，年二十，起家{O}。敢以雁为贽，求女郎为妇。'],
+    ['阿父', '某之女不肖，承{H}氏不弃，敢不从命。'],
+    ['', '你握紧袖中的帕子——这一只雁，便是此生的第一步。']
+  ] },
+  { n: '问名', at: '永和二年 · 春', h: '书名于简', note: '问名所得，归卜于家庙以定吉凶。', lines: [
+    ['使者', '敢问女郎名字、生辰，归而卜于家庙。'],
+    ['阿母', '小字{X}，年十五，生于孟夏。'],
+    ['', '你的小字“{X}”，第一次被写进别人家的简册。乳母在身后轻声道：“女郎从此，便是有主之人了。”']
+  ] },
+  { n: '纳吉', at: '永和二年 · 夏', h: '家庙卜吉', note: '卜吉而后婚约始成。', lines: [
+    ['', '旬日之后，{H}家复遣使来告：家庙龟卜，其兆大吉。'],
+    ['使者', '卜之于庙，得吉兆，谨以告。'],
+    ['阿父', '吉兆既得，此婚定矣。'],
+    ['', '族中长辈皆来道贺，从姊妹们围着你笑闹。独从妹阿蕖倚在廊柱边，久久不语。']
+  ] },
+  { n: '纳征', at: '永和二年 · 夏', h: '聘财盈庭', note: '纳征即送聘财，币用玄纁，以象阴阳备。', lines: [
+    ['', '聘礼抵门：玄纁束帛、白璧一双、羊酒若干，另有{H}家庄园所出绢百匹，铺陈满庭。'],
+    ['兄长', '玄纁以象阴阳，{H}氏好大的手面。'],
+    ['阿母', '入了{H}家门，你便是女君，主中馈、掌钥匙。这些财帛，往后都是你要料理的家当。'],
+    ['你', '儿谨记阿母教诲。']
+  ] },
+  { n: '请期', at: '永和二年 · 秋', h: '谦请吉期', note: '名为“请期”，实由男家卜定吉日。', lines: [
+    ['使者', '吾家卜得秋九月吉日，不敢自专，谨请期于女家。'],
+    ['阿父', '某敬诺，唯命是从。'],
+    ['', '吉期既定。阿母做主，命从妹阿蕖为媵，随你同往{H}家。'],
+    ['冰人', '女郎莫怪老身多嘴——{L}郎君房中那位宋氏，是郎君未娶时阿家拨去侍奉的良家女，颇得倚重，只是尚无所出。入门之后谁先诞下长子，嫡庶名分，全凭女郎自持。']
+  ] },
+  { n: '亲迎', at: '永和二年 · 秋九月', h: '却扇礼成', note: '晋人婚俗有“却扇”，郎君作诗而新妇却扇。', lines: [
+    ['', '九月吉日，郎君{L}亲至迎妇，奠雁于堂。你以团扇障面，登上油壁车，车帷外是建康城的暮色。'],
+    ['傧相', '新妇不却扇，郎君当作诗！'],
+    ['郎君', '却扇诗三首已成，敢请女郎却扇。'],
+    ['', '团扇缓缓移开，你第一次看清他的眉目。次日拜见阿家，执笲献枣栗。'],
+    ['阿家', '既入我{H}家门，便守我{H}家的规矩。'],
+    ['', '六礼既备，你成了{H}家的女君。十月，阿家将后院的钥匙交到你手里——此后春秋，由你亲手落笔……']
+  ] }
+];
+const GUI = [
+  { at: '建元二年 · 春', yr: '建元二年', age: 13, ageT: '十三', h: '女师入府', intro: '十三岁这年春，阿母延请女师入府。窗外杏花初发，女师问你：此春欲习何业？', opts: [
+    { n: '诵《列女传》', d: '贤名+4 威望+2', fx: { xian: 4, wei: 2 }, tag: '知礼', r: '你随女师诵读《列女传》《女诫》，言动渐有法度。阿母在帘外听了半晌，含笑而去。' },
+    { n: '临卫夫人帖', d: '贤名+2 郎君之宠起点+3', fx: { xian: 2, chong: 3 }, tag: '善书', r: '你日临卫夫人《笔阵图》，簪花小楷已有可观。阿父持你的字示客，客叹此女笔下有清致。' },
+    { n: '随阿母理家', d: '威望+4 私库+40', fx: { wei: 4, zi: 40 }, tag: '能理家', r: '你第一次替阿母核对庄园租绢的簿册，竟查出管事一笔虚账。阿母赏你一匣钗环，道：“将来主中馈，便是这般。”' },
+    { n: '与阿蕖同习琴', d: '与从妹阿蕖亲近 宠+1', fx: { chong: 1, ying: -10 }, tag: '姊妹相得', r: '从妹阿蕖与你同坐一席抚琴，弦错了便相视而笑。此后她每日来你房中，姊妹情分日笃。' }
+  ] },
+  { at: '永和元年 · 夏', yr: '永和元年', age: 14, ageT: '十四', h: '后园清谈', intro: '十四岁夏，兄长于后园设清谈之会，诸家子弟毕至，辩《庄子》逍遥之义。屏风之后，女眷亦可窥听。', opts: [
+    { n: '隔屏续一句', d: '贤名+5 宠+2 阿家起点-2', fx: { xian: 5, chong: 2, jia: -2 }, tag: '有才名', r: '众人辩至“至人无己”而辞穷，你隔屏轻声续了一句。满座寂然，继而称善。自此乌衣巷传“{N}家有女，清言不让须眉”——只是也有长辈私议女郎太露锋芒。' },
+    { n: '为阿母分茶待客', d: '阿家起点+5 贤名+1', fx: { jia: 5, xian: 1 }, tag: '端静', r: '你静坐不语，只为阿母分茶待客。诸家女眷归去，皆称你“端静守礼”，这话不知何时传进了几家太夫人耳里。' },
+    { n: '暗记诸家子弟', d: '威望+3 辞婚另议+1次', fx: { wei: 3, house: 1 }, tag: '识人', r: '你隔着屏风，默默记下哪家郎君清谈时目中无人、哪家郎君醉后失仪。日后冰人登门，你心里自有一本账。' },
+    { n: '将席位让与阿蕖', d: '与阿蕖亲近 贤名+2', fx: { xian: 2, ying: -10 }, tag: '姊妹相得', r: '你把屏风后最好的位置让给了阿蕖。她听得入神，散席后拉着你的袖子说了一夜。' }
+  ] },
+  { at: '永和二年 · 正月', yr: '永和二年', age: 15, ageT: '十五', h: '及笄之前', intro: '十五岁正月，笄礼在即。庄上报冬荒，佃户多有冻馁，阿父命开仓赈济。阿母替你梳头时问：及笄之后便要议婚，你可有什么心事？', opts: [
+    { n: '捐私蓄赈佃户', d: '贤名+4 私库-40', fx: { xian: 4, zi: -40 }, tag: '仁厚', r: '你拿出历年积下的压岁钱与首饰，交管事买米施粥。乡里传言“{N}家女郎仁厚”，连族中长辈也称许。' },
+    { n: '问阿母妾媵之道', d: '威望+3 阿家起点+2', fx: { wei: 3, jia: 2 }, tag: '知名分', r: '阿母沉默良久：“高门郎君，房中岂能无人？你记住，女君不与妾争宠，争的是名分与人心。”你把这句话记了一辈子。' },
+    { n: '求阿父容你一观', d: '辞婚另议+1次 宠+2 威望-1', fx: { house: 1, chong: 2, wei: -1 }, tag: '有主见', r: '你鼓起勇气对阿父说，愿先看一看议婚之人的字与诗。阿父先是皱眉，继而大笑：“我家女儿，倒比你阿兄有主张。”' },
+    { n: '与阿蕖结伴祈福', d: '与阿蕖亲近 宠+1', fx: { chong: 1, ying: -8 }, tag: '姊妹相得', r: '你与阿蕖往城外佛寺祈福，在佛前各许一愿。归途中她问你许了什么，你笑而不答；她却说：“我只愿与阿姊不分开。”' }
+  ] }
+];
+let natal = null, house = null, lordP = null, xiao = '';
+let natalLeft = 2, houseLeft = 2, riteIdx = 0, lineIdx = 0, curStep = 0;
+let gui = null, guiIdx = 0, guiJi = false;
+const STEP_IDS = ['step-0', 'step-1', 'step-g', 'step-2', 'step-3', 'step-4'];
+
+function rnd(a) { return a[Math.floor(Math.random() * a.length)]; }
+function clan(id) { return CLANS.find(function (c) { return c.id === id; }) || CLANS[0]; }
+function $(id) { return document.getElementById(id); }
+
+function renderSteps() {
+  const names = ['启卷', '本家', '闺阁', '说亲', '于归', '入府'];
+  $('steps').innerHTML = names.map(function (n, i) {
+    const on = i <= curStep;
+    return '<li class="flex items-center gap-2 shrink-0"><span class="w-6 h-6 shrink-0 rounded-full grid place-items-center text-[12px] ' + (on ? 'bg-zhu text-paper-light' : 'border border-ink/30') + '">' + (i + 1) + '</span><span class="whitespace-nowrap ' + (i === curStep ? 'text-ink font-semibold' : '') + '">' + n + '</span>' + (i < names.length - 1 ? '<span class="w-6 h-px shrink-0 bg-ink/20 mx-1"></span>' : '') + '</li>';
+  }).join('');
+}
+function go(n) {
+  curStep = n;
+  STEP_IDS.forEach(function (id, i) {
+    $(id).classList.toggle('hidden', i !== n);
+    $(id).classList.toggle('flex', i === n);
+  });
+  renderSteps();
+}
+function startNew() {
+  natal = null; natalLeft = 2; houseLeft = 2; gui = null;
+  go(1);
+  rollNatal(true);
+}
+function spin(el, done) {
+  let t = 0;
+  const timer = setInterval(function () {
+    el.textContent = rnd(CLANS).sur;
+    t++;
+    if (t > 12) { clearInterval(timer); done(); }
+  }, 65);
+}
+function rollNatal(first) {
+  if (!first) {
+    if (natalLeft <= 0) return;
+    natalLeft--;
+  }
+  $('natalLeft').textContent = natalLeft;
+  $('btnReNatal').classList.toggle('opacity-40', natalLeft <= 0);
+  spin($('nSur'), function () {
+    natal = rnd(CLANS.filter(function (c) { return !natal || c.id !== natal.id; }));
+    xiao = rnd(XIAO);
+    renderNatal();
+  });
+}
+function renderNatal() {
+  const c = natal;
+  $('nSur').textContent = c.sur;
+  $('nTypeSeal').textContent = c.type;
+  $('nTitle').textContent = c.jun + c.sur + '氏';
+  $('nTier').textContent = c.tier;
+  $('nRoot').textContent = c.root;
+  $('nSeat').textContent = c.seat;
+  $('nFeng').textContent = c.feng;
+  $('nNote').textContent = c.note;
+  $('nIdent').textContent = '你是' + c.jun + c.sur + '氏之女，小字“' + xiao + '”，年方十三，尚未及笄，居于闺中。家中以门第自矜，将来婚配非' + (c.type === '侨姓' ? '侨姓甲族' : '江东望族或侨姓高门') + '不议。';
+}
+/* ===== 闺阁岁时 ===== */
+function toGui() {
+  if (!natal) return;
+  gui = { xian: 0, wei: 0, chong: 0, jia: 0, zi: 0, ying: 0, house: 0, tags: [], log: [] };
+  guiIdx = 0; guiJi = false;
+  $('guiBox').innerHTML = '';
+  go(2);
+  showGui();
+}
+function gfill(t) { return t.split('{N}').join(natal.sur); }
+function guiSeal(ch, label, first) {
+  const d = document.createElement('div');
+  d.className = 'flex items-center gap-3 ' + (first ? '' : 'pt-3');
+  d.innerHTML = '<span class="w-8 h-8 shrink-0 bg-dai text-paper-light font-kai text-[15px] grid place-items-center rounded-[3px] rotate-[-4deg] shadow">' + ch + '</span><span class="text-[13px] tracking-[0.3em] text-dai">' + label + '</span><span class="flex-1 h-px bg-ink/15"></span>';
+  $('guiBox').appendChild(d);
+}
+function guiPara(cls, txt) {
+  const p = document.createElement('p');
+  p.className = cls;
+  p.textContent = txt;
+  $('guiBox').appendChild(p);
+  $('guiBox').scrollTop = $('guiBox').scrollHeight;
+}
+function toggleGuiOpts(on) {
+  $('guiOpts').classList.toggle('hidden', !on);
+  $('guiOpts').classList.toggle('grid', on);
+  $('guiNextRow').classList.toggle('hidden', on);
+  $('guiNextRow').classList.toggle('flex', !on);
+}
+function renderGuiDots() {
+  const labels = GUI.map(function (g) { return g.ageT + '岁'; }).concat(['及笄']);
+  const cur = guiJi ? GUI.length : guiIdx;
+  $('guiDots').innerHTML = labels.map(function (l, i) {
+    return '<span class="px-2 py-[2px] rounded-[2px] ' + (i < cur ? 'bg-dai text-paper-light' : (i === cur ? 'bg-zhu text-paper-light' : 'border border-ink/25 text-ink-400')) + '">' + l + '</span>';
+  }).join('<span class="w-5 h-px bg-ink/20"></span>');
+}
+function renderGuiStat() {
+  const row = function (n, v, unit) {
+    return '<div class="flex justify-between"><span class="text-paper-dark/70">' + n + '</span><b class="' + (v > 0 ? 'text-jin' : (v < 0 ? 'text-zhu-light' : '')) + '">' + (v > 0 ? '+' : '') + v + (unit || '') + '</b></div>';
+  };
+  $('guiStat').innerHTML = '<p class="text-[12px] tracking-[0.3em] text-jin">闺 中 所 积</p><p class="text-[11px] text-paper-dark/60 leading-relaxed">入府后化为女君起点</p>' +
+    row('贤名', gui.xian) + row('威望', gui.wei) + row('郎君之宠', gui.chong) + row('阿家之意', gui.jia) + row('私库', gui.zi, '缗') +
+    '<div class="flex justify-between"><span class="text-paper-dark/70">与阿蕖</span><b>' + (gui.ying <= -15 ? '亲厚' : (gui.ying < 0 ? '相得' : '寻常')) + '</b></div>' +
+    (gui.house ? row('辞婚另议', gui.house, '次') : '') +
+    '<div class="mt-auto pt-2 border-t border-paper-light/15 text-[12px] leading-relaxed">' + (gui.tags.length ? gui.tags.map(function (t) { return '<span class="inline-block mr-1 mb-1 px-1.5 py-[1px] border border-jin/60 text-jin rounded-[2px]">' + t + '</span>'; }).join('') : '<span class="text-paper-dark/60">尚待岁月落笔</span>') + '</div>';
+}
+function showGui() {
+  const g = GUI[guiIdx];
+  $('guiAt').textContent = '其二 · 闺阁岁时 · ' + g.at;
+  $('guiHead').textContent = g.h + '（' + g.ageT + '岁）';
+  guiSeal(g.ageT.charAt(g.ageT.length - 1), g.at + ' · ' + g.ageT + '岁', guiIdx === 0);
+  guiPara('text-[16px] leading-[2] text-ink-600 font-kai pl-11', gfill(g.intro));
+  $('guiOpts').innerHTML = g.opts.map(function (o, i) {
+    return '<button class="text-left p-3 rounded-[4px] border border-ink/25 bg-paper-light/80 hover:border-zhu hover:bg-paper-light transition flex items-start gap-3" onclick="pickGui(' + i + ')"><span class="w-7 h-7 shrink-0 rounded-full bg-ink text-paper-light grid place-items-center font-kai text-[14px]">' + '甲乙丙丁'.charAt(i) + '</span><span class="min-w-0"><b class="font-kai text-[17px]">' + o.n + '</b><span class="block text-[12px] text-ink-400 mt-[2px]">' + o.d + '</span></span></button>';
+  }).join('');
+  toggleGuiOpts(true);
+  renderGuiDots();
+  renderGuiStat();
+}
+function pickGui(i) {
+  const g = GUI[guiIdx], o = g.opts[i];
+  Object.keys(o.fx).forEach(function (k) { gui[k] += o.fx[k]; });
+  if (gui.tags.indexOf(o.tag) < 0) gui.tags.push(o.tag);
+  gui.log.push({ t: g.yr, age: g.age, x: g.ageT + '岁，' + o.n + '。' + gfill(o.r) });
+  guiPara('ml-11 pl-4 border-l-2 border-zhu/50 text-[16px] leading-[2] font-kai text-ink', '【' + o.n + '】' + gfill(o.r));
+  $('guiNextText').textContent = guiIdx < GUI.length - 1 ? '续 · 又一岁' : '行笄礼';
+  toggleGuiOpts(false);
+  renderGuiStat();
+}
+function guiNext() {
+  if (guiJi) { toMatch(); return; }
+  if (guiIdx < GUI.length - 1) { guiIdx++; showGui(); return; }
+  guiJi = true;
+  $('guiAt').textContent = '其二 · 闺阁岁时 · 永和二年 · 二月';
+  $('guiHead').textContent = '笄礼既成（十五岁）';
+  guiSeal('笄', '永和二年 · 二月 · 笄礼', false);
+  guiPara('text-[16px] leading-[2] text-ink-600 font-kai pl-11', '二月吉日，本家为你行笄礼。阿母为你绾发加笄，族中女眷环坐观礼。自此你不再是垂髫小女，小字“' + xiao + '”只在家人口中唤起。');
+  guiPara('text-[16px] leading-[2] text-ink-600 font-kai pl-11', '闺中三载，族中评你“' + gui.tags.join('、') + '”。' + (gui.ying <= -15 ? '从妹阿蕖与你形影不离，阿母看在眼里，暗暗有了主意。' : '') + '消息很快传遍乌衣巷——及笄之女，冰人登门只在旦夕。');
+  $('guiNextText').textContent = '冰人登门 · 议婚';
+  renderGuiDots();
+}
+function toMatch() {
+  if (!natal) return;
+  houseLeft = 2 + (gui ? gui.house : 0);
+  go(3);
+  rollHouse(true);
+}
+function rollHouse(first) {
+  if (!first) {
+    if (houseLeft <= 0) return;
+    houseLeft--;
+  }
+  $('houseLeft').textContent = houseLeft;
+  $('btnReHouse').classList.toggle('opacity-40', houseLeft <= 0);
+  spin($('hSur'), function () {
+    house = rnd(CLANS.filter(function (c) { return c.id !== natal.id && (!house || c.id !== house.id); }));
+    lordP = rnd(LORDS);
+    renderHouse();
+  });
+}
+function matchInfo() {
+  const a = natal, b = house;
+  let score = 78, word = '', note = '';
+  if (a.type !== b.type) {
+    score = 52;
+    word = '女郎是' + a.type + '，' + b.jun + b.sur + '氏却是' + b.type + '。侨吴之婚，世所罕见——当年陆氏辞王丞相之聘，至今为人称道。然两家若成，江东庄田与朝中清望可以相济。';
+    note = '侨吴联姻：夫家族人或有隔阂，阿家初时较冷淡。';
+  } else if (b.tier.indexOf('次门') >= 0) {
+    score = 45;
+    word = '桓氏如今手握荆州兵马，郎君前程不可限量。只是旧族多言其“兵家子”，女郎下嫁，须得自重身份，方不堕家声。';
+    note = '下嫁次门：女君威望起点较高，然阿家心存芥蒂。';
+  } else if (a.tier.indexOf('次门') >= 0) {
+    score = 58;
+    word = b.jun + b.sur + '氏肯与桓家议婚，已是看重征西大将军的面子。入门之后，女郎行事须格外守礼，莫让人说“兵家女不知礼”。';
+    note = '高攀甲族：郎君之宠起点略低，须以礼法立威。';
+  } else {
+    score = 86;
+    word = '两家皆是南渡衣冠，门户相当。' + b.sur + '郎年少清俊，起家便是' + lordP.o + '，京中多少人家盼着这门婚事。女郎的福气，在后头呢。';
+    note = '门当户对：诸项起点均衡。';
+  }
+  return { score: score, word: word, note: note };
+}
+function renderHouse() {
+  const b = house;
+  $('hSur').textContent = b.sur;
+  $('hTitle').textContent = b.jun + b.sur + '氏';
+  $('hType').textContent = b.type;
+  $('hTier').textContent = b.tier;
+  $('hRoot').textContent = b.root + '，居于' + b.seat;
+  $('hFeng').textContent = '家风：' + b.feng;
+  $('lordInfo').innerHTML = '<b class="font-kai text-[20px]">' + b.sur + lordP.m + '</b>，字' + lordP.z + '，年二十，起家' + lordP.o + '。好清谈，善隶书。<br><span class="text-[13px] text-ink-400">冰人私下透露：郎君房中已有一良家妾宋氏，侍奉多年，颇得倚重，尚无所出。</span>';
+  const m = matchInfo();
+  $('matchWord').textContent = '“' + m.word + '”';
+  $('matchBar').style.width = m.score + '%';
+  $('matchVal').textContent = m.score >= 80 ? '上上' : (m.score >= 55 ? '中上' : '中下');
+  $('matchNote').textContent = m.note;
+}
+function toRites() {
+  if (!house) return;
+  riteIdx = 0; lineIdx = 0;
+  $('storyBox').innerHTML = '';
+  go(4);
+  showRiteHead();
+  showLine();
+}
+function fill(t) {
+  return t.split('{X}').join(xiao).split('{H}').join(house.sur).split('{L}').join(house.sur + lordP.m).split('{Z}').join(lordP.z).split('{O}').join(lordP.o);
+}
+function showRiteHead() {
+  const r = RITES[riteIdx];
+  $('storyAt').textContent = r.at + ' · 六礼之' + '一二三四五六'.charAt(riteIdx);
+  $('storyHead').textContent = r.h;
+  $('riteNote').textContent = '礼注：' + r.note;
+  const d = document.createElement('div');
+  d.className = 'flex items-center gap-3 ' + (riteIdx > 0 ? 'pt-3' : '');
+  d.innerHTML = '<span class="w-8 h-8 shrink-0 bg-zhu text-paper-light font-kai text-[16px] grid place-items-center rounded-[3px] rotate-[-4deg] shadow">' + r.n.charAt(1) + '</span><span class="text-[13px] tracking-[0.4em] text-zhu">' + r.n + '</span><span class="flex-1 h-px bg-ink/15"></span>';
+  $('storyBox').appendChild(d);
+}
+function showLine() {
+  const ln = RITES[riteIdx].lines[lineIdx];
+  const who = ln[0], txt = fill(ln[1]);
+  const d = document.createElement('div');
+  if (!who) {
+    d.className = 'text-[16px] leading-[2] text-ink-600 font-kai pl-11';
+    d.textContent = txt;
+  } else {
+    d.className = 'flex items-start gap-3 pl-11';
+    const tag = document.createElement('span');
+    tag.className = 'shrink-0 mt-[5px] px-2 py-[2px] text-[12px] tracking-[0.2em] rounded-[2px] ' + (who === '你' ? 'bg-zhu text-paper-light' : 'bg-ink text-paper-light');
+    tag.textContent = who === '你' ? '你（' + xiao + '）' : who;
+    const p = document.createElement('p');
+    p.className = 'font-kai text-[17px] leading-[1.9] text-ink';
+    p.textContent = '“' + txt + '”';
+    d.appendChild(tag);
+    d.appendChild(p);
+  }
+  $('storyBox').appendChild(d);
+  $('storyBox').scrollTop = $('storyBox').scrollHeight;
+  const last = riteIdx === RITES.length - 1 && lineIdx === RITES[riteIdx].lines.length - 1;
+  $('btnRiteText').textContent = last ? '礼成 · 新妇入府' : '续 读';
+}
+function nextRite() {
+  if (lineIdx < RITES[riteIdx].lines.length - 1) {
+    lineIdx++;
+    showLine();
+    return;
+  }
+  if (riteIdx < RITES.length - 1) {
+    riteIdx++;
+    lineIdx = 0;
+    showRiteHead();
+    showLine();
+    return;
+  }
+  createSave();
+  go(5);
+}
+function createSave() {
+  const n = natal, h = house, lp = lordP;
+  const m = matchInfo();
+  const mom = rnd(CLANS.filter(function (c) { return c.id !== h.id && c.id !== n.id; }));
+  const mixed = n.type !== h.type;
+  const g = gui || { xian: 0, wei: 0, chong: 0, jia: 0, zi: 0, ying: 0, house: 0, tags: [], log: [] };
+  const cl = function (v) { return Math.max(0, Math.min(100, Math.round(v))); };
+  const chron = [
+    { t: '永和二年', age: 15, x: '九月亲迎，却扇礼成，嫁入' + h.jun + h.sur + '氏为女君；十月接掌后院钥匙，始主中馈。冰人旧评：' + m.note, tag: '入府' },
+    { t: '永和二年', age: 15, x: '二月行笄礼' + (g.tags.length ? '，族中评曰“' + g.tags.join('、') + '”' : '') + '。是春，' + h.jun + h.sur + '氏遣使纳采，冰人说合。', tag: '及笄' }
+  ].concat(g.log.slice().reverse().map(function (x) { return { t: x.t, age: x.age, x: x.x, tag: '闺阁' }; }));
+  const s = {
+    natal: n.id, house: h.id, year: 2, month: 10, xun: 0, turn: 1,
+    me: {
+      xiao: xiao,
+      age: 15,
+      wei: cl((h.tier.indexOf('次门') >= 0 ? 56 : 48) + g.wei),
+      xian: cl(50 + g.xian),
+      chong: cl((n.tier.indexOf('次门') >= 0 ? 36 : 42) + g.chong),
+      zi: Math.max(0, 320 + g.zi),
+      jia: cl((mixed ? 34 : (h.tier.indexOf('次门') >= 0 ? 38 : 45)) + g.jia)
+    },
+    lord: { name: h.sur + lp.m, zi: lp.z, office: lp.o, age: 20 },
+    jia: { name: mom.sur + '氏', clan: mom.id, age: 45 },
+    people: [
+      { id: 'ying', name: n.sur + '蕖', call: '阿蕖', rank: 4, age: 15, role: '媵 · 女君从妹，随嫁而来', origin: n.jun + n.sur + '氏旁支', chong: 28, yuan: cl(18 + g.ying), ye: 22, knot: g.ying <= -15 ? '与阿姊自幼同席，情分甚笃；只怕入府后名分有别，渐行渐远' : '同为本家之女，阿姊为女君，自己却只得为媵，心有不甘', home: 'dongxiang', status: 'ok' },
+      { id: 'song', name: '宋碧玉', call: '宋氏', rank: 3, age: 20, role: '良妾 · 郎君房中旧人', origin: '丹阳宋氏，寒门良家', chong: 58, yuan: 40, ye: 55, knot: '先于女君侍奉郎君，惟恐新妇入门、嫡子降生后己身无所依', home: 'xiyuan', status: 'ok' },
+      { id: 'tao', name: '桃叶', call: '桃叶', rank: 2, age: 17, role: '侍妾 · 秦淮歌者', origin: '秦淮渡口歌伎，无宗族可依', chong: 66, yuan: 20, ye: 35, knot: '出身伎家，惧色衰爱弛、无所依托', home: 'shuige', status: 'ok' },
+      { id: 'man', name: '阿蛮', call: '阿蛮', rank: 0, age: 16, role: '婢 · 西院使女', origin: '家生婢，籍属' + h.sur + '氏', chong: 8, yuan: 30, ye: 40, knot: '受宋氏役使多年，暗慕郎君', home: 'bishe', status: 'ok' }
+    ],
+    kids: [],
+    chron: chron,
+    flags: {}, done: {}, pending: null, settle: null,
+    log: [{ t: '永和二年十月上旬', x: '新妇入府，女君始主中馈。冰人旧评：' + m.note }]
+  };
+  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  $('sumMe').textContent = n.sur + '氏';
+  $('sumJia').textContent = mom.sur + '氏太夫人';
+  $('sumYing').textContent = '阿蕖（' + n.sur + '蕖）';
+  $('sumIntro').textContent = '你年十五，九月嫁入' + h.jun + h.sur + '氏，十月便接过了后院的钥匙。阿舅早逝，郎君' + h.sur + lp.m + '年方二十，今任' + lp.o + '，北堂奉养寡居的阿家' + mom.sur + '氏。依礼，你为女君，主中馈，掌后院钥匙与婢仆名籍；妾媵晨省于你，日后庶出子女亦以你为嫡母。然礼是礼，人心是人心。';
+  $('sumGui').textContent = '闺中所得：' + (g.tags.length ? g.tags.join('、') : '无') + '。入府起点——威望 ' + s.me.wei + ' · 贤名 ' + s.me.xian + ' · 郎君之宠 ' + s.me.chong + ' · 阿家之意 ' + s.me.jia + ' · 私库 ' + s.me.zi + ' 缗。';
+}
+
+function wuyiMenuToggle(e) {
+  e.stopPropagation();
+  const d = document.getElementById('wuyiMenuDrop');
+  const open = d.classList.contains('hidden');
+  d.classList.toggle('hidden', !open);
+  d.classList.toggle('flex', open);
+  document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function (e) {
+  const w = document.getElementById('wuyiMenu');
+  const d = document.getElementById('wuyiMenuDrop');
+  if (w && d && !w.contains(e.target)) {
+    d.classList.add('hidden');
+    d.classList.remove('flex');
+    document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', 'false');
+  }
+});
+
+(function init() {
+  renderSteps();
+  try {
+    if (localStorage.getItem(KEY)) { $('contLink').classList.remove('hidden'); }
+  } catch (e) {}
+  aiState();
+})();
+
+/* ===== 墨灵 AI 配置（各页共用 localStorage: wuyi_ai_cfg_v1） ===== */
+var AI_KEY = 'wuyi_ai_cfg_v1';
+const AI_PRESETS = {
+  deepseek: { proto: 'openai', url: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  openai: { proto: 'openai', url: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  moonshot: { proto: 'openai', url: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
+  qwen: { proto: 'openai', url: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
+  zhipu: { proto: 'openai', url: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
+  siliconflow: { proto: 'openai', url: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
+  ollama: { proto: 'openai', url: 'http://localhost:11434/v1', model: 'qwen2.5:7b' },
+  anthropic: { proto: 'anthropic', url: 'https://api.anthropic.com/v1', model: 'claude-3-5-haiku-latest' }
+};
+function aiCfg() {
+  try { const c = JSON.parse(localStorage.getItem(AI_KEY) || 'null'); return c && typeof c === 'object' ? c : null; } catch (e) { return null; }
+}
+function aiEndpoint(c) {
+  let u = String(c.url || '').trim().replace(/\/+$/, '');
+  if (c.proto === 'anthropic') {
+    if (!/\/messages$/.test(u)) u += /\/v\d+$/.test(u) ? '/messages' : '/v1/messages';
+  } else if (!/\/chat\/completions$/.test(u)) {
+    u += /\/v\d+$/.test(u) ? '/chat/completions' : '/v1/chat/completions';
+  }
+  return u;
+}
+function aiState() {
+  const c = aiCfg();
+  const el = $('aiState');
+  if (!el) return;
+  if (c && c.on !== false && c.url && c.model) {
+    el.textContent = '已接入 · ' + c.model + (c.lastOk ? ' · 已测通' : ' · 未测试');
+    el.className = 'text-zhu';
+  } else {
+    el.textContent = '未配置 · 将以本地模拟应答';
+    el.className = '';
+  }
+}
+function aiForm() {
+  return {
+    on: $('aiOn').checked,
+    proto: $('aiProto').value,
+    url: $('aiUrl').value.trim(),
+    model: $('aiModel').value.trim(),
+    key: $('aiKey').value.trim(),
+    temp: $('aiTemp').value,
+    maxTokens: $('aiMax').value,
+    timeout: $('aiTimeout').value
+  };
+}
+function aiPreview() {
+  const c = aiForm();
+  $('aiEp').textContent = c.url ? 'POST ' + aiEndpoint(c) : 'POST （请先填写接口地址）';
+  $('aiHdr').textContent = c.proto === 'anthropic'
+    ? 'x-api-key: <密钥> · anthropic-version: 2023-06-01'
+    : 'Authorization: Bearer <密钥>';
+}
+function openAi() {
+  const c = aiCfg() || { on: true, proto: 'openai', url: '', model: '', key: '', temp: 0.8, maxTokens: 400, timeout: 30 };
+  $('aiOn').checked = c.on !== false;
+  $('aiProto').value = c.proto || 'openai';
+  $('aiUrl').value = c.url || '';
+  $('aiModel').value = c.model || '';
+  $('aiKey').value = c.key || '';
+  $('aiKey').type = 'password';
+  $('aiTemp').value = c.temp != null ? c.temp : 0.8;
+  $('aiMax').value = c.maxTokens || 400;
+  $('aiTimeout').value = c.timeout || 30;
+  $('aiPreset').value = '';
+  $('aiMsg').textContent = '';
+  aiPreview();
+  $('aiModal').classList.remove('hidden');
+  $('aiModal').classList.add('flex');
+}
+function closeAi() {
+  $('aiModal').classList.add('hidden');
+  $('aiModal').classList.remove('flex');
+  aiState();
+}
+function applyPreset(v) {
+  const p = AI_PRESETS[v];
+  if (!p) return;
+  $('aiProto').value = p.proto;
+  $('aiUrl').value = p.url;
+  $('aiModel').value = p.model;
+  aiPreview();
+}
+function aiMsg(t, ok) {
+  $('aiMsg').textContent = t;
+  $('aiMsg').className = 'text-[12px] leading-relaxed ' + (ok ? 'text-[#4f6b4a]' : 'text-zhu');
+}
+function saveAi(silent) {
+  const c = aiForm();
+  if (c.on && (!c.url || !c.model)) { aiMsg('接口地址与模型名不可为空；若暂不接入，请取消勾选「启用」。'); return null; }
+  const old = aiCfg() || {};
+  c.lastOk = old.lastOk && old.url === c.url && old.model === c.model && old.key === c.key ? old.lastOk : '';
+  try { localStorage.setItem(AI_KEY, JSON.stringify(c)); } catch (e) { aiMsg('保存失败：浏览器禁止本地存储。'); return null; }
+  if (!silent) aiMsg('已保存。后宅、日程舆图对话、宅事自由输入将共用此配置。', true);
+  aiState();
+  return c;
+}
+function clearAi() {
+  try { localStorage.removeItem(AI_KEY); } catch (e) {}
+  openAi();
+  aiMsg('已清除配置，游戏将使用本地模拟应答。', true);
+  aiState();
+}
+function testAi() {
+  const c = saveAi(true);
+  if (!c) return;
+  if (!c.on) { aiMsg('当前未启用，无需测试。'); return; }
+  aiMsg('正在测试连接：' + aiEndpoint(c) + ' …', true);
+  const sys = '你是东晋高门宅中的老仆，用一句不超过二十字的文言回话。';
+  const user = '女君唤你，应一声。';
+  const headers = { 'Content-Type': 'application/json' };
+  let body;
+  if (c.proto === 'anthropic') {
+    headers['x-api-key'] = c.key || '';
+    headers['anthropic-version'] = '2023-06-01';
+    headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    body = { model: c.model, system: sys, messages: [{ role: 'user', content: user }], max_tokens: 60 };
+  } else {
+    if (c.key) headers.Authorization = 'Bearer ' + c.key;
+    body = { model: c.model, messages: [{ role: 'system', content: sys }, { role: 'user', content: user }], max_tokens: 60, temperature: 0.7, stream: false };
+  }
+  const sec = parseInt(c.timeout, 10) || 30;
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(function () { if (ctl) ctl.abort(); }, sec * 1000);
+  const t0 = Date.now();
+  fetch(aiEndpoint(c), { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) {
+      clearTimeout(timer);
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + t.replace(/\s+/g, ' ').slice(0, 160));
+        const j = JSON.parse(t);
+        let out = c.proto === 'anthropic'
+          ? (j.content || []).map(function (x) { return x.text || ''; }).join('')
+          : (j.choices && j.choices[0] && ((j.choices[0].message && j.choices[0].message.content) || j.choices[0].text)) || '';
+        out = String(out).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (!out) throw new Error('返回内容为空');
+        return out;
+      });
+    })
+    .then(function (out) {
+      c.lastOk = new Date().toISOString();
+      try { localStorage.setItem(AI_KEY, JSON.stringify(c)); } catch (e) {}
+      aiMsg('连接成功（' + (Date.now() - t0) + ' ms）。模型回话：「' + out.slice(0, 60) + '」', true);
+      aiState();
+    })
+    .catch(function (e) {
+      clearTimeout(timer);
+      const m = e && e.name === 'AbortError' ? '请求超时（' + sec + ' 秒）' : (e && e.message ? e.message : String(e));
+      aiMsg('连接失败：' + m + '。若为 Failed to fetch，多为跨域（CORS）限制或地址错误，可改用支持 CORS 的中转地址；失败时游戏自动回退本地模拟。');
+    });
+}
+</script>
+<!-- 墨灵 AI 配置弹层 -->
+<div class="hidden fixed inset-0 z-[60] bg-ink/50 items-center justify-center" id="aiModal" onclick="if(event.target===this)closeAi()">
+<div class="w-[560px] max-h-[92vh] overflow-y-auto [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden bg-paper-light border border-ink/30 rounded-[4px] shadow-2xl p-6 text-ink">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-[12px] tracking-[0.4em] text-zhu">墨灵 · 接引</p>
+<h3 class="font-kai text-[26px]">AI 接口配置</h3>
+</div>
+<button class="text-ink-400 hover:text-ink text-[22px]" onclick="closeAi()"><iconify-icon icon="mdi:close"></iconify-icon></button>
+</div>
+<p class="text-[12px] text-ink-400 mt-1 leading-relaxed">配置仅保存在本机浏览器（localStorage 键 wuyi_ai_cfg_v1），供舆图人物叙话与宅事自由输入共用；未配置或调用失败时自动回退本地模拟。</p>
+<div class="mt-4 grid grid-cols-[88px_1fr] gap-x-3 gap-y-2.5 items-center text-[14px]">
+<label class="text-ink-400">快捷预设</label>
+<select class="h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px]" id="aiPreset" onchange="applyPreset(this.value)">
+<option value="">— 选择后自动填入地址与模型 —</option>
+<option value="deepseek">DeepSeek（deepseek-chat）</option>
+<option value="openai">OpenAI（gpt-4o-mini）</option>
+<option value="moonshot">月之暗面 Kimi（moonshot-v1-8k）</option>
+<option value="qwen">通义千问 DashScope 兼容模式（qwen-plus）</option>
+<option value="zhipu">智谱 GLM（glm-4-flash）</option>
+<option value="siliconflow">硅基流动（Qwen2.5-7B）</option>
+<option value="ollama">本地 Ollama（qwen2.5:7b）</option>
+<option value="anthropic">Anthropic Claude（Messages 协议）</option>
+</select>
+<label class="text-ink-400">接口协议</label>
+<select class="h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px]" id="aiProto" onchange="aiPreview()">
+<option value="openai">OpenAI 兼容（/chat/completions）</option>
+<option value="anthropic">Anthropic（/v1/messages）</option>
+</select>
+<label class="text-ink-400">接口 URL</label>
+<input class="h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px] font-mono text-[13px]" id="aiUrl" oninput="aiPreview()" placeholder="https://api.deepseek.com/v1" type="text"/>
+<label class="text-ink-400">模型名</label>
+<input class="h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px] font-mono text-[13px]" id="aiModel" placeholder="deepseek-chat" type="text"/>
+<label class="text-ink-400">API 密钥</label>
+<div class="flex gap-2">
+<input class="flex-1 h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px] font-mono text-[13px]" id="aiKey" placeholder="sk-…（本地 Ollama 可留空）" type="password"/>
+<button class="px-2 border border-ink/25 rounded-[3px] text-ink-400 hover:text-ink" onclick="const k=$('aiKey');k.type=k.type==='password'?'text':'password'" type="button"><iconify-icon icon="mdi:eye-outline"></iconify-icon></button>
+</div>
+<label class="text-ink-400">温度</label>
+<div class="flex items-center gap-3">
+<input class="w-20 h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px]" id="aiTemp" max="2" min="0" step="0.1" type="number"/>
+<span class="text-ink-400 text-[13px]">最大字数 token</span>
+<input class="w-20 h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px]" id="aiMax" max="4000" min="50" step="50" type="number"/>
+<span class="text-ink-400 text-[13px]">超时(秒)</span>
+<input class="w-16 h-9 px-2 bg-white/70 border border-ink/25 rounded-[3px]" id="aiTimeout" max="120" min="5" step="5" type="number"/>
+</div>
+<label class="text-ink-400">启用</label>
+<label class="flex items-center gap-2 text-[13px]"><input class="accent-[#a23b2c]" id="aiOn" type="checkbox"/>启用真实 AI（取消则始终本地模拟）</label>
+</div>
+<div class="mt-4 p-3 bg-ink/5 border border-ink/10 rounded-[3px] text-[12px] leading-relaxed">
+<p class="text-ink-400">实际请求</p>
+<p class="font-mono text-ink break-all" id="aiEp">POST</p>
+<p class="font-mono text-ink-400 break-all" id="aiHdr"></p>
+<p class="font-mono text-ink-400 break-all">Body: {"model","messages":[{"role":"system"},{"role":"user"}…],"temperature","max_tokens"}</p>
+</div>
+<p class="mt-3 min-h-[18px]" id="aiMsg"></p>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-5 py-2 bg-ink text-paper-light rounded-[3px] tracking-[0.2em] hover:bg-ink-800" onclick="saveAi()">保 存</button>
+<button class="px-5 py-2 border border-zhu/60 text-zhu rounded-[3px] tracking-[0.1em] hover:bg-zhu/5" onclick="testAi()">保存并测试连接</button>
+<button class="ml-auto px-4 py-2 text-ink-400 hover:text-zhu text-[13px]" onclick="clearAi()">清除配置</button>
+</div>
+</div>
+</div>
+</body>
+</html>

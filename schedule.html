@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>乌衣深院 · 踩点与子嗣</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: { DEFAULT: '#1f1b16', 800: '#2b261f', 600: '#4a4236', 400: '#7a6f5e', 200: '#b9ad97' },
+        paper: { DEFAULT: '#efe5cf', light: '#f6efdf', dark: '#e2d4b6' },
+        zhu: { DEFAULT: '#a8322a', light: '#c4553f' },
+        dai: '#3f5a56',
+        jin: '#a8843f'
+      },
+      fontFamily: {
+        song: ['"Songti SC"', '"STSong"', '"Noto Serif SC"', '"SimSun"', 'serif'],
+        kai: ['"Kaiti SC"', '"STKaiti"', '"KaiTi"', '"Songti SC"', 'serif']
+      }
+    }
+  }
+};
+</script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#15120e] font-song">
+<div class="absolute left-1/2 top-1/2 w-[1280px] h-[720px] origin-center overflow-hidden bg-paper text-ink flex flex-col" id="stage">
+<script>
+(function () {
+  var s = document.getElementById('stage');
+  function fit() {
+    var k = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    s.style.transform = 'translate(-50%, -50%) scale(' + k + ')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_85%_15%,rgba(120,95,60,0.16),transparent_40%),radial-gradient(circle_at_5%_95%,rgba(60,50,40,0.14),transparent_45%)]"></div>
+<header class="relative z-20 shrink-0 flex flex-col whitespace-nowrap border-b border-ink/15 bg-paper-light/70">
+<div class="h-[50px] px-5 flex items-center gap-4">
+<a class="flex items-center gap-2 shrink-0" href="home.html">
+<span class="w-8 h-8 bg-zhu text-paper-light font-kai text-[12px] leading-[12px] grid place-items-center rounded-[3px]">晋<br/>宅</span>
+<span class="font-kai text-[21px] tracking-[0.15em]">乌衣深院</span>
+</a>
+<div class="text-[12px] text-ink-600 leading-tight shrink-0">
+<p><span id="tName"></span> · 女君</p>
+<p><b class="text-ink text-[13px]" id="tDate"></b></p>
+</div>
+<div class="flex items-center gap-2 text-[12px]">
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="主中馈之威"><iconify-icon class="text-zhu" icon="mdi:shield-crown-outline"></iconify-icon>威望<b id="tWei"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="宗族与士林之评"><iconify-icon class="text-dai" icon="mdi:feather"></iconify-icon>贤名<b id="tXian"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="郎君之宠"><iconify-icon class="text-zhu" icon="mdi:heart-outline"></iconify-icon>宠<b id="tChong"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="阿家之意"><iconify-icon class="text-jin" icon="mdi:home-heart"></iconify-icon>阿家<b id="tJia"></b></span>
+<span class="flex items-center gap-1 px-2 py-1 rounded-[3px] bg-ink/5" title="女君私库"><iconify-icon class="text-jin" icon="mdi:treasure-chest-outline"></iconify-icon><b id="tZi"></b>缗</span>
+</div>
+<nav class="ml-auto flex items-center gap-1 text-[14px] shrink-0">
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="mansion.html"><iconify-icon icon="mdi:home-group"></iconify-icon>后宅</a>
+<a class="px-3 py-1.5 rounded-[3px] bg-ink text-paper-light flex items-center gap-1" href="schedule.html"><iconify-icon icon="mdi:map-marker-path"></iconify-icon>踩点</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="event.html"><iconify-icon icon="mdi:chat-processing-outline"></iconify-icon>宅事</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="roster.html"><iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon>位份册</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="promote.html"><iconify-icon icon="mdi:stairs-up"></iconify-icon>晋升</a>
+<a class="px-3 py-1.5 rounded-[3px] hover:bg-ink/10 flex items-center gap-1" href="chronicle.html"><iconify-icon icon="mdi:script-text-outline"></iconify-icon>纪事</a>
+</nav>
+<div class="relative shrink-0" id="wuyiMenu">
+<button aria-expanded="false" aria-label="打开页面菜单" class="w-9 h-9 grid place-items-center rounded-[3px] border border-ink/30 hover:bg-ink/10" id="wuyiMenuBtn" onclick="wuyiMenuToggle(event)" title="卷目 · 诸页"><iconify-icon class="text-[20px]" icon="mdi:menu"></iconify-icon></button>
+<div class="hidden absolute right-0 top-[calc(100%+10px)] w-[248px] flex-col gap-[2px] p-2 rounded-[4px] bg-paper-light border border-ink/20 shadow-[0_12px_30px_rgba(31,27,22,0.28)] z-50" id="wuyiMenuDrop">
+<p class="px-3 pt-1 pb-2 mb-1 text-[11px] tracking-[0.4em] text-zhu border-b border-dashed border-ink/20">卷 目 · 诸 页</p>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="home.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:book-open-variant"></iconify-icon><span class="flex-1 font-kai text-[16px]">启卷</span><span class="text-[11px] text-ink-400">闺阁 · 说亲 · 于归</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="mansion.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:home-group"></iconify-icon><span class="flex-1 font-kai text-[16px]">后宅</span><span class="text-[11px] text-ink-400">诸院全景</span></a>
+<a aria-current="page" class="flex items-center gap-2 px-3 py-2 rounded-[3px] bg-ink text-paper-light text-[14px]" href="schedule.html"><iconify-icon class="text-[18px]" icon="mdi:map-marker-path"></iconify-icon><span class="flex-1 font-kai text-[16px]">踩点</span><span class="text-[11px] text-paper-dark/70">墨书 · 舆图 · 叙话</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="event.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:chat-processing-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">宅事</span><span class="text-[11px] text-ink-400">处置家事</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="roster.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:book-open-page-variant-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">位份册</span><span class="text-[11px] text-ink-400">人物 · 心结</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="kid.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:baby-face-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">子嗣</span><span class="text-[11px] text-ink-400">教养 · 婚宦 · 生平</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="match.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:ring"></iconify-icon><span class="flex-1 font-kai text-[16px]">婚配</span><span class="text-[11px] text-ink-400">议婚 · 遣媒 · 六礼</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="clans.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:bank-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">世家</span><span class="text-[11px] text-ink-400">诸姓人物 · 交游</span></a>
+<a class="flex items-center gap-2 pl-9 pr-3 py-1.5 rounded-[3px] hover:bg-ink/10 text-[13px]" href="clan.html"><iconify-icon class="text-[16px] text-zhu" icon="mdi:family-tree"></iconify-icon><span class="flex-1 font-kai text-[15px]">世家谱牒</span><span class="text-[11px] text-ink-400">一姓详情 · 姻亲</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="promote.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:stairs-up"></iconify-icon><span class="flex-1 font-kai text-[16px]">晋升</span><span class="text-[11px] text-ink-400">月终议位</span></a>
+<a class="flex items-center gap-2 px-3 py-2 rounded-[3px] hover:bg-ink/10 text-[14px]" href="chronicle.html"><iconify-icon class="text-[18px] text-zhu" icon="mdi:script-text-outline"></iconify-icon><span class="flex-1 font-kai text-[16px]">纪事</span><span class="text-[11px] text-ink-400">生平 · 子孙谱</span></a>
+</div>
+</div>
+<script>
+    function wuyiMenuToggle(e) {
+      e.stopPropagation();
+      const d = document.getElementById('wuyiMenuDrop');
+      const open = d.classList.contains('hidden');
+      d.classList.toggle('hidden', !open);
+      d.classList.toggle('flex', open);
+      document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    document.addEventListener('click', function (e) {
+      const w = document.getElementById('wuyiMenu');
+      const d = document.getElementById('wuyiMenuDrop');
+      if (w && d && !w.contains(e.target)) {
+        d.classList.add('hidden');
+        d.classList.remove('flex');
+        document.getElementById('wuyiMenuBtn').setAttribute('aria-expanded', 'false');
+      }
+    });
+    </script>
+</div>
+<!-- 时辰行动点 · 融于顶栏 -->
+<div class="h-[28px] px-5 flex items-center gap-3 border-t border-dashed border-ink/15 bg-paper/60 text-[12px]" id="clock"></div>
+</header>
+<main class="relative z-10 flex-1 min-h-0 flex gap-4 p-4">
+<!-- 大地图踩点 -->
+<section class="w-[700px] shrink-0 flex flex-col min-h-0">
+<div class="flex items-end gap-3 shrink-0">
+<h2 class="font-kai text-[28px] leading-none shrink-0" id="viewTitle">府中墨书 · 踩点</h2>
+<p class="min-w-0 truncate text-[12px] text-ink-400" id="viewHint">输入指令或点选字句，行走府中。</p>
+<span class="ml-auto shrink-0" id="aiPill"></span>
+<div class="flex shrink-0 rounded-[3px] border border-ink/30 overflow-hidden text-[13px]">
+<button class="px-2.5 py-1 flex items-center gap-1 bg-ink text-paper-light" id="vw-mud" onclick="setView('mud')"><iconify-icon icon="mdi:script-text-outline"></iconify-icon>墨书</button>
+<button class="px-2.5 py-1 flex items-center gap-1 hover:bg-ink/10" id="vw-map" onclick="setView('map')"><iconify-icon icon="mdi:map-outline"></iconify-icon>舆图</button>
+</div>
+</div>
+<div class="relative mt-3 flex-1 min-h-0 rounded-[4px] border border-ink/15 overflow-hidden bg-[radial-gradient(circle_at_30%_25%,#f6efdf,#e2d4b6_75%)]" id="map"></div>
+<div class="hidden mt-3 flex-1 min-h-0 flex-col rounded-[4px] border border-ink/20 overflow-hidden bg-[linear-gradient(180deg,#f6efdf,#ece0c6)] shadow-[inset_0_0_40px_rgba(120,95,60,0.12)]" id="mud">
+<div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-3 space-y-1.5 text-[14px] leading-relaxed [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="mudLog"></div>
+<div class="shrink-0 px-4 pt-2 pb-3 border-t border-dashed border-ink/25 bg-paper-light/80">
+<div class="flex flex-wrap gap-1.5 max-h-[58px] overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="mudQuick"></div>
+<form class="mt-2 flex items-center gap-2" onsubmit="return mudSubmit(event)">
+<span class="shrink-0 max-w-[240px] truncate font-kai text-[14px] text-zhu" id="mudPrompt"></span>
+<input autocomplete="off" class="flex-1 min-w-0 px-3 py-2 bg-paper border border-ink/25 rounded-[3px] text-[14px] outline-none focus:border-zhu" id="mudIn" maxlength="120" placeholder="输入指令，如：看 · 去 北堂 · 叙话 桃叶 · 做 1 · 帮助"/>
+<button class="px-5 py-2 bg-ink text-paper-light rounded-[3px] text-[14px] tracking-[0.2em] hover:bg-ink-800 shrink-0">行</button>
+</form>
+</div>
+</div>
+<div class="mt-3 shrink-0 flex items-center gap-3 p-3 rounded-[4px] bg-ink text-paper-light">
+<iconify-icon class="text-[24px] text-jin" icon="mdi:map-marker-radius-outline"></iconify-icon>
+<p class="flex-1 min-w-0 text-[13px] leading-snug" id="planSum"></p>
+<a class="hidden px-4 py-2 bg-zhu rounded-[3px] text-[14px] shrink-0" href="event.html" id="pendLink">先处置宅事</a>
+<a class="hidden px-4 py-2 bg-jin rounded-[3px] text-[14px] shrink-0" href="chronicle.html" id="endLink">终章 · 传家</a>
+<button class="px-3 py-2 border border-paper-light/40 rounded-[3px] text-[13px] hover:bg-paper-light/10 disabled:opacity-40 shrink-0" id="btnSkip1" onclick="skipTime(9)" title="按惯常日子过一季；遇家事待决即停">闲度一季</button>
+<button class="px-3 py-2 border border-paper-light/40 rounded-[3px] text-[13px] hover:bg-paper-light/10 disabled:opacity-40 shrink-0" id="btnSkip2" onclick="skipTime(36)" title="按惯常日子过一年；遇家事待决即停">闲度一年</button>
+<button class="px-5 py-2 bg-zhu rounded-[3px] text-[15px] tracking-[0.15em] hover:bg-zhu-light disabled:opacity-40 shrink-0" id="btnEnd" onclick="endXun()">结 旬</button>
+</div>
+</section>
+<!-- 所在 · 行迹 · 子嗣 -->
+<section class="flex-1 min-w-0 flex flex-col min-h-0">
+<div class="shrink-0 flex items-center gap-1 text-[14px]">
+<button class="px-3 py-1.5 rounded-[3px] flex items-center gap-1 bg-ink text-paper-light" id="tab-place" onclick="setTab('place')"><iconify-icon icon="mdi:map-marker-outline"></iconify-icon>所在</button>
+<button class="px-3 py-1.5 rounded-[3px] flex items-center gap-1 hover:bg-ink/10" id="tab-log" onclick="setTab('log')"><iconify-icon icon="mdi:shoe-print"></iconify-icon>行迹</button>
+<button class="px-3 py-1.5 rounded-[3px] flex items-center gap-1 hover:bg-ink/10" id="tab-kids" onclick="setTab('kids')"><iconify-icon icon="mdi:human-female-boy"></iconify-icon>子嗣养成</button>
+<a class="ml-auto text-[12px] text-zhu flex items-center gap-1 hover:underline" href="chronicle.html"><iconify-icon icon="mdi:family-tree"></iconify-icon>子孙谱<b id="askCnt"></b></a>
+</div>
+<div class="mt-2 flex-1 min-h-0 overflow-y-auto overflow-x-hidden space-y-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="pane-place"></div>
+<div class="hidden mt-2 flex-1 min-h-0 overflow-y-auto overflow-x-hidden space-y-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="pane-log"></div>
+<div class="hidden mt-2 flex-1 min-h-0 flex-col" id="pane-kids">
+<div class="shrink-0 p-3 rounded-[4px] bg-paper-light/80 border border-ink/10" id="heirBar"></div>
+<div class="mt-3 flex-1 min-h-0 overflow-y-auto space-y-2 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="kidList"></div>
+</div>
+</section>
+</main>
+<!-- 结旬结果 -->
+<div class="hidden absolute inset-0 z-40 bg-ink/60 items-center justify-center" id="resultMask">
+<div class="w-[560px] max-h-[86%] flex flex-col rounded-[4px] bg-paper-light border border-ink/20 shadow-2xl overflow-hidden">
+<div class="px-6 py-4 bg-ink text-paper-light flex items-center gap-3">
+<iconify-icon class="text-[24px] text-jin" icon="mdi:script-text-outline"></iconify-icon>
+<p class="font-kai text-[22px]">旬终录</p>
+<span class="ml-auto text-[13px] opacity-80" id="resDate"></span>
+</div>
+<ul class="flex-1 min-h-0 overflow-y-auto px-6 py-4 space-y-2 text-[14px] leading-relaxed [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="resList"></ul>
+<div class="px-6 py-4 border-t border-dashed border-ink/20 flex items-center gap-3">
+<div class="flex-1 text-[13px]" id="resEv"></div>
+<a class="hidden px-4 py-2 bg-jin text-paper-light rounded-[3px] text-[14px] items-center gap-1" href="promote.html" id="resPromo"><iconify-icon icon="mdi:seal-variant"></iconify-icon>月终议位</a>
+<a class="hidden px-4 py-2 bg-dai text-paper-light rounded-[3px] text-[14px]" href="chronicle.html" id="resAsk">家事 · 纪事</a>
+<a class="px-4 py-2 border border-ink/30 rounded-[3px] text-[14px]" href="mansion.html">回后宅</a>
+<a class="px-5 py-2 bg-zhu text-paper-light rounded-[3px] text-[14px]" href="event.html" id="resGoEv">处置宅事</a>
+<button class="px-4 py-2 border border-ink/30 rounded-[3px] text-[14px]" onclick="document.getElementById('resultMask').classList.add('hidden');document.getElementById('resultMask').classList.remove('flex');">续过日子</button>
+</div>
+</div>
+</div>
+<!-- 叙话（AI / 模拟） -->
+<div class="hidden absolute inset-0 z-40 bg-ink/60 items-center justify-center" id="talkMask">
+<div class="w-[820px] h-[600px] flex flex-col rounded-[4px] bg-paper-light border border-ink/20 shadow-2xl overflow-hidden">
+<div class="px-5 py-3 bg-ink text-paper-light flex items-center gap-3 shrink-0">
+<span class="w-11 h-11 rounded-full grid place-items-center font-kai text-[20px] text-paper-light shrink-0" id="tkAva"></span>
+<div class="min-w-0">
+<p class="font-kai text-[20px] leading-tight" id="tkName"></p>
+<p class="text-[12px] opacity-80 truncate" id="tkSub"></p>
+</div>
+<span class="ml-auto text-[12px] px-2 py-1 rounded-[3px] flex items-center gap-1 shrink-0" id="tkMode"></span>
+<button class="px-4 py-1.5 border border-paper-light/40 rounded-[3px] text-[13px] hover:bg-paper-light/10 shrink-0" onclick="closeTalk()">告 退</button>
+</div>
+<div class="shrink-0 px-5 py-2 text-[12px] text-ink-600 leading-relaxed border-b border-dashed border-ink/20 bg-paper/60" id="tkInfo"></div>
+<div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 py-4 space-y-3 [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden" id="tkBox"></div>
+<div class="shrink-0 px-5 py-3 border-t border-dashed border-ink/20">
+<div class="flex flex-wrap gap-1.5 mb-2" id="tkQuick"></div>
+<form class="flex gap-2" onsubmit="return sendTalk(event)">
+<input autocomplete="off" class="flex-1 min-w-0 px-3 py-2 bg-paper border border-ink/25 rounded-[3px] text-[14px] outline-none focus:border-zhu" id="tkIn" maxlength="120" placeholder="以女君口吻说话，如：近来院中可还缺些什么？"/>
+<button class="px-6 py-2 bg-zhu text-paper-light rounded-[3px] text-[14px] tracking-[0.2em] disabled:opacity-40" id="tkSend">言</button>
+</form>
+<p class="mt-1.5 text-[11px] text-ink-400" id="tkHint"></p>
+</div>
+</div>
+</div>
+<div class="hidden absolute left-1/2 bottom-[90px] -translate-x-1/2 z-50 px-5 py-2.5 rounded-[3px] bg-ink text-paper-light text-[14px] shadow-xl" id="toast"></div>
+</div>
+<script>
+/* ===== 共用核心（各页一致） ===== */
+const KEY = 'wuyi_jin_save_v1';
+const CLAN_MIN = { wang: ['王', '琅琊'], xie: ['谢', '陈郡'], yu: ['庾', '颍川'], huan: ['桓', '谯国'], xi: ['郗', '高平'], gu: ['顾', '吴郡'], lu: ['陆', '吴郡'], yu2: ['虞', '会稽'] };
+const RANKS = ['婢', '御婢', '侍妾', '良妾', '媵'];
+const XUN = ['上旬', '中旬', '下旬'];
+const EVENT_META = [
+  { id: 'hu_seat', name: '家宴争席', loc: 'zhengyuan', who: '宋氏 · 阿虎', min: 1, need: ['nu', 'hu'] },
+  { id: 'tao_preg', name: '桃叶有娠', loc: 'shuige', who: '桃叶', min: 2 },
+  { id: 'man_favor', name: '婢女得幸', loc: 'bishe', who: '阿蛮 · 宋氏', min: 3 },
+  { id: 'zhongkui', name: '中馈亏空', loc: 'kufang', who: '宋氏 · 阿家', min: 4 },
+  { id: 'ying_knot', name: '媵妹心结', loc: 'dongxiang', who: '阿蕖', min: 5 },
+  { id: 'chen_xing', name: '晨省之争', loc: 'zhengyuan', who: '桃叶 · 宋氏', min: 1, repeat: true }
+];
+function cn(n) {
+  const d = '〇一二三四五六七八九十';
+  if (n <= 10) return d[n];
+  if (n < 20) return '十' + d[n - 10];
+  return d[Math.floor(n / 10)] + '十' + (n % 10 ? d[n % 10] : '');
+}
+function clamp(v) { return Math.max(0, Math.min(100, Math.round(v))); }
+function defaultSave() {
+  return {
+    natal: 'wang', house: 'xie', year: 2, month: 10, xun: 0, turn: 1,
+    me: { xiao: '令则', age: 15, wei: 48, xian: 50, chong: 42, zi: 320, jia: 45 },
+    lord: { name: '谢朗', zi: '玄度', office: '尚书吏部郎', age: 20 },
+    jia: { name: '庾氏', clan: 'yu', age: 45 },
+    people: [
+      { id: 'ying', name: '王蕖', call: '阿蕖', rank: 4, age: 15, role: '媵 · 女君从妹，随嫁而来', origin: '琅琊王氏旁支', chong: 28, yuan: 18, ye: 22, knot: '同为本家之女，阿姊为女君，自己却只得为媵，心有不甘', home: 'dongxiang', status: 'ok' },
+      { id: 'song', name: '宋碧玉', call: '宋氏', rank: 3, age: 20, role: '良妾 · 郎君房中旧人', origin: '丹阳宋氏，寒门良家', chong: 58, yuan: 40, ye: 55, knot: '先于女君侍奉郎君，惟恐新妇入门、嫡子降生后己身无所依', home: 'xiyuan', status: 'ok' },
+      { id: 'tao', name: '桃叶', call: '桃叶', rank: 2, age: 17, role: '侍妾 · 秦淮歌者', origin: '秦淮渡口歌伎，无宗族可依', chong: 66, yuan: 20, ye: 35, knot: '出身伎家，惧色衰爱弛、无所依托', home: 'shuige', status: 'ok' },
+      { id: 'man', name: '阿蛮', call: '阿蛮', rank: 0, age: 16, role: '婢 · 西院使女', origin: '家生婢，籍属谢氏', chong: 8, yuan: 30, ye: 40, knot: '受宋氏役使多年，暗慕郎君', home: 'bishe', status: 'ok' }
+    ],
+    kids: [],
+    flags: {}, done: {}, pending: null, settle: null,
+    log: [{ t: '永和二年十月上旬', x: '新妇入府，女君始主中馈。' }]
+  };
+}
+function saveGame(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+function loadSave() {
+  try {
+    const r = localStorage.getItem(KEY);
+    if (r) {
+      const o = JSON.parse(r);
+      if (!o.v || o.v < 2) { upgradeSave(o); saveGame(o); }
+      return o;
+    }
+  } catch (e) {}
+  const s = upgradeSave(defaultSave());
+  saveGame(s);
+  return s;
+}
+/* ===== 一世传家扩展（各页一致，兼容旧存档） ===== */
+const ERAS = [[345, '永和'], [357, '升平'], [362, '隆和'], [363, '兴宁'], [366, '太和'], [371, '咸安'], [373, '宁康'], [376, '太元'], [397, '隆安'], [402, '元兴'], [405, '义熙'], [419, '元熙'], [420, '永初'], [423, '景平'], [424, '元嘉'], [454, '孝建'], [457, '大明'], [465, '泰始'], [472, '泰豫'], [473, '元徽'], [477, '昇明'], [479, '建元'], [483, '永明']];
+const TRAITS = ['敏慧', '憨直', '温婉', '倔强', '多情', '疏放', '沉静', '好武', '善谋', '孤高'];
+const WAYS = {
+  yan: { n: '严教', d: '督课极严，才学进益快，亲近渐疏' },
+  kuan: { n: '慈养', d: '温言抚育，亲近日深，进益平平' },
+  fang: { n: '任其天性', d: '不加拘束，所长随性情而显' },
+  li: { n: '礼法立身', d: '重仪容德行，日后宜婚宜仕' }
+};
+function pickOne(a) { return a[Math.floor(Math.random() * a.length)]; }
+function eraOf(y) {
+  const ad = 344 + y;
+  let e = ERAS[0];
+  ERAS.forEach(function (x) { if (ad >= x[0]) e = x; });
+  return [e[1], ad - e[0] + 1];
+}
+function yearStr(y) {
+  const e = eraOf(y);
+  return e[0] + (e[1] === 1 ? '元' : (e[1] < 100 ? cn(e[1]) : String(e[1]))) + '年';
+}
+function relName(v) { return v >= 80 ? '世交' : (v >= 60 ? '通好' : (v >= 40 ? '泛泛' : (v >= 20 ? '嫌隙' : '世仇'))); }
+function fillKid(s, k) {
+  if (!k.trait) k.trait = pickOne(TRAITS);
+  if (!k.way) k.way = k.raise === 'me' ? 'li' : pickOne(['yan', 'kuan', 'fang', 'li']);
+  if (k.bond === undefined) k.bond = k.raise === 'me' ? 55 : 30;
+  if (!k.life) k.life = [];
+  if (!k.gen) k.gen = s.gen || 1;
+  if (k.father === undefined) k.father = null;
+  if (k.alive === undefined) k.alive = true;
+  return k;
+}
+function upgradeSave(s) {
+  if (!s || s.v >= 2) return s;
+  s.v = 2;
+  s.gen = s.gen || 1;
+  if (!s.me.age) s.me.age = 23;
+  if (s.lord.alive === undefined) s.lord.alive = true;
+  if (!s.jia.age) s.jia.age = 52;
+  if (s.jia.alive === undefined) s.jia.alive = true;
+  const ages = { ying: 20, song: 27, tao: 21, man: 19 };
+  s.people.forEach(function (p) { if (!p.age) p.age = ages[p.id] || 22; });
+  s.kids.forEach(function (k) { fillKid(s, k); });
+  s.clans = s.clans || {};
+  Object.keys(CLAN_MIN).forEach(function (c) {
+    if (c !== s.house && !s.clans[c]) s.clans[c] = { rel: c === s.natal ? 72 : (c === s.jia.clan ? 60 : 40 + Math.floor(Math.random() * 15)) };
+  });
+  if (!s.chron) s.chron = [{ t: yearStr(s.year), age: s.me.age, x: (s.year > 2 ? '嫁入' + CLAN_MIN[s.house][1] + CLAN_MIN[s.house][0] + '氏已' + cn(s.year - 2) + '载，主中馈。' : '新妇入' + CLAN_MIN[s.house][1] + CLAN_MIN[s.house][0] + '氏，始主中馈。') + '家族纪事自此落笔。', tag: '入府' }];
+  if (!s.asks) s.asks = [];
+  if (!s.favor) s.favor = {};
+  return s;
+}
+function chronAdd(s, x, tag) {
+  if (!s.chron) s.chron = [];
+  s.chron.unshift({ t: yearStr(s.year), age: s.me.age, x: x, tag: tag || '' });
+  if (s.chron.length > 400) s.chron.length = 400;
+}
+function dateStr(s) { return yearStr(s.year) + cn(s.month) + '月' + XUN[s.xun]; }
+function meName(s) { return s.meName || (CLAN_MIN[s.natal][0] + '氏'); }
+function P(s, id) { return s.people.find(function (p) { return p.id === id; }); }
+function K(s, id) { return s.kids.find(function (k) { return k.id === id; }); }
+function metaOf(id) { return EVENT_META.find(function (e) { return e.id === id; }); }
+function pickEvent(s) {
+  if (s.pending) return s.pending;
+  for (let i = 0; i < EVENT_META.length; i++) {
+    const e = EVENT_META[i];
+    if (!e.repeat && !s.done[e.id] && s.turn >= e.min && (!e.need || e.need.every(function (id) { return K(s, id); }))) return e.id;
+  }
+  return 'chen_xing';
+}
+function heirScore(s, k) {
+  const base = (k.jing + k.tan + k.shu + k.yi) / 4;
+  let back = k.di ? s.me.wei : (k.mother === 'me' ? s.me.wei : (P(s, k.mother) ? P(s, k.mother).chong : 20));
+  if (!k.di && k.raise === 'me') back = (back + s.me.wei) / 2;
+  return Math.round(base * 0.55 + back * 0.3 + (k.di ? 15 : 0) + Math.min(k.age, 10));
+}
+function rankCheck(s) {
+  const out = [];
+  s.people.forEach(function (p) {
+    if (p.status === 'gone') return;
+    if (p.chong >= 85 && p.rank <= 2) {
+      p.rank++; p.chong -= 10;
+      out.push(p.call + ' 宠眷日盛，郎君请于女君，升为' + RANKS[p.rank]);
+    } else if (p.chong <= 12 && p.rank >= 2 && p.rank < 4) {
+      p.rank--;
+      out.push(p.call + ' 久不当夕，退为' + RANKS[p.rank]);
+    }
+    if (p.yuan >= 85 && p.status !== 'yuan') {
+      p.status = 'yuan';
+      out.push(p.call + ' 积怨已深，心结转为「怨」，恐生事端');
+    } else if (p.yuan < 60 && p.status === 'yuan') {
+      p.status = 'ok';
+      out.push(p.call + ' 心结稍解，怨气渐平');
+    }
+  });
+  if (s.me.wei < 20 && !s.flags.lostKey) {
+    s.flags.lostKey = true;
+    out.push('女君威望不振，阿家收回库房钥匙，暂令宋氏协理中馈');
+  } else if (s.me.wei >= 40 && s.flags.lostKey) {
+    s.flags.lostKey = false;
+    out.push('阿家将库房钥匙交还女君');
+  }
+  return out;
+}
+function addLog(s, x) {
+  s.log.unshift({ t: dateStr(s), x: x });
+  if (s.log.length > 30) s.log.length = 30;
+}
+function renderTop(s) {
+  document.getElementById('tName').textContent = meName(s);
+  document.getElementById('tDate').textContent = dateStr(s) + ' · ' + (s.me.age || 23) + '岁';
+  document.getElementById('tWei').textContent = s.me.wei;
+  document.getElementById('tXian').textContent = s.me.xian;
+  document.getElementById('tChong').textContent = s.me.chong;
+  document.getElementById('tJia').textContent = s.me.jia;
+  document.getElementById('tZi').textContent = s.me.zi;
+}
+/* ===== 共用核心结束 ===== */
+
+const S = loadSave();
+
+/* ===== 家族人生逻辑（日程页与纪事页一致） ===== */
+const ORD = ['长', '次', '三', '四', '五', '六', '七', '八', '九', '十'];
+const BOY_N = ['阿麟', '阿昙', '阿练', '阿螭', '阿戎', '阿宁', '阿兴', '阿灵', '阿度', '阿秀', '阿元', '阿胡', '阿玄', '阿迈', '阿遏', '阿末', '阿镇', '阿蒙'];
+const GIRL_N = ['阿蓁', '阿韶', '阿令', '阿媛', '阿蕙', '阿姜', '阿英', '阿容', '阿妙', '阿瑶', '阿薇', '阿纨', '阿蕴', '阿嫣'];
+const MING = ['琰', '珣', '珉', '邈', '靖', '焕', '涣', '恬', '肃', '韶', '玄', '祎', '瑗', '湛', '朗', '弘'];
+const OFF = {
+  shi: ['州郡主簿', '著作佐郎', '秘书郎', '尚书郎', '中书侍郎', '黄门侍郎', '吏部尚书', '中书令', '尚书仆射'],
+  jun: ['北府参军', '军府司马', '将军府长史', '鹰扬将军', '一州刺史', '都督诸军事']
+};
+function kidAvg(k) { return (k.jing + k.tan + k.shu + k.yi) / 4; }
+function life(k, x, tag) {
+  if (!k.life) k.life = [];
+  k.life.unshift({ t: yearStr(S.year), age: k.age, x: x });
+  if (k.life.length > 30) k.life.length = 30;
+  chronAdd(S, k.name + '：' + x, tag || '子孙');
+}
+function hasAsk(kidId, kind) { return S.asks.some(function (a) { return a.kid === kidId && (!kind || a.kind === kind); }); }
+function clanLabel(c) { return c ? CLAN_MIN[c][1] + CLAN_MIN[c][0] + '氏' : '寒门'; }
+function marryKid(k, opt, how) {
+  const heartMatch = !!(k.heart && (opt.heart || (opt.clan && k.heart.clan === opt.clan)));
+  let marr;
+  if (heartMatch) {
+    marr = '相得';
+    k.bond = clamp(k.bond + 10);
+  } else if (k.heart) {
+    k.bond = clamp(k.bond - (how === 'mother' ? 14 : 6));
+    if (k.trait === '倔强' && Math.random() < 0.45) {
+      k.waitTo = k.age + 2;
+      if (opt.clan && S.clans[opt.clan]) S.clans[opt.clan].rel = clamp(S.clans[opt.clan].rel - 6);
+      life(k, '闻许婚' + opt.who + '，闭门绝食三日，誓不肯从。家中终是心软，婚议暂罢。心里仍念着' + k.heart.who + '。', '婚');
+      return { ok: false, t: k.name + '性子倔强，闭门绝食三日不肯应婚。' + opt.who + '一家颇觉失了颜面，此婚暂罢。' };
+    }
+    marr = (k.trait === '多情' || Math.random() < 0.4) ? '怨偶' : '相敬';
+  } else {
+    marr = (k.yi + k.shu) / 2 + Math.random() * 40 > 55 ? '相得' : '相敬';
+  }
+  k.spouse = opt.who + (opt.clan ? '（' + clanLabel(opt.clan) + '）' : (opt.low ? '（出身寒微）' : ''));
+  k.marr = marr;
+  const old = k.heart;
+  k.heart = null;
+  k.heartKnown = false;
+  if (k.sex === '女') k.away = true;
+  else k.wife = { name: opt.clan ? CLAN_MIN[opt.clan][0] + '氏' : opt.who, clan: opt.clan || null, yuan: marr === '怨偶' ? 40 : 20, age: Math.max(14, k.age - 2) };
+  if (opt.clan && S.clans[opt.clan]) S.clans[opt.clan].rel = clamp(S.clans[opt.clan].rel + 15);
+  if (opt.low) { S.me.xian = clamp(S.me.xian - 8); S.me.wei = clamp(S.me.wei - 3); }
+  const byTxt = how === 'lord' ? '郎君作主，' : (how === 'elder' ? '族中尊长作主，' : (how === 'heart' ? '顺其心意，' : '女君择定，'));
+  const txt = byTxt + (k.sex === '女' ? '嫁与' : '娶') + k.spouse + '。夫妇' + (marr === '相得' ? '相得，琴瑟和鸣' : (marr === '相敬' ? '相敬如宾' : '貌合神离')) + (old && !heartMatch ? '；旧日心上人' + old.who + '，从此只作一场旧梦' : '') + (opt.low ? '；士林有“婚宦失类”之讥' : '') + '。';
+  life(k, txt, '婚');
+  return { ok: true, t: k.name + '：' + txt };
+}
+function careerKid(k, mode, clan) {
+  if (!k.ming) k.ming = pickOne(MING);
+  const avg = kidAvg(k) + (k.di ? 8 : 0) + (mode === 'tuo' ? 15 : 0);
+  let track, txt;
+  if (mode === 'jia') { track = 'zhuang'; txt = '留家主持庄园与宗族庶务'; }
+  else if (k.trait === '好武' && Math.random() < 0.7) { track = 'jun'; k.office = 0; txt = '投笔从戎，起为北府参军'; }
+  else if ((k.trait === '疏放' || k.trait === '孤高') && mode === 'free' && Math.random() < 0.5) { track = 'yin'; txt = '不应州郡辟召，隐居东山，以清谈啸咏自适'; }
+  else if (k.trait === '沉静' && mode === 'free' && Math.random() < 0.35) { track = 'fo'; txt = '好老庄释典，与名僧往还，无意仕进'; }
+  else if (avg < 28 && mode === 'free') { track = 'zhuang'; txt = '中正未予品第，归家经营庄园'; }
+  else {
+    track = 'shi';
+    const lv = avg >= 62 ? 2 : (avg >= 46 ? 1 : 0);
+    k.office = lv;
+    txt = '中正评为' + ['五品', '三品', '二品'][lv] + '，起家' + OFF.shi[lv];
+  }
+  k.track = track;
+  k.career = txt;
+  if (mode === 'tuo' && clan && S.clans[clan]) { S.clans[clan].rel = clamp(S.clans[clan].rel - 5); S.me.zi = Math.max(0, S.me.zi - 60); }
+  life(k, '取名“' + k.ming + '”。' + txt + '。', '仕');
+  return k.name + '（名' + k.ming + '）' + txt + '。';
+}
+/* ===== 家族人生逻辑结束 ===== */
+
+function alive(id) { const p = P(S, id); return p && p.status !== 'gone'; }
+function homeKids() { return S.kids.filter(function (k) { return k.alive !== false && !k.away; }); }
+function teachable() { return homeKids().filter(function (k) { return k.age >= 3 && k.age < 18; }); }
+function concs() { return S.people.filter(function (p) { return p.status !== 'gone' && p.rank >= 1; }); }
+function lordOn() { return S.lord.alive !== false; }
+function strip(x) { return String(x).replace(/<[^>]+>/g, ''); }
+function momName(id) {
+  if (id === 'me') return meName(S);
+  const p = P(S, id);
+  if (p) return p.call;
+  if (id && id.indexOf('in:') === 0) { const f = K(S, id.slice(3)); return f && f.wife ? f.wife.name : '新妇'; }
+  return '—';
+}
+
+/* ===== 墨灵 AI 接口（启卷 · 踩点 · 宅事三页一致） ===== */
+const AI_KEY = 'wuyi_ai_cfg_v1';
+function aiCfg() {
+  try { const c = JSON.parse(localStorage.getItem(AI_KEY) || 'null'); return c && typeof c === 'object' ? c : null; } catch (e) { return null; }
+}
+function aiReady(c) {
+  c = c || aiCfg();
+  return !!(c && c.on !== false && c.url && c.model);
+}
+function aiEndpoint(c) {
+  let u = String(c.url || '').trim().replace(/\/+$/, '');
+  if (c.proto === 'anthropic') {
+    if (!/\/messages$/.test(u)) u += /\/v\d+$/.test(u) ? '/messages' : '/v1/messages';
+  } else if (!/\/chat\/completions$/.test(u)) {
+    u += /\/v\d+$/.test(u) ? '/chat/completions' : '/v1/chat/completions';
+  }
+  return u;
+}
+function aiChat(messages, opt, cfg) {
+  const c = cfg || aiCfg();
+  opt = opt || {};
+  if (!aiReady(c)) return Promise.reject(new Error('未配置 AI'));
+  const sys = messages.filter(function (m) { return m.role === 'system'; }).map(function (m) { return m.content; }).join('\n');
+  const rest = messages.filter(function (m) { return m.role !== 'system'; });
+  const temp = isNaN(parseFloat(c.temp)) ? 0.8 : parseFloat(c.temp);
+  const maxT = opt.max || parseInt(c.maxTokens, 10) || 400;
+  const headers = { 'Content-Type': 'application/json' };
+  let body;
+  if (c.proto === 'anthropic') {
+    headers['x-api-key'] = c.key || '';
+    headers['anthropic-version'] = '2023-06-01';
+    headers['anthropic-dangerous-direct-browser-access'] = 'true';
+    body = { model: c.model, system: sys, messages: rest, max_tokens: maxT, temperature: Math.min(1, temp) };
+  } else {
+    if (c.key) headers.Authorization = 'Bearer ' + c.key;
+    body = { model: c.model, messages: (sys ? [{ role: 'system', content: sys }] : []).concat(rest), temperature: temp, max_tokens: maxT, stream: false };
+  }
+  const sec = parseInt(c.timeout, 10) || 30;
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = setTimeout(function () { if (ctl) ctl.abort(); }, sec * 1000);
+  return fetch(aiEndpoint(c), { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) {
+      clearTimeout(timer);
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + t.replace(/\s+/g, ' ').slice(0, 140));
+        let j;
+        try { j = JSON.parse(t); } catch (e) { throw new Error('返回的不是 JSON：' + t.slice(0, 80)); }
+        let out = '';
+        if (c.proto === 'anthropic') out = (j.content || []).map(function (x) { return x.text || ''; }).join('');
+        else if (j.choices && j.choices[0]) out = (j.choices[0].message && j.choices[0].message.content) || j.choices[0].text || '';
+        out = String(out || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+        if (!out) throw new Error('返回内容为空' + (j.error ? '：' + (j.error.message || JSON.stringify(j.error)) : ''));
+        return out;
+      });
+    }, function (e) {
+      clearTimeout(timer);
+      if (e && e.name === 'AbortError') throw new Error('请求超时（' + sec + ' 秒）');
+      throw new Error('网络或跨域（CORS）错误：' + (e && e.message ? e.message : e));
+    });
+}
+
+/* ===== 大地图踩点 · 每旬十二时辰 ===== */
+const SHI = ['卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥', '子', '丑', '寅'];
+const PH = ['晨', '昼', '暮', '夜'];
+const XUN_SHI = 12;
+const LOCS = {
+  beitang: { name: '北堂', sub: '阿家所居', x: 35, y: 11, icon: 'mdi:temple-buddhist-outline', desc: '阿家所居。佛龛前一盏长明灯常年不灭，檀香与药香混在一处。' },
+  shuige: { name: '水阁', sub: '临池 · 桃叶', x: 11, y: 24, icon: 'mdi:waves', desc: '临池而筑，四面竹帘，池中养着几尾赤鲤，常有人倚栏试曲。' },
+  shuzhai: { name: '书斋', sub: '郎君清谈处', x: 58, y: 24, icon: 'mdi:bookshelf', desc: '郎君书斋。满架书卷与麈尾，案上常摊着未写完的笺。' },
+  xiyuan: { name: '西院', sub: '宋氏所居', x: 11, y: 50, icon: 'mdi:home-variant-outline', desc: '宋氏所居。院中一株老石榴，廊下晾着针黹与旧衣。' },
+  zhengyuan: { name: '正寝', sub: '女君主院', x: 35, y: 40, icon: 'mdi:home-city-outline', desc: '女君主院。堂上设屏风坐榻，妾媵晨省皆拜于阶下。' },
+  dongxiang: { name: '东厢', sub: '媵所居', x: 58, y: 50, icon: 'mdi:window-shutter', desc: '东厢。窗下一架织机，本家带来的箱笼尚未全开。' },
+  zhongting: { name: '中庭', sub: '曲廊 · 紫藤', x: 35, y: 64, icon: 'mdi:flower-pollen-outline', desc: '诸院交汇处，曲廊、古井与一架紫藤，仆婢往来必经。' },
+  bishe: { name: '婢舍', sub: '使女杂役', x: 11, y: 78, icon: 'mdi:broom', desc: '使女杂役所居，灶烟与皂角气味终日不散，最是消息灵通之处。' },
+  kufang: { name: '库房', sub: '庖厨 · 中馈', x: 31, y: 89, icon: 'mdi:key-chain-variant', desc: '库房与庖厨相连，绢帛米粮、钱缗账簿尽在此处，钥匙即中馈之权。' },
+  jiashu: { name: '家塾', sub: '子弟受学', x: 58, y: 77, icon: 'mdi:school-outline', desc: '家塾。塾师授《孝经》《论语》，廊下挂着子弟习字的纸。' },
+  fumen: { name: '府门', sub: '乌头门', x: 68, y: 63, icon: 'mdi:gate', desc: '府门。乌头大门，门吏日夜看守；女眷出府，门吏须禀北堂。' },
+  wuyixiang: { name: '乌衣巷', sub: '王谢朱门', x: 85, y: 53, icon: 'mdi:road-variant', out: true, desc: '乌衣巷口。诸家朱门相望，牛车往来，清谈之声隔墙可闻。' },
+  taoyedu: { name: '桃叶渡', sub: '秦淮渡口', x: 87, y: 31, icon: 'mdi:sail-boat', out: true, desc: '秦淮桃叶渡。画舫与渡船挤在柳荫下，歌声随水而来。' },
+  dongshi: { name: '东市', sub: '建康市肆', x: 87, y: 75, icon: 'mdi:storefront-outline', out: true, desc: '建康东市。吴绫蜀锦、海盐药材，牙婆与商贾吆喝不绝。' },
+  waguansi: { name: '瓦官寺', sub: '讲经进香', x: 87, y: 93, icon: 'mdi:pagoda', out: true, desc: '瓦官寺。寺塔高耸，沙门讲经，士女进香者络绎不绝。' },
+  taicheng: { name: '台城', sub: '宫城 · 尚书省', x: 87, y: 9, icon: 'mdi:castle', out: true, block: '宫禁重地，女眷不得入', desc: '台城，宫城与尚书省所在，郎君入值理事之处。' }
+};
+const EDGES = [
+  ['zhengyuan', 'beitang', 1], ['zhengyuan', 'xiyuan', 1], ['zhengyuan', 'dongxiang', 1], ['zhengyuan', 'zhongting', 1],
+  ['beitang', 'shuige', 2], ['beitang', 'shuzhai', 1], ['shuige', 'xiyuan', 1], ['shuzhai', 'dongxiang', 1],
+  ['xiyuan', 'bishe', 1], ['bishe', 'kufang', 1], ['zhongting', 'kufang', 1], ['zhongting', 'jiashu', 1],
+  ['dongxiang', 'jiashu', 1], ['zhongting', 'fumen', 1], ['fumen', 'wuyixiang', 1],
+  ['wuyixiang', 'taoyedu', 2], ['wuyixiang', 'dongshi', 2], ['wuyixiang', 'waguansi', 3]
+];
+const NPCS = [
+  { id: 'npc_aunt', at: 'wuyixiang', t: '本家从母', doing: '在本家门前送客', greet: '（拉住你的手上下打量）我的儿，在夫家可还好？像是清减了些。', quick: ['本家近来可好？', '夫家诸事尚可，从母放心。', '想请从母替我打听一桩事。'], say: ['（压低声音）你阿父前日还念着你，说夫家门第虽高，你也莫太委屈自己。', '子嗣最是要紧，有了嫡子，谁也越不过你去。', '（叹气）高门里的事，哪一桩不是绵里藏针。'] },
+  { id: 'npc_ya', at: 'dongshi', t: '东市牙婆', name: '吴媪', doing: '在绢行门口拉主顾', greet: '（满脸堆笑）哎哟，这不是府上的女君么！老身给女君见礼了。', quick: ['近来市上有何新鲜事？', '府里缺个手脚勤快的婢子。', '你可听过我府中的闲话？'], say: ['（凑近）女君不知，前几日还有人托老身打听府上西院那位的来历呢。', '要婢子容易，只是好的价钱也高，女君心里有数便是。', '建康城里的高门，哪家没几桩说不得的事？老身嘴紧着呢。'] },
+  { id: 'npc_seng', at: 'waguansi', t: '瓦官寺', name: '讲经沙门', doing: '在殿前为香客解经', greet: '（合十）檀越远来，可是心中有事？', quick: ['近来心绪难平，请上人开解。', '想为阿家与儿女祈福。', '何为“色即是空”？'], say: ['（微笑）心如止水，外物自来自去。檀越所执，未必是檀越所有。', '福田在心，不在香火多寡。', '世间恩怨，譬如池上涟漪，风过即平。'] },
+  { id: 'npc_boat', at: 'taoyedu', t: '渡头船娘', name: '阿秋', doing: '撑着小船候客', greet: '（把篙一横）女君要过渡么？今儿水平，稳当着呢。', quick: ['你在渡口多少年了？', '你可认得从前在此卖唱的桃叶？', '秦淮近来有何新闻？'], say: ['渡口的事，十成里倒有七成落进我耳朵。', '（笑）桃叶？她当年一开口，满河的船都停了篙。', '前些日子还有高门郎君半夜来渡口听曲呢，女君莫问是谁。'] }
+];
+function npcName(x) { return x.id === 'npc_aunt' ? CLAN_MIN[S.natal][0] + '家从母' : x.name; }
+function newWalk() { return { turn: S.turn, left: XUN_SHI, at: 'zhengyuan', did: {}, ye: null, out: false, res: [], talks: 0 }; }
+if (!S.walk || S.walk.turn !== S.turn || !LOCS[S.walk.at]) S.walk = newWalk();
+if (!S.talkMem) S.talkMem = {};
+function usedShi() { return XUN_SHI - S.walk.left; }
+function phase() { return Math.min(3, Math.floor(usedShi() / 3)); }
+function shiNow() { return SHI[Math.min(11, usedShi())]; }
+function rnd(key) {
+  const s = S.turn + ':' + key + ':' + phase();
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 10000) / 10000;
+}
+function kidHome(k) {
+  if (k.raise === 'me') return 'zhengyuan';
+  const p = P(S, k.raise);
+  if (p && p.status !== 'gone' && LOCS[p.home]) return p.home;
+  return String(k.raise || '').indexOf('in:') === 0 ? 'dongxiang' : 'zhengyuan';
+}
+function actors() {
+  const a = [];
+  if (S.jia.alive !== false) a.push({ key: 'jia', kind: 'jia', n: S.jia.name, t: '阿家', c: 'bg-jin' });
+  if (lordOn()) a.push({ key: 'lord', kind: 'lord', n: S.lord.name, t: '郎君', c: 'bg-ink' });
+  S.people.forEach(function (p) { if (p.status !== 'gone') a.push({ key: p.id, kind: 'conc', n: p.call, t: RANKS[p.rank], c: p.status === 'yuan' ? 'bg-zhu-light' : 'bg-dai', p: p }); });
+  homeKids().forEach(function (k) { if (k.age >= 5) a.push({ key: 'kid:' + k.id, kind: 'kid', n: k.name, t: k.title, c: k.di ? 'bg-zhu' : 'bg-ink-400', k: k }); });
+  NPCS.forEach(function (x) { a.push({ key: x.id, kind: 'npc', n: npcName(x), t: x.t, c: 'bg-ink-600', npc: x }); });
+  return a;
+}
+/* 人物去处由其作息与心意而定，玩家不能指使 */
+function whereIs(a) {
+  const ph = phase(), r = rnd(a.key);
+  if (a.kind === 'jia') {
+    if (ph === 0) return { at: 'beitang', doing: '在佛龛前诵晨经' };
+    if (ph === 1) return r < 0.25 ? { at: 'kufang', doing: '亲来库房翻看账簿' } : { at: 'beitang', doing: '倚榻听婢女读经' };
+    if (ph === 2) return { at: 'beitang', doing: '用过晚膳，捻着念珠' };
+    return { at: 'beitang', doing: '已安寝', sleep: true };
+  }
+  if (a.kind === 'lord') {
+    if (ph === 0) return r < 0.7 ? { at: 'taicheng', doing: '入台城理事' } : { at: 'shuzhai', doing: '晨起读书' };
+    if (ph === 1) return r < 0.45 ? { at: 'taicheng', doing: '在尚书省理事' } : (r < 0.7 ? { at: 'wuyixiang', doing: '与名士在巷口清谈' } : { at: 'shuzhai', doing: '临帖会客' });
+    if (ph === 2) {
+      if (r < 0.5) return { at: 'shuzhai', doing: '挑灯读《老子》' };
+      if (r < 0.5 + S.me.chong / 400) return { at: 'zhengyuan', doing: '踱来正寝闲坐' };
+      return alive('tao') ? { at: 'shuige', doing: '在水阁听曲' } : { at: 'shuzhai', doing: '独坐书斋' };
+    }
+    return { at: 'shuzhai', doing: '夜读未寝' };
+  }
+  if (a.kind === 'conc') {
+    const p = a.p, home = LOCS[p.home] ? p.home : 'xiyuan';
+    if (p.preg) return { at: home, doing: '有娠在身，闭门静养' };
+    if (ph === 0) {
+      if (p.rank >= 1 && p.status !== 'yuan' && r < 0.7) return { at: 'zhengyuan', doing: '来正寝晨省' };
+      return { at: home, doing: p.rank >= 1 ? (p.status === 'yuan' ? '称病未去晨省' : '晨起梳洗') : '洒扫庭院' };
+    }
+    if (ph === 1) {
+      if (p.id === 'song' && r < 0.35) return { at: 'kufang', doing: '在库房协理出入' };
+      if (p.rank === 0) return r < 0.45 ? { at: 'xiyuan', doing: '在西院听候使唤' } : (r < 0.75 ? { at: 'kufang', doing: '在庖厨帮工' } : { at: 'bishe', doing: '浆洗衣裳' });
+      if (home === 'shuige') return { at: home, doing: '倚栏试曲' };
+      if (r < 0.2) return { at: 'zhongting', doing: '在紫藤下闲坐' };
+      if (r < 0.32) return { at: 'shuige', doing: '在水阁看鱼' };
+      return { at: home, doing: '做针黹' };
+    }
+    if (ph === 2) {
+      if (lordOn() && p.rank >= 1 && r < p.chong / 250) return { at: 'shuzhai', doing: '往书斋送羹汤' };
+      return { at: home, doing: '对镜理妆' };
+    }
+    return { at: home, doing: p.rank === 0 ? '在灯下缝补' : '灯下独坐' };
+  }
+  if (a.kind === 'kid') {
+    const k = a.k, h = kidHome(k);
+    if (k.age < 14 && ph === 3) return { at: h, doing: '已睡下', sleep: true };
+    if (k.age >= 18 && k.sex === '男') {
+      if (ph === 1 && (k.track === 'shi' || k.track === 'jun')) return { at: 'taicheng', doing: '在官署当值' };
+      if (ph === 0) return S.jia.alive !== false && r < 0.5 ? { at: 'beitang', doing: '向祖母问安' } : { at: 'jiashu', doing: '督课弟侄' };
+      if (ph === 2 && r < 0.4) return { at: 'zhengyuan', doing: '来向女君昏定' };
+      return { at: 'shuzhai', doing: '读书会友' };
+    }
+    if (k.age < 6) return { at: h, doing: '在院中嬉戏' };
+    if (k.age < 18 && k.sex === '男' && ph <= 1) return { at: 'jiashu', doing: '在家塾读书' };
+    if (k.age < 18 && k.sex === '女' && ph === 1) return r < 0.4 ? { at: 'shuige', doing: '在水阁边扑蝶' } : { at: h, doing: '习书算女红' };
+    return { at: h, doing: ph === 2 ? '温书' : '闲坐' };
+  }
+  if (a.kind === 'npc') return ph === 3 ? null : { at: a.npc.at, doing: a.npc.doing };
+  return null;
+}
+let ALL = [];
+function scan() { ALL = actors().map(function (a) { a.w = whereIs(a); return a; }).filter(function (a) { return a.w; }); }
+function here(loc) { return ALL.filter(function (a) { return a.w.at === loc; }); }
+const G = (function () {
+  const g = {};
+  Object.keys(LOCS).forEach(function (k) { g[k] = []; });
+  EDGES.forEach(function (e) { g[e[0]].push([e[1], e[2]]); g[e[1]].push([e[0], e[2]]); });
+  return g;
+})();
+function route(from) {
+  const d = {}, prev = {}, done = {};
+  Object.keys(LOCS).forEach(function (k) { d[k] = Infinity; });
+  d[from] = 0;
+  for (;;) {
+    let u = null;
+    Object.keys(d).forEach(function (k) { if (!done[k] && d[k] < Infinity && (u === null || d[k] < d[u])) u = k; });
+    if (u === null) break;
+    done[u] = true;
+    G[u].forEach(function (e) { if (d[u] + e[1] < d[e[0]]) { d[e[0]] = d[u] + e[1]; prev[e[0]] = u; } });
+  }
+  return { d: d, prev: prev };
+}
+function dirOf(a, b) {
+  const A = LOCS[a], B = LOCS[b];
+  const dx = (B.x - A.x) * 7, dy = (B.y - A.y) * 5.1;
+  const ew = dx > 0 ? '东' : '西', ns = dy > 0 ? '南' : '北';
+  if (Math.abs(dx) > Math.abs(dy) * 1.8) return ew;
+  if (Math.abs(dy) > Math.abs(dx) * 1.8) return ns;
+  return ew + ns;
+}
+function toast(x) {
+  const t = document.getElementById('toast');
+  t.textContent = x;
+  t.classList.remove('hidden');
+  clearTimeout(toast.tm);
+  toast.tm = setTimeout(function () { t.classList.add('hidden'); }, 2600);
+  mudOut('warn', x);
+}
+function walkLog(stamp, x) {
+  S.walk.res.push({ s: stamp, x: x });
+  mudOut('ev', '<span class="text-zhu font-kai">' + stamp + '时</span>　' + x);
+}
+function pendPlace() { const m = S.pending ? metaOf(S.pending) : null; return m && LOCS[m.loc] ? LOCS[m.loc].name : '宅中'; }
+let endTimer = null;
+function checkEnd() {
+  if (S.walk.left > 0 || S.ended || T) return;
+  if (S.pending) { toast('十二时辰已尽，但宅事未决，须先往' + pendPlace() + '处置'); return; }
+  toast('十二时辰已尽，夜深结旬');
+  clearTimeout(endTimer);
+  endTimer = setTimeout(endXun, 900);
+}
+function moveTo(id) {
+  const w = S.walk, L = LOCS[id];
+  if (T) { toast('正与' + T.a.n + '叙话，请先告退'); return; }
+  if (S.ended || !L || id === w.at) return;
+  if (L.block) { toast(L.name + '：' + L.block); return; }
+  const r = route(w.at), cost = r.d[id];
+  if (!isFinite(cost)) return;
+  if (cost > w.left) { toast('往' + L.name + '需' + cn(cost) + '个时辰，本旬只余' + cn(w.left) + '个'); return; }
+  const path = [id];
+  while (path[0] !== w.at) path.unshift(r.prev[path[0]]);
+  const stamp = shiNow(), from = w.at;
+  w.left -= cost;
+  w.at = id;
+  let x = '自' + LOCS[from].name + (path.length > 2 ? '经' + path.slice(1, -1).map(function (k) { return LOCS[k].name; }).join('、') : '') + '至' + L.name + '（耗' + cn(cost) + '时辰）';
+  if (L.out && !w.out) {
+    w.out = true;
+    if (S.jia.alive !== false) { S.me.jia = clamp(S.me.jia - 2); x += '。门吏禀过北堂，阿家对女君出府颇有微词（阿家-2）'; }
+  }
+  walkLog(stamp, x + '。');
+  saveGame(S);
+  renderAll();
+  mudLook();
+  checkEnd();
+}
+function nightName(ye) {
+  if (!ye) return '未定（郎君自便）';
+  if (ye === 'me') return '请郎君过正寝';
+  if (ye === 'kid') return '灯下陪儿女';
+  if (ye === 'none') return '闭门焚香';
+  const p = P(S, ye);
+  return p ? '劝郎君往' + p.call + '处' : '未定';
+}
+function actsHere() {
+  const w = S.walk, at = w.at, ph = phase(), hs = here(at), a = [];
+  const lordHere = hs.some(function (x) { return x.kind === 'lord'; });
+  if (S.pending) {
+    const m = metaOf(S.pending);
+    if (m && m.loc === at) a.push({ id: 'ev', n: '处置宅事 · ' + m.name, d: m.who + ' 正在此候女君发落', fx: '转入宅事页', cost: 0, icon: 'mdi:alert-decagram-outline', hot: true });
+  }
+  if (at === 'beitang') {
+    if (S.jia.alive !== false) a.push({ id: 'xing', n: '定省北堂', d: '侍奉阿家朝食，陪诵经一卷', fx: '阿家+6 贤名+2', cost: 2, ph: [0], icon: 'mdi:human-female-boy' });
+    else a.push({ id: 'ji', n: '北堂上香', d: '于阿家灵前上香，诵经一卷', fx: '贤名+2', cost: 1, icon: 'mdi:candle' });
+  }
+  if (at === 'zhengyuan') {
+    if (concs().length) a.push({ id: 'li', n: '受妾媵晨省', d: '于正寝受诸妾拜见，申明位次', fx: '威望+5 诸妾怨+3', cost: 2, ph: [0], icon: 'mdi:account-group-outline', need: hs.some(function (x) { return x.kind === 'conc' && x.p.rank >= 1; }) ? '' : '妾媵此刻不在正寝' });
+    a.push({ id: 'shu', n: '读书临帖', d: '自读《列女传》《老子》，临卫夫人帖', fx: '贤名+1 · 心自安', cost: 2, ph: [0, 1, 2], icon: 'mdi:brush' });
+    if (lordOn()) a.push({ id: 'n:me', n: '遣婢请郎君', d: '备羹汤，请郎君今夜过正寝；来与不来，全凭他心意', fx: '定今旬夜事 · 郎君自决 · 或得娠', cost: 1, ph: [2, 3], night: true, icon: 'mdi:heart' });
+    if (homeKids().some(function (k) { return k.age < 18; })) a.push({ id: 'n:kid', n: '灯下陪儿女', d: '陪膝下儿女温书说话，郎君宿处任其自便', fx: '定今旬夜事 · 诸子亲近+3', cost: 2, ph: [2, 3], night: true, icon: 'mdi:human-female-girl' });
+    a.push({ id: 'n:none', n: '闭门焚香', d: '掩了院门焚香夜读，不问郎君宿处', fx: '定今旬夜事 · 威望+1', cost: 1, ph: [2, 3], night: true, icon: 'mdi:candle' });
+  }
+  if (at === 'kufang') a.push({ id: 'zhong', n: '理中馈', d: S.flags.lostKey ? '库钥暂在别人手中，只能调阅账簿副本' : '亲点库房出入，核婢仆名籍与月例', fx: S.flags.lostKey ? '威望+1' : '威望+3 私库+25', cost: 3, ph: [0, 1], icon: 'mdi:abacus' });
+  if (at === 'jiashu') {
+    teachable().forEach(function (k) {
+      const own = k.raise === 'me';
+      a.push({ id: 'jiao:' + k.id, n: '亲教' + k.name, d: k.trait + '之性 · ' + (own ? '以' + WAYS[k.way].n + '之道' : momName(k.raise) + '所养，嫡母代课'), fx: own ? WAYS[k.way].d : '以礼法课之 · 贤名+3 其母怨+4', cost: 3, ph: [0, 1], icon: k.sex === '男' ? 'mdi:book-education-outline' : 'mdi:needle' });
+    });
+  }
+  if (at === 'bishe' && alive('song')) a.push({ id: 'cha', n: '遣心腹婢暗查用度', d: '婢舍消息最灵，令心腹查西院、水阁月例去向', fx: '威望+3 宋氏怨+4 得线索', cost: 2, ph: [0, 1, 2], icon: 'mdi:magnify' });
+  if (at === 'zhongting') a.push({ id: 'xun', n: '巡行诸院', d: '查各院洒扫门户、仆婢勤惰', fx: '威望+2', cost: 1, ph: [0, 1, 2], icon: 'mdi:walk' });
+  if (at === 'shuzhai' && lordHere) {
+    a.push({ id: 'mo', n: '为郎君研墨', d: '陪郎君展卷，听他说些庄老玄言', fx: '郎君之宠+3', cost: 2, ph: [1, 2, 3], icon: 'mdi:fountain-pen-tip' });
+    concs().forEach(function (p) {
+      a.push({ id: 'n:' + p.id, n: '劝郎君往' + p.call + '处', d: '以女君之体劝其雨露均沾；郎君未必肯听', fx: '定今旬夜事 · ' + p.call + '怨-3 贤名+2', cost: 1, ph: [2, 3], night: true, icon: 'mdi:flower-outline' });
+    });
+  }
+  if (at === 'wuyixiang') a.push({ id: 'yan', n: '过本家叙谈', d: '携礼往' + CLAN_MIN[S.natal][0] + '家宅中，与叔母姊妹叙门第之谊', fx: '私库-40 威望+4 本家亲+3', cost: 3, ph: [1], icon: 'mdi:glass-wine' });
+  if (at === 'waguansi') a.push({ id: 'xiang', n: '进香礼佛', d: '在殿前拈香，为阿家与儿女祈福', fx: '贤名+2 私库-10', cost: 2, ph: [0, 1], icon: 'mdi:hands-pray' });
+  if (at === 'dongshi') a.push({ id: 'mai', n: '置办绢帛', d: '采买吴绫蜀锦，分赏各院', fx: '私库-30 诸妾怨-2', cost: 2, ph: [1], icon: 'mdi:shopping-outline' });
+  if (at === 'taoyedu') a.push({ id: 'you', n: '泛舟秦淮', d: '雇一叶小舟顺流看柳，散一散心', fx: '贤名-1 · 心自宽', cost: 2, ph: [1, 2], icon: 'mdi:rowing' });
+  a.forEach(function (o) {
+    let why = o.need || '';
+    if (!why && o.ph && o.ph.indexOf(ph) < 0) why = '须' + o.ph.map(function (i) { return PH[i]; }).join('/') + '时';
+    if (!why && o.night && w.ye) why = '今旬夜事已定';
+    if (!why && !o.night && o.id !== 'ev' && w.did[o.id]) why = '本旬已行';
+    if (!why && o.cost > w.left) why = '时辰不足';
+    if (!why && S.ended) why = '一生已尽';
+    o.why = why;
+  });
+  return a;
+}
+function doAct(id) {
+  if (T) { toast('正与' + T.a.n + '叙话，请先告退'); return; }
+  const o = actsHere().find(function (x) { return x.id === id; });
+  if (!o || o.why) return;
+  if (id === 'ev') { location.href = 'event.html'; return; }
+  const stamp = shiNow(), res = [];
+  if (o.night) {
+    S.walk.ye = id.slice(2);
+    const p = P(S, S.walk.ye);
+    if (S.walk.ye === 'me') res.push('你遣婢往书斋传话，请郎君今夜过正寝。');
+    else if (S.walk.ye === 'kid') res.push('今夜留在正寝，陪儿女灯下温书。');
+    else if (S.walk.ye === 'none') res.push('你吩咐掩了院门，今夜焚香独坐。');
+    else if (p) res.push('你劝郎君今夜往' + p.call + '处去。郎君含笑不语。');
+  } else {
+    S.walk.did[id] = true;
+    dayAct(id, res);
+  }
+  S.walk.left -= o.cost;
+  res.forEach(function (x) { walkLog(stamp, x); });
+  saveGame(S);
+  renderAll();
+  checkEnd();
+}
+
+/* ===== 渲染：舆图 · 时辰 · 所在 ===== */
+let TAB = 'place';
+const TAB_CLS = 'px-3 py-1.5 rounded-[3px] flex items-center gap-1';
+function setTab(t) {
+  TAB = t;
+  ['place', 'log', 'kids'].forEach(function (k) {
+    const p = document.getElementById('pane-' + k);
+    p.classList.toggle('hidden', k !== t);
+    if (k === 'kids') p.classList.toggle('flex', k === t);
+    document.getElementById('tab-' + k).className = TAB_CLS + (k === t ? ' bg-ink text-paper-light' : ' hover:bg-ink/10');
+  });
+}
+function renderAiPill() {
+  const c = aiCfg();
+  document.getElementById('aiPill').innerHTML = aiReady(c)
+    ? '<a href="home.html#ai" title="叙话使用真实 AI；点此修改配置" class="text-[12px] px-2 py-1 rounded-[3px] bg-dai/15 text-dai flex items-center gap-1"><iconify-icon icon="mdi:robot-outline"></iconify-icon>墨灵 AI · ' + String(c.model).slice(0, 22) + '</a>'
+    : '<a href="home.html#ai" title="点此前往启卷页配置 AI" class="text-[12px] px-2 py-1 rounded-[3px] bg-zhu/10 text-zhu flex items-center gap-1"><iconify-icon icon="mdi:robot-off-outline"></iconify-icon>AI 未配置 · 叙话为模拟</a>';
+}
+function renderClock() {
+  const w = S.walk, u = usedShi();
+  const rule = '卯辰巳为晨、午未申为昼、酉戌亥为暮、子丑寅为夜。院内相邻一时辰，曲廊二时辰；出府往桃叶渡、东市二时辰，瓦官寺三时辰；叙话一次一时辰，诸事一至三时辰不等。';
+  document.getElementById('clock').innerHTML =
+    '<span class="flex items-center gap-1.5 shrink-0"><iconify-icon icon="mdi:clock-time-four-outline" class="text-zhu text-[16px]"></iconify-icon><b class="font-kai text-[14px] text-ink">' + dateStr(S) + '</b><span class="text-ink-600">' + (w.left ? '今' + shiNow() + '时 · ' + PH[phase()] : '十二时辰已尽') + '</span></span>' +
+    '<div class="flex-1 min-w-0 grid grid-cols-12 gap-1">' + SHI.map(function (s, i) {
+      const st = i < u ? '已过' : (i === u ? '当前' : '未到');
+      return '<div title="' + s + '时 · ' + PH[Math.floor(i / 3)] + ' · ' + st + '" class="h-[20px] rounded-[2px] grid place-items-center text-[12px] leading-none font-kai ' + (i < u ? 'bg-ink/15 text-ink-400 line-through' : (i === u ? 'bg-zhu text-paper-light' : 'bg-paper border border-ink/15')) + '">' + s + '</div>';
+    }).join('') + '</div>' +
+    '<span class="shrink-0 text-[12px]">余 <b class="text-zhu text-[15px]">' + w.left + '</b> / ' + XUN_SHI + ' 时辰</span>' +
+    '<span tabindex="0" class="relative group shrink-0 flex items-center gap-0.5 text-ink-400 hover:text-zhu focus:text-zhu outline-none cursor-help" aria-label="' + rule + '"><iconify-icon icon="mdi:information-outline" class="text-[15px]"></iconify-icon>时辰规矩' +
+    '<span class="hidden group-hover:block group-focus:block absolute right-0 top-[calc(100%+6px)] w-[380px] whitespace-normal p-3 rounded-[4px] bg-paper-light border border-ink/20 shadow-[0_10px_24px_rgba(31,27,22,0.22)] text-[12px] text-ink-600 leading-relaxed z-40"><b class="block mb-1 font-kai text-[14px] text-zhu">时辰规矩</b>' + rule + '</span></span>';
+}
+function renderMap() {
+  const w = S.walk, r = route(w.at), ev = S.pending ? metaOf(S.pending) : null;
+  let h = '<svg class="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">' +
+    '<path d="M76 0 C 72 25, 80 45, 74 70 C 70 85, 76 95, 75 100" stroke="rgba(63,90,86,0.18)" stroke-width="18" fill="none" vector-effect="non-scaling-stroke"/>' +
+    '<rect x="1.5" y="2.5" width="68" height="95" fill="rgba(246,239,223,0.55)" stroke="#4a4236" stroke-width="2" stroke-dasharray="7 3" vector-effect="non-scaling-stroke"/>' +
+    '<line x1="85" y1="53" x2="87" y2="9" stroke="#b9ad97" stroke-width="1" stroke-dasharray="2 4" vector-effect="non-scaling-stroke"/>' +
+    EDGES.map(function (e) {
+      const a = LOCS[e[0]], b = LOCS[e[1]];
+      return '<line x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + (e[2] > 1 ? '#a8843f' : '#7a6f5e') + '" stroke-width="' + (e[2] > 1 ? 2 : 1.5) + '"' + (e[2] > 1 ? ' stroke-dasharray="5 4"' : '') + ' vector-effect="non-scaling-stroke"/>';
+    }).join('') + '</svg>' +
+    '<div class="absolute left-[2.5%] top-[3.5%] text-[12px] tracking-[0.3em] text-zhu font-kai">' + CLAN_MIN[S.house][1] + CLAN_MIN[S.house][0] + '氏府邸</div>' +
+    '<div class="absolute right-[1.5%] bottom-[1%] text-[11px] tracking-[0.3em] text-dai font-kai">建康 · 秦淮</div>';
+  EDGES.forEach(function (e) {
+    if (e[2] < 2) return;
+    const a = LOCS[e[0]], b = LOCS[e[1]];
+    h += '<span class="absolute -translate-x-1/2 -translate-y-1/2 px-1 rounded-[2px] bg-paper-light/90 text-[10px] text-jin border border-jin/40" style="left:' + ((a.x + b.x) / 2) + '%;top:' + ((a.y + b.y) / 2) + '%">' + cn(e[2]) + '时</span>';
+  });
+  Object.keys(LOCS).forEach(function (id) {
+    const L = LOCS[id], on = id === w.at, ps = here(id), cost = r.d[id];
+    const reach = !L.block && cost <= w.left;
+    const cls = on ? 'bg-ink text-paper-light border-ink ring-4 ring-zhu/40' : (L.block ? 'bg-paper-dark/80 border-ink/20 text-ink-400' : (reach ? 'bg-paper-light/95 border-ink/30 hover:border-zhu hover:shadow-md' : 'bg-paper-light/60 border-ink/15 text-ink-400'));
+    const tag = on ? '在此' : (L.block ? '不可入' : (isFinite(cost) ? cn(cost) + '时' : ''));
+    const names = ps.map(function (x) { return x.n; });
+    h += '<button onclick="moveTo(\'' + id + '\')" title="' + L.name + ' · ' + L.sub + '" style="left:' + L.x + '%;top:' + L.y + '%" class="absolute -translate-x-1/2 -translate-y-1/2 w-[100px] px-1.5 py-1 rounded-[3px] border shadow-sm text-left transition ' + cls + '">' +
+      (ev && ev.loc === id ? '<span class="absolute -top-2 -right-2 px-1 rounded-[2px] bg-zhu text-paper-light text-[10px]">宅事</span>' : '') +
+      '<span class="flex items-center gap-1"><iconify-icon icon="' + L.icon + '" class="text-[15px] ' + (on ? 'text-jin' : 'text-zhu') + '"></iconify-icon><b class="font-kai text-[15px] leading-none">' + L.name + '</b><span class="ml-auto text-[10px] ' + (on ? 'text-jin' : 'text-ink-400') + '">' + tag + '</span></span>' +
+      '<span class="block mt-[2px] text-[10.5px] leading-tight truncate ' + (on ? 'text-paper-dark' : (names.length ? 'text-dai' : 'text-ink-400')) + '">' + (names.length ? names.slice(0, 3).join('·') + (names.length > 3 ? '等' + names.length + '人' : '') : L.sub) + '</span></button>';
+  });
+  document.getElementById('map').innerHTML = h;
+}
+function avaChar(n) { return n.charAt(0) === '阿' && n.length > 1 ? n.charAt(1) : n.charAt(0); }
+function relHint(a) {
+  if (a.kind === 'conc') return ' · 宠' + a.p.chong + ' 怨' + a.p.yuan;
+  if (a.kind === 'jia') return ' · 阿家之意' + S.me.jia;
+  if (a.kind === 'lord') return ' · 女君之宠' + S.me.chong;
+  if (a.kind === 'kid') return ' · 亲近' + a.k.bond;
+  return '';
+}
+function renderPlace() {
+  const w = S.walk, L = LOCS[w.at], ph = phase(), hs = here(w.at);
+  const scene = w.left ? ['晨光熹微，廊下仆婢正洒扫。', '日影正中，院中一片蝉声。', '暮色四合，各院次第掌灯。', '夜漏渐深，更鼓自坊间传来。'][ph] : '本旬十二时辰已尽。';
+  let h = '<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">' +
+    '<div class="flex items-center gap-2"><iconify-icon icon="' + L.icon + '" class="text-[22px] text-zhu"></iconify-icon><b class="font-kai text-[22px]">' + L.name + '</b><span class="text-[12px] text-ink-400">' + L.sub + '</span></div>' +
+    '<p class="mt-1 text-[13px] leading-relaxed text-ink-600">' + L.desc + scene + '</p>' +
+    '<div class="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]"><span class="text-ink-400 mr-1">出口</span>' + G[w.at].map(function (e) {
+      return '<button onclick="moveTo(\'' + e[0] + '\')" ' + (e[1] > w.left || S.ended ? 'disabled ' : '') + 'class="px-2 py-[2px] rounded-[2px] border border-ink/25 hover:border-zhu hover:text-zhu disabled:opacity-40">' + dirOf(w.at, e[0]) + ' · ' + LOCS[e[0]].name + ' <span class="text-ink-400">' + cn(e[1]) + '时</span></button>';
+    }).join('') + '</div></div>';
+  h += '<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10"><p class="text-[12px] text-ink-400 tracking-widest">此间人物</p>' + (hs.length ? hs.map(function (a) {
+    const dis = a.w.sleep || w.left < 1 || S.ended;
+    return '<div class="mt-2 flex items-center gap-2"><span class="w-9 h-9 rounded-full ' + a.c + ' text-paper-light grid place-items-center font-kai text-[16px] shrink-0">' + avaChar(a.n) + '</span>' +
+      '<div class="flex-1 min-w-0"><p class="text-[14px]"><b>' + a.n + '</b> <span class="text-[11px] text-ink-400">' + a.t + '</span></p><p class="text-[12px] text-ink-600 truncate">' + a.w.doing + relHint(a) + '</p></div>' +
+      '<button onclick="openTalk(\'' + a.key + '\')" ' + (dis ? 'disabled ' : '') + 'class="px-3 py-1.5 rounded-[3px] bg-dai text-paper-light text-[13px] flex items-center gap-1 disabled:opacity-40 shrink-0"><iconify-icon icon="mdi:chat-outline"></iconify-icon>' + (a.w.sleep ? '已安寝' : '叙话 · 一时辰') + '</button></div>';
+  }).join('') : '<p class="mt-1 text-[13px] text-ink-600">此刻四下无人，唯闻风过廊檐。</p>') + '</div>';
+  const acts = actsHere();
+  h += '<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10"><p class="text-[12px] text-ink-400 tracking-widest">可行之事' + (w.ye ? ' · <span class="text-dai">今旬夜事：' + nightName(w.ye) + '</span>' : '') + '</p>' + (acts.length ? acts.map(function (o) {
+    return '<button onclick="doAct(\'' + o.id + '\')" ' + (o.why ? 'disabled ' : '') + 'class="mt-2 w-full text-left p-2.5 rounded-[3px] border transition disabled:opacity-50 ' + (o.hot ? 'bg-zhu text-paper-light border-zhu' : 'bg-paper/60 border-ink/15 hover:border-ink/50') + '">' +
+      '<span class="flex items-center gap-2"><iconify-icon icon="' + o.icon + '" class="text-[18px] ' + (o.hot ? 'text-paper-light' : 'text-zhu') + '"></iconify-icon><b class="text-[14px]">' + o.n + '</b><span class="ml-auto text-[11px] px-1.5 py-[1px] rounded-[2px] ' + (o.hot ? 'bg-paper-light/20' : 'bg-ink/10') + '">' + (o.cost ? '耗' + cn(o.cost) + '时辰' : '不耗时') + '</span></span>' +
+      '<span class="block text-[12px] mt-1 leading-snug ' + (o.hot ? '' : 'text-ink-600') + '">' + o.d + '</span>' +
+      '<span class="block text-[11px] mt-1 ' + (o.hot ? '' : 'text-dai') + '">' + o.fx + (o.why ? ' <span class="text-zhu">· ' + o.why + '</span>' : '') + '</span></button>';
+  }).join('') : '<p class="mt-1 text-[13px] text-ink-600">此处无事可做，可与人叙话，或往别处去。</p>') + '</div>';
+  document.getElementById('pane-place').innerHTML = h;
+}
+function renderLog() {
+  const w = S.walk;
+  document.getElementById('pane-log').innerHTML = '<div class="p-3 rounded-[4px] bg-paper-light/80 border border-ink/10"><p class="text-[12px] text-ink-400 tracking-widest">本旬行迹 · ' + dateStr(S) + '</p>' +
+    (w.res.length ? '<ul class="mt-2 space-y-1.5 text-[13px] leading-relaxed">' + w.res.map(function (x) { return '<li class="flex gap-2"><span class="shrink-0 w-9 text-[12px] text-zhu font-kai">' + x.s + '时</span><span>' + x.x + '</span></li>'; }).join('') + '</ul>' : '<p class="mt-2 text-[13px] text-ink-600">本旬尚未出行。点舆图上的地名或出口即可移步。</p>') + '</div>' +
+    '<div class="p-3 rounded-[4px] bg-paper-light/60 border border-dashed border-ink/20"><p class="text-[12px] text-ink-400 tracking-widest">往旬摘记</p><ul class="mt-2 space-y-1 text-[12px] text-ink-600">' + (S.log || []).slice(0, 8).map(function (l) { return '<li><span class="text-ink-400">' + l.t + '</span> ' + l.x + '</li>'; }).join('') + '</ul></div>';
+}
+function renderBar() {
+  const w = S.walk;
+  if (S.ended) {
+    document.getElementById('planSum').innerHTML = '<span class="text-jin">' + meName(S) + '寿至期颐，一生已尽。</span>可往「纪事」观终章，或传中馈于后人续写家族。';
+  } else {
+    document.getElementById('planSum').innerHTML = '身在<b>' + LOCS[w.at].name + '</b>　' + (w.left ? '今' + shiNow() + '时' : '旬尽') + '　余<b class="text-jin">' + cn(w.left) + '</b>时辰<br>夜事：<b>' + nightName(w.ye) + '</b>' + (S.pending ? '　<span class="text-zhu-light">宅事待决于' + pendPlace() + '</span>' : '');
+  }
+  const btn = document.getElementById('btnEnd');
+  btn.disabled = !!(S.pending || S.ended);
+  btn.textContent = w.left ? '早歇 · 结旬' : '结 旬';
+  document.getElementById('btnSkip1').disabled = !!(S.pending || S.ended);
+  document.getElementById('btnSkip2').disabled = !!(S.pending || S.ended);
+  document.getElementById('pendLink').classList.toggle('hidden', !S.pending);
+  document.getElementById('endLink').classList.toggle('hidden', !S.ended);
+}
+function renderAll() {
+  scan();
+  renderTop(S);
+  renderAiPill();
+  renderClock();
+  renderMap();
+  renderPlace();
+  renderLog();
+  renderBar();
+  renderKids();
+  renderMud();
+}
+
+/* ===== 叙话：与所在地人物对谈（AI 或模拟） ===== */
+let T = null;
+const POS_W = ['谢', '辛苦', '体恤', '赏', '关照', '照料', '念', '姊妹', '妹妹', '放心', '安心', '莫怕', '保重', '喜', '慰', '劳', '孝', '请教', '好'];
+const NEG_W = ['罚', '跪', '放肆', '逐', '贱', '不许', '不可', '规矩', '大胆', '闭嘴', '责', '杖', '卖', '滚', '本分'];
+function moodOf(v) {
+  let s = 0;
+  POS_W.forEach(function (x) { if (v.indexOf(x) >= 0) s++; });
+  NEG_W.forEach(function (x) { if (v.indexOf(x) >= 0) s--; });
+  return s > 0 ? 1 : (s < 0 ? -1 : 0);
+}
+function persona(a) {
+  if (a.kind === 'jia') return '阿家（婆母）' + S.jia.name + '，' + (S.jia.clan && CLAN_MIN[S.jia.clan] ? CLAN_MIN[S.jia.clan][1] + CLAN_MIN[S.jia.clan][0] + '氏之女，' : '') + '年' + S.jia.age + '，寡居北堂，礼佛，治家甚严，盼孙心切。她对女君的满意程度' + S.me.jia + '/100。';
+  if (a.kind === 'lord') return '郎君' + S.lord.name + '，字' + S.lord.zi + '，官' + S.lord.office + '，年' + S.lord.age + '，女君之夫，好庄老清谈，性情疏淡，后宅之事不甚上心。他对女君的宠爱' + S.me.chong + '/100。' + (S.flags.lastNight ? '上旬' + S.flags.lastNight + '。' : '');
+  if (a.kind === 'conc') {
+    const p = a.p;
+    return p.name + '，府中称' + p.call + '，位份' + RANKS[p.rank] + '（' + p.role + '），出身' + p.origin + '，年' + p.age + '，住' + (LOCS[p.home] ? LOCS[p.home].name : '府中') + '。心结：' + p.knot + '。郎君之宠' + p.chong + '/100，对女君之怨' + p.yuan + '/100，野心' + p.ye + '/100' + (p.status === 'yuan' ? '，积怨已深，心怀不满' : '') + (p.preg ? '，现有身孕' + p.preg + '旬' : '') + '。';
+  }
+  if (a.kind === 'kid') {
+    const k = a.k;
+    return k.name + '，' + k.title + '，年' + k.age + '岁，性情' + k.trait + '，生母' + momName(k.mother) + '，由' + (k.raise === 'me' ? '嫡母女君' : momName(k.raise)) + '教养，与女君亲近' + k.bond + '/100。' + (k.career ? k.career + '。' : '') + (k.spouse ? '已配' + k.spouse + '。' : '') + (k.age < 10 ? '是个孩童，说话稚气。' : '');
+  }
+  const x = a.npc;
+  return {
+    npc_aunt: '女君本家（' + CLAN_MIN[S.natal][1] + CLAN_MIN[S.natal][0] + '氏）的从母，年五十余，精明健谈，关心女君在夫家是否站稳脚跟、是否有子，常替本家打探消息。',
+    npc_ya: '建康东市的牙婆吴媪，年四十余，专做买卖婢仆、说合妾室、替高门采买的营生，嘴甜势利，消息极灵通。',
+    npc_seng: '瓦官寺中一位讲经沙门，年近六旬，通《般若》《维摩》，与建康名士往还，言语温和而含机锋。',
+    npc_boat: '秦淮桃叶渡的船娘阿秋，年二十余，爽利泼辣，认得桃叶旧日在渡口卖唱时的姊妹，知道不少渡口往事。'
+  }[x.id];
+}
+function greet(a) {
+  if (a.kind === 'jia') return phase() === 0 ? '（拨着念珠，抬眼）新妇来得早。坐罢。' : '（放下经卷）新妇来了，可是有事？';
+  if (a.kind === 'lord') return a.w.at === 'wuyixiang' ? '（自牛车旁回身，微怔）卿怎么出府来了？' : '（放下麈尾）卿来了。坐。';
+  if (a.kind === 'conc') {
+    if (a.p.rank === 0) return '（慌忙跪下）婢子见过女君。';
+    return a.p.status === 'yuan' ? '（慢慢起身，敛衽一礼）女君怎么得空过来。' : '（忙起身敛衽）妾见过女君。';
+  }
+  if (a.kind === 'kid') return a.k.age < 10 ? '（扑过来扯住衣袖）阿母！' : (a.k.age >= 18 ? '（长揖）儿见过阿母。' : '（规规矩矩一拜）儿给阿母请安。');
+  return a.npc.greet;
+}
+function quickOf(a) {
+  if (a.kind === 'jia') return ['阿家近日身子可好？', '新妇想请阿家指点中馈之事。', '阿家可有想吃的？我让庖厨去做。'];
+  if (a.kind === 'lord') return ['郎君近日朝中可还顺遂？', '后宅诸事，妾想与郎君商量。', '郎君今夜可得空？'];
+  if (a.kind === 'conc') return ['近来院中可还缺些什么？', '入府以来，心里可有什么委屈？', '郎君近日常来你这里么？', '各守本分，莫生事端。'];
+  if (a.kind === 'kid') return a.k.age >= 18 ? ['近来仕途家事可还顺心？', '你父亲近日可曾说起你？', '家中弟妹，你多照看些。'] : ['今日读了什么书？', '可有人欺负你？', '你将来想做什么样的人？'];
+  return a.npc.quick;
+}
+function simReply(a, v) {
+  let s = moodOf(v);
+  const pick = function (x) { return x[Math.floor(Math.random() * x.length)]; };
+  let t;
+  if (a.kind === 'conc') {
+    const p = a.p;
+    if (s > 0 && p.status === 'yuan' && Math.random() < 0.5) s = 0;
+    t = s > 0 ? pick(['（垂首浅笑）女君这般体恤，' + (p.rank ? '妾' : '婢子') + '都记在心里。', '（眼圈微红）入府以来，难得有人这样同' + (p.rank ? '妾' : '婢子') + '说话。', '（低声）不瞒女君，' + p.knot + '……']) :
+      (s < 0 ? pick(['（面色一白）' + (p.rank ? '妾' : '婢子') + '不敢……记下了。', '女君教训的是。（指尖绞着帕子，不再言语）', '（咬唇半晌）出身微贱，自然处处不是。']) :
+        pick(['（敛衽）谨听女君吩咐。', '女君所言，' + (p.rank ? '妾' : '婢子') + '回去细细思量。', '（低头拨弄衣带）是，知道了。']));
+  } else if (a.kind === 'jia') {
+    t = s > 0 ? pick(['（点头）新妇有这份心，我便放心了。', '你是知礼的。中馈之事，多留个心眼。', '（叹口气）我老了，只盼早日见着孙儿成人。']) :
+      (s < 0 ? pick(['（沉下脸）新妇这话，不像高门女子说的。', CLAN_MIN[S.house][0] + '家的规矩，你还须多学。']) : pick(['嗯。家中诸事，你自斟酌。', '（捻着念珠）佛前不说闲话，你且坐坐。']));
+  } else if (a.kind === 'lord') {
+    t = s > 0 ? pick(['（含笑）卿所言甚是，倒比清谈席上那些人通透。', '（执卿之手）家中有卿，我便少操许多心。']) :
+      (s < 0 ? pick(['（皱眉）后宅之事，卿何必说与我听。', '（放下书卷）卿今日似有些不快。']) : pick(['嗯……此事容我想想。', '（漫挥麈尾）家事卿做主便是。']));
+  } else if (a.kind === 'kid') {
+    const small = a.k.age < 12;
+    t = s > 0 ? pick(small ? ['（咯咯笑）阿母最好了！', '儿今日背了《孝经》一章，阿母听不听？'] : ['阿母教诲，儿铭记于心。', '（拱手）儿近来读书颇有所得，正欲禀告阿母。']) :
+      (s < 0 ? pick(small ? ['（瘪嘴欲哭）儿不敢了……', '（躲到乳母身后）'] : ['（沉默片刻）儿……知错。', '阿母何必如此说。']) : pick(small ? ['嗯……儿知道了。', '（低头踢着衣角）'] : ['儿谨记。', '是。']));
+  } else {
+    t = pick(a.npc.say);
+  }
+  const d = a.kind === 'npc' ? Math.max(0, s) : s;
+  return t + '\n【心意:' + (d >= 0 ? '+' : '') + d + '】';
+}
+function parseMood(txt) {
+  let s = String(txt).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+  let d = 0;
+  const m = s.match(/【\s*心意\s*[:：]\s*([+＋\-－]?)\s*(\d)\s*】/);
+  if (m) {
+    d = parseInt(m[2], 10) * (m[1] === '-' || m[1] === '－' ? -1 : 1);
+    s = s.replace(m[0], '').trim();
+  }
+  return { t: s.slice(0, 300), d: Math.max(-3, Math.min(3, d || 0)) };
+}
+function talkSystem() {
+  const a = T.a, L = LOCS[T.loc];
+  const house = CLAN_MIN[S.house][1] + CLAN_MIN[S.house][0] + '氏';
+  const mem = (S.talkMem[a.key] || []).map(function (m) { return m.t + '：' + m.x; }).join('；');
+  const call = { jia: '称女君为“新妇”或其小字“' + (S.me.xiao || '') + '”，自称“吾”', lord: '称女君为“卿”，自称“我”', conc: a.p && a.p.rank === 0 ? '称女君为“女君”，自称“婢子”' : '称女君为“女君”，自称“妾”', kid: '称女君为“阿母”，自称“儿”', npc: '称女君为“女君”' }[a.kind];
+  return '你在一款东晋门阀后宅的文字角色扮演游戏中扮演一个人物，与玩家（女君）当面叙话。\n' +
+    '时间：' + dateStr(S) + '，' + SHI[Math.min(11, T.u)] + '时（' + PH[Math.min(3, Math.floor(T.u / 3))] + '）。地点：' + (L.out ? '建康' : house + '府中') + L.name + '——' + L.desc + '\n' +
+    '玩家：女君' + meName(S) + '，小字' + (S.me.xiao || '') + '，出身' + CLAN_MIN[S.natal][1] + CLAN_MIN[S.natal][0] + '氏，嫁入' + house + '主中馈，年' + S.me.age + '，威望' + S.me.wei + '、贤名' + S.me.xian + '。\n' +
+    '你扮演：' + persona(a) + '此刻你正' + a.w.doing + '。\n' +
+    '称谓：' + call + '。\n' +
+    (mem ? '你们此前叙话的要点：' + mem + '\n' : '') +
+    '叙话开头你已说过：“' + T.lines[0].t + '”\n' +
+    '规则：1.只以该人物口吻说话，可用括号写一两处神态动作；2.用带古意的白话，每次不超过90字，不用现代词汇，不跳出角色，不替女君说话或做决定；3.人物有自己的心思、立场与隐情，不必一味顺从，可以试探、隐瞒、婉拒，但须合乎其身份；4.不得擅自编造生死、怀孕、升降位份等重大事实；5.每次回复最后另起一行，严格输出【心意:+N】，N为-3到+3的整数，表示听了女君这番话后你对女君好感的变化。';
+}
+function talkMessages() {
+  const msgs = [{ role: 'system', content: talkSystem() }];
+  T.lines.slice(1).forEach(function (l) {
+    if (l.r === 'me') msgs.push({ role: 'user', content: l.t });
+    else if (l.r === 'npc') msgs.push({ role: 'assistant', content: l.t });
+  });
+  return msgs;
+}
+function openTalk(key, inline) {
+  if (T) { toast('正与' + T.a.n + '叙话，请先告退'); return; }
+  scan();
+  const a = ALL.find(function (x) { return x.key === key; });
+  if (!a || a.w.at !== S.walk.at || a.w.sleep || S.ended) return;
+  if (S.walk.left < 1) { toast('时辰已尽，无暇叙话'); return; }
+  if (inline === undefined) inline = VIEW === 'mud';
+  T = { a: a, stamp: shiNow(), u: usedShi(), loc: S.walk.at, lines: [], delta: 0, n: 0, max: 6, busy: false, aiUsed: false, inline: !!inline, printed: 0 };
+  S.walk.left -= 1;
+  S.walk.talks = (S.walk.talks || 0) + 1;
+  saveGame(S);
+  T.lines.push({ r: 'npc', t: greet(a) });
+  const ava = document.getElementById('tkAva');
+  ava.className = 'w-11 h-11 rounded-full grid place-items-center font-kai text-[20px] text-paper-light shrink-0 ' + a.c;
+  ava.textContent = avaChar(a.n);
+  document.getElementById('tkName').textContent = a.n + ' · ' + a.t;
+  document.getElementById('tkSub').textContent = LOCS[T.loc].name + ' · ' + T.stamp + '时 · ' + a.w.doing;
+  document.getElementById('tkInfo').textContent = persona(a);
+  document.getElementById('tkQuick').innerHTML = quickOf(a).map(function (q) {
+    return '<button type="button" onclick="document.getElementById(\'tkIn\').value=this.textContent;document.getElementById(\'tkIn\').focus()" class="px-2 py-[3px] rounded-[2px] border border-ink/20 text-[12px] text-ink-600 hover:border-zhu hover:text-zhu">' + q + '</button>';
+  }).join('');
+  if (T.inline) {
+    mudOut('sys', '【叙话】你走近' + a.n + '（' + a.t + '），耗一时辰。' + (aiReady() ? '由墨灵 AI 应答。' : '未配置 AI，用内置模拟应答。') + '直接输入言语即是对其说话，输入「告退」结束。');
+  } else {
+    document.getElementById('talkMask').classList.remove('hidden');
+    document.getElementById('talkMask').classList.add('flex');
+  }
+  renderTalk();
+  renderAll();
+  if (T.inline) {
+    document.getElementById('mudIn').focus();
+  } else {
+    document.getElementById('tkIn').value = '';
+    document.getElementById('tkIn').focus();
+  }
+}
+function renderTalk() {
+  if (!T) return;
+  const ready = aiReady(), c = aiCfg();
+  const mode = document.getElementById('tkMode');
+  mode.className = 'ml-auto text-[12px] px-2 py-1 rounded-[3px] flex items-center gap-1 shrink-0 ' + (ready ? 'bg-dai text-paper-light' : 'bg-paper-light/15 text-paper-dark');
+  mode.innerHTML = ready ? '<iconify-icon icon="mdi:robot-outline"></iconify-icon>墨灵 AI · ' + String(c.model).slice(0, 18) : '<iconify-icon icon="mdi:robot-off-outline"></iconify-icon>模拟应答';
+  const box = document.getElementById('tkBox');
+  box.innerHTML = T.lines.map(function (l) {
+    const safe = String(l.t).replace(/</g, '&lt;').replace(/\n/g, '<br>');
+    if (l.r === 'sys') return '<p class="text-center text-[12px] text-zhu">' + safe + '</p>';
+    if (l.r === 'me') return '<div class="flex justify-end"><div class="max-w-[70%] px-3 py-2 rounded-[4px] bg-zhu/10 border border-zhu/25 text-[14px] leading-relaxed"><p class="text-[11px] text-zhu mb-0.5">女君</p>' + safe + '</div></div>';
+    return '<div class="flex gap-2"><span class="w-8 h-8 rounded-full ' + T.a.c + ' text-paper-light grid place-items-center font-kai text-[14px] shrink-0">' + avaChar(T.a.n) + '</span><div class="max-w-[74%] px-3 py-2 rounded-[4px] bg-paper border border-ink/15 text-[14px] leading-relaxed font-kai"><p class="text-[11px] text-ink-400 mb-0.5 font-song">' + T.a.n + (l.mode ? ' · ' + (l.mode === 'ai' ? '墨灵 AI' : '模拟') : '') + (l.d ? ' · <span class="' + (l.d > 0 ? 'text-dai' : 'text-zhu') + '">心意' + (l.d > 0 ? '+' : '') + l.d + '</span>' : '') + '</p>' + safe + '</div></div>';
+  }).join('') + (T.busy ? '<p class="text-[12px] text-ink-400 animate-pulse">（' + T.a.n + '思量中……）</p>' : '');
+  box.scrollTop = box.scrollHeight;
+  document.getElementById('tkSend').disabled = T.busy || T.n >= T.max;
+  document.getElementById('tkIn').disabled = T.n >= T.max;
+  document.getElementById('tkHint').textContent = '尚可言 ' + (T.max - T.n) + ' 句 · 本次心意累计 ' + (T.delta > 0 ? '+' : '') + T.delta + (ready ? ' · 由墨灵 AI 应答，失败时自动改用模拟' : ' · 未配置 AI，使用内置模拟应答（可于启卷页「配置墨灵 AI」）') + ' · 告退时结算人情并记入纪事';
+  if (T.inline) mudTalkSync();
+}
+function sendTalk(e) {
+  e.preventDefault();
+  if (!T || T.busy || T.n >= T.max) return false;
+  const inp = document.getElementById('tkIn');
+  const v = inp.value.trim();
+  if (!v) return false;
+  inp.value = '';
+  talkSay(v);
+  return false;
+}
+function talkSay(v) {
+  if (!T || T.busy || T.n >= T.max || !v) return;
+  const cur = T;
+  cur.lines.push({ r: 'me', t: v });
+  cur.n++;
+  cur.busy = true;
+  renderTalk();
+  const done = function (txt, mode, err) {
+    if (T !== cur) return;
+    const p = parseMood(txt);
+    cur.delta += p.d;
+    cur.lines.push({ r: 'npc', t: p.t, mode: mode, d: p.d });
+    if (err) cur.lines.push({ r: 'sys', t: 'AI 调用失败（' + err + '），本句已改用模拟应答。' });
+    if (mode === 'ai') cur.aiUsed = true;
+    cur.busy = false;
+    if (cur.n >= cur.max) cur.lines.push({ r: 'sys', t: '天色已移，' + cur.a.n + '欠身示意——此番叙话将尽，请告退。' });
+    renderTalk();
+  };
+  if (aiReady()) {
+    aiChat(talkMessages()).then(function (txt) { done(txt, 'ai'); }, function (er) { done(simReply(cur.a, v), 'sim', er.message); });
+  } else {
+    setTimeout(function () { done(simReply(cur.a, v), 'sim'); }, 450);
+  }
+}
+function applyMood(a, d) {
+  if (!d) return '心意未动。';
+  const sg = function (v) { return (v > 0 ? '+' : '') + v; };
+  if (a.kind === 'jia') { S.me.jia = clamp(S.me.jia + d * 2); return '阿家之意' + sg(d * 2) + '。'; }
+  if (a.kind === 'lord') { S.me.chong = clamp(S.me.chong + d * 2); return '郎君之宠' + sg(d * 2) + '。'; }
+  if (a.kind === 'conc') { a.p.yuan = clamp(a.p.yuan - d * 2); return a.p.call + '之怨' + sg(-d * 2) + '。'; }
+  if (a.kind === 'kid') { a.k.bond = clamp(a.k.bond + d * 2); return a.k.name + '亲近' + sg(d * 2) + '。'; }
+  if (a.key === 'npc_aunt' && S.clans[S.natal]) { S.clans[S.natal].rel = clamp(S.clans[S.natal].rel + d); return '本家亲' + sg(d) + '。'; }
+  if (a.key === 'npc_seng' && d > 0) { S.me.xian = clamp(S.me.xian + 1); return '贤名+1。'; }
+  return '萍水之交，心意' + sg(d) + '。';
+}
+function closeTalk() {
+  if (!T) return;
+  const cur = T;
+  T = null;
+  const a = cur.a;
+  if (cur.n > 0) {
+    const d = Math.max(-4, Math.min(4, cur.delta));
+    const fx = applyMood(a, d);
+    const mine = cur.lines.filter(function (l) { return l.r === 'me'; }).map(function (l) { return l.t; });
+    const theirs = cur.lines.filter(function (l) { return l.r === 'npc'; }).map(function (l) { return l.t.replace(/（[^）]*）/g, ''); });
+    const last = theirs[theirs.length - 1] || '';
+    const sum = '于' + LOCS[cur.loc].name + '与' + a.n + '叙话' + cn(cur.n) + '句' + (cur.aiUsed ? '（墨灵 AI）' : '') + '：女君言“' + mine[0].slice(0, 18) + (mine[0].length > 18 ? '…' : '') + '”，' + a.n + '答“' + last.slice(0, 22) + (last.length > 22 ? '…' : '') + '”。' + fx;
+    walkLog(cur.stamp, sum);
+    addLog(S, sum.slice(0, 48));
+    if (d) chronAdd(S, sum, '人情');
+    const mem = S.talkMem[a.key] || [];
+    mem.push({ t: dateStr(S), x: '女君说“' + mine.join('／').slice(0, 60) + '”，你答“' + last.slice(0, 50) + '”（心意' + (d > 0 ? '+' : '') + d + '）' });
+    S.talkMem[a.key] = mem.slice(-4);
+  } else {
+    walkLog(cur.stamp, '往见' + a.n + '，相对片刻即退。');
+  }
+  document.getElementById('talkMask').classList.add('hidden');
+  document.getElementById('talkMask').classList.remove('flex');
+  saveGame(S);
+  renderAll();
+  checkEnd();
+}
+function setWay(id, w) {
+  const k = K(S, id);
+  if (!k || k.raise !== 'me' || !WAYS[w]) return;
+  k.way = w;
+  saveGame(S);
+  renderAll();
+}
+function bar(label, v, color) {
+  return '<div class="flex items-center gap-1.5 text-[11px]"><span class="w-4 text-ink-400">' + label + '</span><div class="flex-1 h-1.5 bg-ink/10 rounded-full overflow-hidden"><div class="h-full ' + color + '" style="width:' + v + '%"></div></div><span class="w-6 text-right">' + v + '</span></div>';
+}
+function kidCard(k) {
+  const mom = momName(k.mother);
+  const raiser = k.raise === 'me' ? '嫡母' + meName(S) : momName(k.raise);
+  const own = k.raise === 'me' && k.age < 18;
+  let foot;
+  if (own) {
+    foot = '<div class="mt-1.5 flex items-center gap-1"><span class="text-[11px] text-ink-400 mr-1">教养之道</span>' + Object.keys(WAYS).map(function (w) {
+      return '<button onclick="setWay(\'' + k.id + '\',\'' + w + '\')" title="' + WAYS[w].d + '" class="px-1.5 py-[1px] text-[11px] rounded-[2px] border ' + (k.way === w ? 'bg-ink text-paper-light border-ink' : 'border-ink/25 hover:border-ink/60') + '">' + WAYS[w].n + '</button>';
+    }).join('') + '</div>';
+  } else if (k.age >= 18) {
+    foot = '<p class="mt-1 text-[11px] text-ink-600">' + (k.career || '前程未定') + (k.spouse ? ' · 配' + k.spouse : ' · 尚未婚配') + '</p>';
+  } else {
+    foot = '<p class="mt-1 text-[11px] text-ink-400">教养之道：' + WAYS[k.way].n + '（' + raiser + '所定，非女君所能左右）</p>';
+  }
+  return '<div class="flex gap-3 p-3 rounded-[4px] bg-paper-light/80 border border-ink/10">' +
+    '<div class="w-[64px] shrink-0 flex flex-col items-center"><span class="w-12 h-12 rounded-full ' + (k.di ? 'bg-zhu' : 'bg-ink-400') + ' text-paper-light grid place-items-center font-kai text-[22px]">' + k.name.charAt(1) + '</span><span class="mt-1 text-[11px] text-ink-400">' + k.age + ' 岁</span></div>' +
+    '<div class="flex-1 min-w-0"><div class="flex items-center gap-1.5 flex-wrap"><a href="kid.html?id=' + encodeURIComponent(k.id) + '" title="查看子嗣详情" class="font-kai text-[18px] font-bold hover:text-zhu hover:underline">' + k.name + '</a><span class="text-[11px] px-1.5 border ' + (k.di ? 'border-zhu text-zhu' : 'border-ink-400 text-ink-400') + ' rounded-[2px]">' + k.title + '</span><span class="text-[11px] px-1.5 bg-dai/10 text-dai rounded-[2px]">' + k.trait + '</span><span class="ml-auto text-[11px] text-ink-400">亲近 ' + k.bond + '</span></div>' +
+    '<p class="text-[11px] text-ink-400 mt-[2px]">生母 ' + mom + ' · 教养 ' + raiser + '</p>' +
+    '<div class="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">' + bar('经', k.jing, 'bg-ink') + bar('谈', k.tan, 'bg-dai') + bar('书', k.shu, 'bg-jin') + bar('仪', k.yi, 'bg-zhu') + '</div>' + foot + '</div></div>';
+}
+function renderKids() {
+  const sons = S.kids.filter(function (k) { return k.sex === '男' && k.alive !== false && k.father == null; }).map(function (k) { return { k: k, v: heirScore(S, k) }; });
+  sons.sort(function (a, b) { return b.v - a.v; });
+  const max = Math.max.apply(null, sons.map(function (x) { return x.v; }).concat([1]));
+  const top = sons[0];
+  let warn = '';
+  if (!top) warn = '<p class="mt-2 text-[12px] text-ink-400 flex items-center gap-1"><iconify-icon icon="mdi:weather-cloudy"></iconify-icon>尚无男嗣，承嗣之事且看天意</p>';
+  else if (!top.k.di) warn = '<p class="mt-2 text-[12px] text-zhu flex items-center gap-1"><iconify-icon icon="mdi:alert-outline"></iconify-icon>庶子之望已压过嫡子，族中长辈或有“立长”之议</p>';
+  else if (sons.length > 1 && sons[0].v - sons[1].v < 8) warn = '<p class="mt-2 text-[12px] text-jin flex items-center gap-1"><iconify-icon icon="mdi:scale-balance"></iconify-icon>诸子之望相去不远，须加意教养</p>';
+  else warn = '<p class="mt-2 text-[12px] text-dai flex items-center gap-1"><iconify-icon icon="mdi:shield-check-outline"></iconify-icon>嫡子承嗣之位尚稳</p>';
+  document.getElementById('heirBar').innerHTML = '<p class="text-[12px] text-ink-400 tracking-widest">承嗣之望</p>' + sons.slice(0, 5).map(function (x) {
+    return '<div class="flex items-center gap-2 mt-1.5"><a href="kid.html?id=' + encodeURIComponent(x.k.id) + '" title="查看子嗣详情" class="w-12 text-[13px] font-semibold hover:text-zhu hover:underline">' + x.k.name + '</a><span class="text-[11px] w-10 ' + (x.k.di ? 'text-zhu' : 'text-ink-400') + '">' + (x.k.di ? '嫡' : '庶') + '</span><div class="flex-1 h-3 bg-ink/10 rounded-[2px] overflow-hidden"><div class="h-full ' + (x.k.di ? 'bg-zhu' : 'bg-ink-400') + '" style="width:' + Math.round(x.v / max * 100) + '%"></div></div><b class="w-8 text-right text-[13px]">' + x.v + '</b></div>';
+  }).join('') + warn;
+  const list = S.kids.filter(function (k) { return k.alive !== false; });
+  const away = list.filter(function (k) { return k.away; });
+  let preg = '';
+  if (S.me.preg) preg += '<div class="p-3 rounded-[4px] border border-dashed border-zhu/50 text-[13px] text-zhu flex items-center gap-2"><iconify-icon icon="mdi:baby-face-outline"></iconify-icon>女君有娠 ' + S.me.preg + ' 旬，六旬而产 · 是男是女，听天由命</div>';
+  S.people.forEach(function (p) {
+    if (p.status !== 'gone' && p.preg) preg += '<div class="p-3 rounded-[4px] border border-dashed border-zhu/50 text-[13px] text-zhu flex items-center gap-2"><iconify-icon icon="mdi:baby-carriage"></iconify-icon>' + p.call + '有娠 ' + p.preg + ' 旬，六旬而产</div>';
+  });
+  document.getElementById('kidList').innerHTML = preg + (!preg && !list.length ? '<div class="p-4 rounded-[4px] border border-dashed border-ink/25 bg-paper-light/60 text-[13px] text-ink-600 leading-relaxed flex items-start gap-3"><iconify-icon icon="mdi:sprout-outline" class="text-[22px] text-dai shrink-0"></iconify-icon><span><b class="text-ink font-kai text-[15px]">膝下尚空</b><br>新妇入府未久，府中尚无一儿半女。郎君宿于何处、谁人先有娠、生男生女，皆看天意；待子嗣降生，便在此处定其教养之道。</span></div>' : '') + list.filter(function (k) { return !k.away; }).map(kidCard).join('') +
+    (away.length ? '<div class="p-3 rounded-[4px] bg-paper-light/60 border border-dashed border-ink/20 text-[12px] text-ink-600 leading-relaxed"><b class="text-ink">已出嫁：</b>' + away.map(function (k) { return k.name + '（' + k.spouse + '）'; }).join('、') + '</div>' : '');
+  document.getElementById('askCnt').textContent = S.asks.length ? S.asks.length + ' 桩待决' : '';
+}
+
+/* ===== 养育 ===== */
+function teach(k, way, sc) {
+  const t = k.trait;
+  const g = { jing: 0, tan: 0, shu: 0, yi: 0, bond: 0 };
+  if (way === 'yan') { g.jing = 5; g.shu = 4; g.tan = 2; g.yi = 1; g.bond = t === '倔强' ? -5 : -2; }
+  else if (way === 'kuan') { g.jing = 2; g.tan = 2; g.shu = 2; g.yi = 2; g.bond = 5; }
+  else if (way === 'fang') {
+    const key = { '疏放': 'tan', '孤高': 'tan', '敏慧': 'jing', '温婉': 'shu', '多情': 'shu', '沉静': 'jing', '好武': 'yi', '善谋': 'tan', '憨直': 'yi', '倔强': 'yi' }[t] || 'tan';
+    g[key] = 7; g.bond = 3;
+  } else { g.yi = 5; g.jing = 3; g.shu = 2; g.tan = 1; g.bond = 1; }
+  const mul = (t === '敏慧' ? 1.3 : (t === '憨直' ? 0.8 : 1)) * (sc || 1);
+  const cap = 25 + k.age * 4.5 + (t === '敏慧' ? 10 : 0);
+  ['jing', 'tan', 'shu', 'yi'].forEach(function (x) {
+    const f = Math.max(0.1, 1 - k[x] / cap);
+    k[x] = clamp(k[x] + g[x] * mul * f);
+  });
+  k.bond = clamp(k.bond + g.bond * (sc || 1));
+}
+function teachLine(k, own) {
+  if (!own) return '你召' + k.name + '至正寝同课，' + momName(k.raise) + '在门外立了许久。';
+  if (k.way === 'yan') return k.name + '被你罚抄了三遍《孝经》，眼圈红红，字却工整了许多。';
+  if (k.way === 'kuan') return k.name + '伏在你膝上背书，背错了也只是笑。';
+  if (k.way === 'fang') return k.name + '整日在园中' + (k.trait === '好武' ? '舞剑骑射' : (k.trait === '疏放' ? '看云听泉' : '自寻其乐')) + '，偶有一二妙语惊人。';
+  return k.name + '随你习揖让进退之礼，举止渐有' + CLAN_MIN[S.house][0] + '家风范。';
+}
+
+/* ===== 郎君之意与天命 ===== */
+function lordNight(sug) {
+  if (!lordOn()) return null;
+  const L = S.lord;
+  const look = function (age) { return age > 35 ? 0.6 : 1; };
+  const cands = [{ id: 'me', w: Math.max(5, S.me.chong) * look(S.me.age) + (sug === 'me' ? 20 : 0) }];
+  concs().forEach(function (p) { cands.push({ id: p.id, w: Math.max(3, p.chong) * look(p.age) + (sug === p.id ? 22 : 0) }); });
+  cands.push({ id: 'study', w: 18 + Math.max(0, L.age - 40) });
+  let tot = 0;
+  cands.forEach(function (c) { tot += c.w; });
+  let r = Math.random() * tot;
+  for (let i = 0; i < cands.length; i++) {
+    r -= cands[i].w;
+    if (r <= 0) return cands[i].id;
+  }
+  return 'study';
+}
+function tryPreg(wid, res) {
+  if (S.lord.age >= 66) return;
+  if (wid === 'me') {
+    if (S.me.preg || S.me.age > 44) return;
+    if (Math.random() < 0.14) { S.me.preg = 1; res.push('<span class="text-zhu">数日后医者诊脉：女君有娠了。</span>'); }
+    return;
+  }
+  const p = P(S, wid);
+  if (!p || p.preg || p.age > 42) return;
+  if (Math.random() < 0.12) { p.preg = 1; res.push('<span class="text-zhu">婢女来报：' + p.call + '有娠了。</span>'); }
+}
+function newName(sex) {
+  const used = S.kids.map(function (k) { return k.name; });
+  const pool = (sex === '男' ? BOY_N : GIRL_N).filter(function (n) { return used.indexOf(n) < 0; });
+  return pool.length ? pickOne(pool) : (sex === '男' ? '阿郎' : '阿娘') + cn((S.kids.length % 90) + 1);
+}
+function birth(motherId, fatherKid) {
+  const boy = Math.random() < 0.5;
+  const sex = boy ? '男' : '女';
+  const di = fatherKid ? true : motherId === 'me';
+  const fid = fatherKid ? fatherKid.id : null;
+  const same = S.kids.filter(function (k) { return (k.father || null) === fid && k.sex === sex && (fatherKid ? true : !!k.di === di); }).length;
+  const title = fatherKid ? ORD[Math.min(same, 9)] + (boy ? '孙' : '孙女') : (di ? '嫡' : '庶') + ORD[Math.min(same, 9)] + (boy ? '子' : '女');
+  let raise = motherId;
+  if (fatherKid) raise = 'in:' + fatherKid.id;
+  if (motherId === 'tao' && S.flags.taoGuard && !S.flags.taoGuardUsed) { raise = 'me'; S.flags.taoGuardUsed = true; }
+  const k = fillKid(S, { id: 'k' + S.turn + '_' + Math.floor(Math.random() * 1000), name: newName(sex), sex: sex, di: di, mother: motherId, raise: raise, age: 0, jing: 0, tan: 0, shu: 0, yi: 5, title: title, father: fid, gen: fatherKid ? (fatherKid.gen || 1) + 1 : (S.gen || 1) });
+  if (raise === 'me') k.bond = 60;
+  S.kids.push(k);
+  return k;
+}
+
+/* ===== 一旬 ===== */
+function adj(p, k, v) { if (p) p[k] = clamp(p[k] + v); }
+function dayAct(id, res) {
+  const m = S.me;
+  const hk = homeKids();
+  if (id === 'xing') {
+    m.jia = clamp(m.jia + 6); m.xian = clamp(m.xian + 2);
+    const kk = hk.length ? pickOne(hk) : null;
+    res.push('晨省北堂，阿家留你共进朝食' + (kk ? '，说起“' + kk.name + '近日又长高了”。' : '。'));
+  }
+  if (id === 'ji') { m.xian = clamp(m.xian + 2); res.push('北堂灵前一炷清香，你替阿家诵完一卷经。'); }
+  if (id === 'li') {
+    m.wei = clamp(m.wei + 5);
+    concs().forEach(function (p) { if (p.rank >= 2) adj(p, 'yuan', 3); });
+    res.push('妾媵依次拜于阶下：' + concs().map(function (p) { return p.call; }).join('、') + '，各守其位。');
+  }
+  if (id === 'zhong') {
+    if (S.flags.lostKey) { m.wei = clamp(m.wei + 1); res.push('库钥尚不在你手中，你只得调阅账簿副本。'); }
+    else { m.wei = clamp(m.wei + 3); m.zi += 25; res.push('核毕库房：绢帛米粮出入相符，省下二十五缗。'); }
+  }
+  if (id.indexOf('jiao:') === 0) {
+    const k = K(S, id.slice(5));
+    if (k) {
+      const own = k.raise === 'me';
+      teach(k, own ? k.way : 'li', 0.6);
+      if (!own) { adj(P(S, k.raise), 'yuan', 4); m.xian = clamp(m.xian + 3); }
+      res.push(teachLine(k, own));
+    }
+  }
+  if (id === 'shu') { m.xian = clamp(m.xian + 1); res.push('你临了半日卫夫人帖，窗外芭蕉叶落了一片。'); }
+  if (id === 'yan') {
+    m.zi = Math.max(0, m.zi - 40); m.wei = clamp(m.wei + 4);
+    if (S.clans[S.natal]) S.clans[S.natal].rel = clamp(S.clans[S.natal].rel + 3);
+    res.push('你携礼过' + CLAN_MIN[S.natal][0] + '家宅中，叔母说起建康近事，你与本家又亲近了几分。');
+  }
+  if (id === 'cha') {
+    m.wei = clamp(m.wei + 3); adj(P(S, 'song'), 'yuan', 4); S.flags.clue = (S.flags.clue || 0) + 1;
+    res.push('心腹婢回报：西院上月领绢比旧例多出十匹，去向不明。（线索 ' + S.flags.clue + '）');
+  }
+  if (id === 'xun') { m.wei = clamp(m.wei + 2); res.push('你巡行诸院，见婢舍门槛积灰，当场命管事重新排了洒扫班次。'); }
+  if (id === 'mo') { m.chong = clamp(m.chong + 3); res.push('你为郎君研墨展卷，他抄了半卷《庄子·逍遥游》，兴起时还念给你听。'); }
+  if (id === 'xiang') { m.xian = clamp(m.xian + 2); m.zi = Math.max(0, m.zi - 10); res.push('瓦官寺钟声里拈香三炷，为阿家与儿女祈福，布施十缗。'); }
+  if (id === 'mai') {
+    m.zi = Math.max(0, m.zi - 30);
+    concs().forEach(function (p) { adj(p, 'yuan', -2); });
+    res.push('东市置办吴绫数匹，回府分赏各院，诸妾面上都有了笑意。');
+  }
+  if (id === 'you') { m.xian = clamp(m.xian - 1); res.push('你在桃叶渡雇了一叶小舟，看两岸垂柳与画舫，心头松快了许多；只是坊间难免有人说高门女眷游冶。'); }
+}
+function runXun(pl) {
+  const res = [];
+  const m = S.me;
+  const hk = homeKids();
+  if (pl.chen) dayAct(pl.chen, res);
+  if (pl.zhou) dayAct(pl.zhou, res);
+  // 夜
+  let sug = null;
+  if (pl.ye === 'me') sug = 'me';
+  else if (pl.ye && P(S, pl.ye)) {
+    sug = pl.ye;
+    adj(P(S, pl.ye), 'yuan', -3); m.xian = clamp(m.xian + 2);
+  }
+  if (pl.ye === 'kid') { hk.forEach(function (k) { if (k.age < 18) k.bond = clamp(k.bond + 3); }); res.push('灯下陪儿女温书说话，' + hk.filter(function (k) { return k.age < 18; }).map(function (k) { return k.name; }).slice(0, 4).join('、') + '围坐身侧。'); }
+  if (pl.ye === 'none') m.wei = clamp(m.wei + 1);
+  const go = lordNight(sug);
+  if (go === null) {
+    if (pl.ye !== 'kid') res.push('长夜寂寂，唯有更漏。');
+  } else if (go === 'me') {
+    m.chong = clamp(m.chong + (sug === 'me' ? 6 : 3));
+    S.flags.lastNight = '郎君宿于正寝';
+    res.push(sug === 'me' ? '郎君应邀过正寝，说起朝中铨选之事。' : '你未曾相请，郎君却自己踱进了正寝。');
+    tryPreg('me', res);
+  } else if (go === 'study') {
+    S.flags.lastNight = '郎君独宿书斋';
+    res.push(sug ? '你的话郎君听了，却仍独宿书斋，挑灯读《老子》。' : '郎君独宿书斋，挑灯读《老子》。');
+  } else {
+    const p = P(S, go);
+    adj(p, 'chong', 5);
+    S.flags.lastNight = '郎君宿于' + p.call + '处';
+    if (sug && sug !== go) res.push('你劝郎君往' + (sug === 'me' ? '正寝' : P(S, sug).call + '处') + '，他却径往' + p.call + '处宿下。此乃郎君心意，非你所能强。');
+    else res.push('郎君宿于' + p.call + '处。');
+    tryPreg(go, res);
+  }
+  if (go !== null) {
+    concs().forEach(function (p) { if (p.id !== go) adj(p, 'chong', -1); });
+    if (go !== 'me') m.chong = clamp(m.chong - 1);
+  }
+  // 自然成长（各依其教养之道）
+  hk.forEach(function (k) { if (k.age < 18 && Math.random() < 0.3) teach(k, k.way, 0.5); });
+  if (K(S, 'hu') && K(S, 'hu').raise === 'song' && alive('song') && Math.random() < 0.3) { const hu = K(S, 'hu'); hu.jing = clamp(hu.jing + 1); }
+  // 孕育：生男生女由天
+  if (m.preg) {
+    m.preg++;
+    if (m.preg > 6) {
+      m.preg = 0;
+      const k = birth('me', null);
+      m.wei = clamp(m.wei + 8); m.jia = clamp(m.jia + 6);
+      res.push('<span class="text-zhu">女君分娩，诞下' + k.title + k.name + '，性情似是' + k.trait + '。母子平安。</span>');
+      life(k, '生于正寝，生母女君' + meName(S) + '。', '生');
+    }
+  }
+  S.people.forEach(function (p) {
+    if (p.status === 'gone' || !p.preg) return;
+    p.preg++;
+    if (p.preg > 6) {
+      p.preg = 0;
+      const k = birth(p.id, null);
+      adj(p, 'chong', 10);
+      res.push('<span class="text-zhu">' + p.call + '临盆，诞下' + k.title + k.name + (k.raise === 'me' ? '，依前约归嫡母教养' : '') + '。</span>');
+      life(k, '生于' + p.call + '处' + (k.raise === 'me' ? '，依前约归嫡母教养' : '') + '。', '生');
+    }
+  });
+  // 时序
+  S.turn++;
+  S.xun++;
+  let monthEnd = false;
+  if (S.xun > 2) {
+    S.xun = 0; S.month++; monthEnd = true;
+    if (S.month > 12) {
+      S.month = 1; S.year++;
+      yearTick().forEach(function (x) { res.push('<span class="text-dai">【岁事】' + x + '</span>'); });
+    }
+  }
+  if (monthEnd) {
+    const rc = rankCheck(S);
+    if (rc.length) res.push('<span class="text-ink"><b>【月终考课】</b>' + rc.join('；') + '</span>');
+    else res.push('<b class="text-ink">【月终考课】</b>诸院位份无升降。');
+    S.promoReady = true;
+  }
+  return { res: res, monthEnd: monthEnd };
+}
+
+/* ===== 一年：世事变迁（皆由天时与各人自主，非数值惩罚） ===== */
+function proposals(k) {
+  const q = kidAvg(k) + (k.di ? 10 : 0) + S.me.xian * 0.2;
+  const cs = Object.keys(S.clans).map(function (c) { return { c: c, v: S.clans[c].rel + Math.random() * 30 }; }).sort(function (a, b) { return b.v - a.v; });
+  const opts = [];
+  cs.slice(0, q >= 50 ? 3 : 2).forEach(function (x) {
+    if (S.clans[x.c].rel < 20) return;
+    let who = CLAN_MIN[x.c][0] + '家' + pickOne(['二', '三', '四', '五', '六', '七']) + (k.sex === '男' ? '娘' : '郎');
+    if (k.heart && k.heart.clan === x.c) who = k.heart.who;
+    opts.push({ clan: x.c, who: who, note: q >= 55 ? '门第相当，对方遣冰人亲来' : '对方家中次房，冰人语气平平' });
+  });
+  if (!opts.length) opts.push({ clan: null, who: k.sex === '男' ? '丹阳纪氏之女' : '吴兴沈氏之子', note: '次等士族，门第稍逊' });
+  return opts;
+}
+function pushAsk(a) {
+  a.id = 'a' + S.turn + '_' + Math.floor(Math.random() * 10000);
+  a.y = S.year;
+  S.asks.push(a);
+}
+function autoAsk(a, out) {
+  const k = K(S, a.kid);
+  if (a.kind === 'marry' && k && !k.spouse) {
+    const r = marryKid(k, a.opts[0], lordOn() ? 'lord' : 'elder');
+    out.push((lordOn() ? '女君迟迟未决，郎君自作主张。' : '女君迟迟未决，族中尊长出面。') + r.t);
+  } else if (a.kind === 'career' && k && !k.career) {
+    out.push('无人替' + k.name + '筹划，' + careerKid(k, 'free'));
+  } else if (a.kind === 'quarrel') {
+    const b = K(S, a.kid2);
+    if (k) k.bond = clamp(k.bond - 3);
+    if (b) b.bond = clamp(b.bond - 3);
+    out.push((k ? k.name : '') + '与' + (b ? b.name : '') + '之争久无人断，彼此生了隔阂。');
+  } else if (a.kind === 'clan' && S.clans[a.clan]) {
+    S.clans[a.clan].rel = clamp(S.clans[a.clan].rel - 6);
+    out.push(clanLabel(a.clan) + '所托迟迟无回音，渐渐冷了心。');
+  }
+}
+function kidYear(k, out) {
+  if (k.alive === false) return;
+  if (k.wife) k.wife.age = (k.wife.age || 16) + 1;
+  if (k.age === 6 && !k.away) life(k, k.sex === '男' ? '入家塾开蒙，从塾师受《孝经》。' : '始习书算女红，读《诗》与《列女传》。', '子孙');
+  // 心上人：各人自主，女君不得而知、不得而定
+  if (!k.spouse && !k.heart && k.age >= 13 && Math.random() < 0.18) {
+    const low = Math.random() < 0.15;
+    if (low) k.heart = { clan: null, low: true, who: k.sex === '男' ? pickOne(['府中婢女青梅', '秦淮歌女子夜', '邻里寒门之女']) : pickOne(['寒门书生', '北府军中小校', '塾师之子']) };
+    else {
+      const c = pickOne(Object.keys(S.clans));
+      k.heart = { clan: c, low: false, who: CLAN_MIN[c][0] + '家' + pickOne(['二', '三', '四', '五', '六', '七']) + (k.sex === '男' ? '娘' : '郎') };
+    }
+    k.heartKnown = k.bond >= 55;
+    if (k.heartKnown) { pushAsk({ kind: 'heart', kid: k.id }); out.push(k.name + '红着脸来正寝，欲言又止。'); }
+  }
+  // 婚议
+  const mAge = k.sex === '男' ? 17 : 14;
+  if (!k.spouse && k.age >= mAge && k.age <= 40 && (!k.waitTo || k.age >= k.waitTo) && !hasAsk(k.id, 'marry')) {
+    pushAsk({ kind: 'marry', kid: k.id, opts: proposals(k) });
+    out.push('冰人登门，为' + k.name + '议婚。');
+  }
+  // 前程
+  if (k.sex === '男' && k.age >= 18 && !k.career && !hasAsk(k.id, 'career')) {
+    pushAsk({ kind: 'career', kid: k.id });
+    out.push(k.name + '年已十八，州中正将评品第，前程待议。');
+  }
+  // 生育
+  if (k.spouse && k.age <= 42 && (k.issue || 0) < 6 && Math.random() < 0.28) {
+    k.issue = (k.issue || 0) + 1;
+    if (k.sex === '男' && !k.away) {
+      const g = birth('in:' + k.id, k);
+      out.push(k.name + '之妻' + k.wife.name + '诞下' + g.title + g.name + '。');
+      life(g, '生于' + k.name + '房中，祖母' + meName(S) + '抱于膝上。', '生');
+    } else if (k.sex === '女') {
+      const x = '在夫家诞下一' + (Math.random() < 0.5 ? '子' : '女') + '，遣人送来红蛋。';
+      life(k, x, '生');
+      out.push('远嫁的' + k.name + x);
+    }
+  }
+  // 仕途起落
+  if (k.career && Math.random() < 0.22) {
+    const ladder = OFF[k.track];
+    if (ladder) {
+      const r = Math.random();
+      const up = 0.35 + (kidAvg(k) - 45) / 120 + (S.me.xian - 50) / 300;
+      if (r < up && k.office < ladder.length - 1) {
+        k.office++; k.career = '现任' + ladder[k.office];
+        life(k, '迁' + ladder[k.office] + '。', '仕'); out.push(k.name + '迁' + ladder[k.office] + '。');
+      } else if (r > 0.9 && k.office > 0) {
+        k.office--; k.career = '左迁' + ladder[k.office];
+        const x = pickOne(['坐事免官，旋又起用为', '为人所劾，左迁']) + ladder[k.office] + '。';
+        life(k, x, '仕'); out.push(k.name + x);
+      }
+    } else {
+      const lines = { yin: ['名士品题其“风神清令，有林下之风”', '雪夜泛舟访友，兴尽而返', '撰《东山记》一卷，传抄于建康'], fo: ['于会稽山寺讲《维摩诘经》，听者如堵', '与名僧论“即色游玄”，彻夜不倦'], zhuang: ['庄园岁入丰稔，奉私库四十缗', '修治陂塘，乡里称便'] }[k.track];
+      if (lines) {
+        const x = pickOne(lines);
+        if (x.indexOf('四十缗') >= 0) S.me.zi += 40;
+        life(k, x + '。', '仕'); out.push(k.name + x + '。');
+      }
+    }
+  }
+  // 婚姻冷暖
+  if (k.spouse && Math.random() < 0.1) {
+    if (k.marr === '怨偶' && Math.random() < 0.3) {
+      const x = '与' + k.spouse + '离绝' + (k.sex === '女' ? '，携婢归宁本家' : '，新妇归其母家') + '。';
+      life(k, x, '婚'); out.push(k.name + x);
+      k.spouse = null; k.marr = null; k.wife = null; k.away = false; k.divorced = true; k.waitTo = k.age + 1;
+    } else if (k.marr === '相得') {
+      const x = k.sex === '女' ? '在夫家称贤，渐掌夫家中馈。' : '与妻子赌书泼茶，传为美谈。';
+      life(k, x, '婚'); out.push(k.name + x);
+    } else if (k.wife && k.wife.yuan >= 50) {
+      out.push(k.name + '之妻' + k.wife.name + '晨省日疏，似对女君心存芥蒂。');
+    }
+  }
+}
+function yearTick() {
+  const out = [];
+  const m = S.me;
+  m.age++;
+  if (lordOn()) S.lord.age++;
+  if (S.jia.alive !== false) S.jia.age = (S.jia.age || 52) + 1;
+  S.people.forEach(function (p) { if (p.status !== 'gone') p.age = (p.age || 22) + 1; });
+  S.kids.forEach(function (k) { if (k.alive !== false) k.age++; });
+  // 逾期家事，由旁人作主
+  S.asks = S.asks.filter(function (a) {
+    if (S.year - a.y >= 2) { autoAsk(a, out); return false; }
+    return true;
+  });
+  // 尊长与旧人：自然老去
+  if (S.jia.alive !== false && S.jia.age >= 66 && Math.random() < (S.jia.age - 62) / 40) {
+    S.jia.alive = false;
+    const x = '阿家' + S.jia.name + '太夫人寿终于北堂，享年' + S.jia.age + '。北堂自此空寂，后宅大小事尽归女君。';
+    chronAdd(S, x, '丧'); out.push(x);
+    m.wei = clamp(m.wei + 6);
+    if (S.flags.lostKey) S.flags.lostKey = false;
+  }
+  if (lordOn() && S.lord.age >= 60 && Math.random() < (S.lord.age - 56) / 50) {
+    S.lord.alive = false;
+    const sons = S.kids.filter(function (k) { return k.sex === '男' && k.alive !== false && k.father == null; }).sort(function (a, b) { return heirScore(S, b) - heirScore(S, a); });
+    const h = sons[0];
+    if (h) S.flags.heir = h.id;
+    const x = '郎君' + S.lord.name + '卒，年' + S.lord.age + '。' + (h ? '族中议定，' + h.title + h.name + '承嗣为家主。' : '膝下无男嗣，族中议从宗族过继。') + '你自此称未亡人，仍主中馈。';
+    chronAdd(S, x, '丧'); out.push(x);
+  }
+  S.people.forEach(function (p) {
+    if (p.status === 'gone') return;
+    if (p.age >= 62 && Math.random() < (p.age - 58) / 45) {
+      p.status = 'gone'; p.fate = '卒';
+      const x = p.call + '病逝于' + ({ dongxiang: '东厢', xiyuan: '西院', shuige: '水阁', bishe: '婢舍' }[p.home] || '府中') + '，年' + p.age + '。';
+      chronAdd(S, x, '丧'); out.push(x);
+      return;
+    }
+    // 旁人自有心思
+    if (p.yuan >= 70 && Math.random() < 0.35 && lordOn()) { m.chong = clamp(m.chong - 5); out.push(p.call + '在郎君面前说了女君几句闲话，郎君待你淡了些。'); }
+    else if (p.yuan <= 20 && Math.random() < 0.25) { m.xian = clamp(m.xian + 2); out.push(p.call + '亲手缝了一领夹衣送到正寝。'); }
+  });
+  // 郎君自有其意
+  if (lordOn() && S.lord.age < 52 && concs().length < 5 && Math.random() < 0.08) {
+    const nm = pickOne(['碧玉', '绿珠', '团扇', '莫愁', '采薇', '令姜', '阿纤', '翠娥', '明月', '素素'].filter(function (n) { return !S.people.some(function (p) { return p.call === n; }); }).concat(['新人']));
+    const org = pickOne(['建康市井良家', '吴郡乐户', '会稽庄户之女', '北来流民之女']);
+    S.people.push({ id: 'np' + S.turn, name: nm, call: nm, rank: 2, role: '侍妾 · 郎君新纳', origin: org, chong: 60, yuan: 25, ye: 20 + Math.floor(Math.random() * 50), knot: pickOne(['初入高门，事事战兢', '自恃新宠，未将旧人放在眼里', '心中另有所念，入府非其所愿']), home: pickOne(['shuige', 'dongxiang', 'xiyuan']), status: 'ok', age: 17 });
+    const x = '郎君自外纳' + org + nm + '为侍妾，事先只知会了女君一声。';
+    chronAdd(S, x, '家'); out.push(x);
+  }
+  // 子孙各有其生
+  S.kids.slice().forEach(function (k) { kidYear(k, out); });
+  // 手足之争、世家来往
+  const hs = homeKids().filter(function (k) { return k.age >= 10 && k.father == null; });
+  if (hs.length >= 2 && Math.random() < 0.3 && !S.asks.some(function (a) { return a.kind === 'quarrel'; })) {
+    const a = pickOne(hs), b = pickOne(hs.filter(function (x) { return x !== a; }));
+    pushAsk({ kind: 'quarrel', kid: a.id, kid2: b.id, topic: pickOne(['争家塾上座', '争一方王右军旧帖', '争郎君赏下的一匹青骢马', '因下人口角，互不相让']) });
+    out.push(a.name + '与' + b.name + '起了争执。');
+  }
+  if (Math.random() < 0.35 && !S.asks.some(function (a) { return a.kind === 'clan'; })) {
+    const c = pickOne(Object.keys(S.clans));
+    pushAsk({ kind: 'clan', clan: c, topic: pickOne(['遭御史弹劾，求女君在郎君与亲旧间斡旋', '庄园遭水，遣人来借粮米', '与本家争会稽田界，遣人来议', '族中子弟犯事，求府上隐护']) });
+    out.push(clanLabel(c) + '遣人登门，有事相托。');
+  }
+  // 期颐
+  if (m.age >= 100) {
+    S.ended = true;
+    const x = meName(S) + '寿至期颐，于正寝安然长逝。一生所养儿孙、所结恩怨，尽录于家族纪事。';
+    chronAdd(S, x, '终'); out.push(x);
+  }
+  return out;
+}
+
+/* ===== 结旬与闲度 ===== */
+function nextPending() {
+  const left = EVENT_META.some(function (e) { return !e.repeat && !S.done[e.id]; });
+  if (left) return pickEvent(S);
+  if (alive('tao') && alive('song') && Math.random() < 0.2) return 'chen_xing';
+  return null;
+}
+function showResult(list, monthEnd, head) {
+  document.getElementById('resDate').textContent = head;
+  document.getElementById('resList').innerHTML = (list.length ? list : ['岁月静好，无甚大事。']).map(function (x) {
+    return '<li class="flex gap-2"><span class="mt-[8px] w-1.5 h-1.5 rounded-full bg-ink shrink-0"></span><span>' + x + '</span></li>';
+  }).join('');
+  const meta = S.pending ? metaOf(S.pending) : null;
+  document.getElementById('resEv').innerHTML = meta
+    ? '<span class="text-ink-400">宅事已发：</span><b class="text-zhu font-kai text-[16px]">' + meta.name + '</b><span class="text-ink-400"> · ' + meta.who + '</span>'
+    : '<span class="text-ink-400">' + (S.ended ? '一生已尽。' : '宅中暂安。') + (S.asks.length ? '家事待决 <b class="text-zhu">' + S.asks.length + '</b> 桩' : '') + '</span>';
+  document.getElementById('resGoEv').classList.toggle('hidden', !meta);
+  document.getElementById('resAsk').classList.toggle('hidden', !(S.asks.length || S.ended));
+  document.getElementById('resPromo').classList.toggle('hidden', !monthEnd || S.ended);
+  document.getElementById('resPromo').classList.toggle('inline-flex', monthEnd && !S.ended);
+  document.getElementById('resultMask').classList.remove('hidden');
+  document.getElementById('resultMask').classList.add('flex');
+  mudOut('sys', '【旬终录 · ' + head + '】');
+  mudOut('res', (list.length ? list : ['岁月静好，无甚大事。']).join('<br>'));
+  if (meta && LOCS[meta.loc]) mudOut('warn', '宅事已发：「' + meta.name + '」（' + meta.who + '），待决于' + LOCS[meta.loc].name + '。' + mudLink('去 ' + LOCS[meta.loc].name, '前往'));
+  mudLook();
+}
+function endXun() {
+  clearTimeout(endTimer);
+  if (T) return;
+  if (S.pending) { toast('宅事未决：须先往' + pendPlace() + '处置'); return; }
+  if (S.ended) return;
+  const w = S.walk;
+  const day = w.res.map(function (x) { return '<b class="text-zhu font-kai">' + x.s + '时</b> ' + x.x; });
+  if (w.left > 0) day.push('<b class="text-zhu font-kai">早歇</b> 余' + cn(w.left) + '个时辰未用，早早歇下。');
+  const r = runXun({ chen: null, zhou: null, ye: w.ye });
+  if (!S.ended) S.pending = nextPending();
+  addLog(S, strip(w.res.length ? w.res[w.res.length - 1].x : (r.res[0] || '一旬过去。')).slice(0, 48));
+  S.walk = newWalk();
+  saveGame(S);
+  showResult(day.concat(r.res), r.monthEnd, '进入 ' + dateStr(S));
+  renderAll();
+}
+function autoPlan(i) {
+  const t = teachable().filter(function (k) { return k.raise === 'me'; });
+  return {
+    chen: S.flags.lostKey ? (S.jia.alive !== false ? 'xing' : 'ji') : 'zhong',
+    zhou: t.length ? 'jiao:' + t[i % t.length].id : 'shu',
+    ye: homeKids().some(function (k) { return k.age < 18; }) ? 'kid' : 'none'
+  };
+}
+function skipTime(n) {
+  if (S.pending || S.ended) return;
+  const before = S.asks.length;
+  const keep = [];
+  let monthEnd = false, i = 0;
+  while (i < n) {
+    const r = runXun(autoPlan(i));
+    i++;
+    if (r.monthEnd) monthEnd = true;
+    r.res.forEach(function (x) { if (x.indexOf('<span') === 0) keep.push(x); });
+    if (S.ended || S.asks.length > before) break;
+  }
+  addLog(S, '岁月流转，闲度' + cn(i) + '旬。');
+  S.walk = newWalk();
+  saveGame(S);
+  showResult(keep.slice(-40), monthEnd, '闲度' + cn(i) + '旬 · 进入 ' + dateStr(S) + (S.asks.length > before ? ' · 有家事待决' : ''));
+  renderAll();
+}
+
+/* ===== 墨书 · 类 MUD 文字行走（与踩点、时辰、叙话、宅事、子嗣、位份、纪事共用同一存档） ===== */
+const VIEW_KEY = 'wuyi_view_v1';
+let VIEW = 'mud';
+try { if (localStorage.getItem(VIEW_KEY) === 'map') VIEW = 'map'; } catch (e) {}
+const VW_CLS = 'px-2.5 py-1 flex items-center gap-1';
+const MUD_MAX = 120;
+const MUD_HIST = [];
+let mudHi = 0;
+const MUD_CLS = {
+  room: 'pt-2 mt-1 border-t border-dashed border-ink/15 space-y-1',
+  cmd: 'text-[13px] text-ink-400',
+  ev: 'text-ink',
+  warn: 'text-[13px] text-zhu',
+  sys: 'text-[13px] text-dai',
+  npc: 'font-kai text-[15px] text-ink',
+  me: 'pl-4 text-ink-600',
+  res: 'pl-4 text-[13px] text-ink-600'
+};
+const DIRS = ['东', '西', '南', '北', '东北', '西北', '东南', '西南'];
+const DIR_ALIAS = { n: '北', s: '南', e: '东', w: '西', ne: '东北', nw: '西北', se: '东南', sw: '西南', '北边': '北', '南边': '南', '东边': '东', '西边': '西' };
+/* 各处物件：可「看」，部分随存档而变 */
+const ITEMS = {
+  beitang: [
+    ['佛龛', function () { return '一尊小小的鎏金弥勒，龛前长明灯常年不灭。' + (S.jia.alive !== false ? '阿家每日晨昏在此诵经，蒲团已磨得发亮。' : '阿家去后，龛前香火由你接续。'); }],
+    ['药炉', function () { return S.jia.alive !== false ? '炉上煨着阿家的汤药，' + ((S.jia.age || 52) >= 60 ? '近来药味浓了许多。' : '不过是些调养的方子。') : '药炉早已冷了，积了一层薄灰。'; }]
+  ],
+  shuige: [
+    ['竹帘', '四面湘妃竹帘，风过时簌簌作响。'],
+    ['赤鲤', '几尾赤鲤在荷叶下游弋，见人影便聚拢来讨食。'],
+    ['琵琶', function () { return alive('tao') ? '桃叶的曲项琵琶倚在栏边，弦上还带着余温。' : '一面旧琵琶挂在壁上，弦已断了两根。'; }]
+  ],
+  shuzhai: [
+    ['书架', '满架《老》《庄》《周易》与时人文集，书签夹得参差。'],
+    ['麈尾', function () { return '郎君清谈所执的麈尾，玉柄上刻着一个“' + String(S.lord.zi || '玄').charAt(0) + '”字。'; }],
+    ['残笺', function () { return '案上一张未写完的笺：' + (S.me.chong >= 60 ? '“家有贤妇，如对清风。”墨迹尚新。' : (S.me.chong >= 35 ? '抄的是半首游仙诗，不知写给谁。' : '寥寥数字“情之所钟”，后半截被墨涂去了。')); }]
+  ],
+  xiyuan: [
+    ['石榴', function () { return alive('song') ? '老石榴枝上挂着几只裂口的果子，宋氏说是“多子”之兆。' : '老石榴无人照料，果子落了一地。'; }],
+    ['针黹', '廊下晾着几件缝好的小衣，针脚细密。']
+  ],
+  zhengyuan: [
+    ['屏风', '十二扇云母屏风，绘着《女史箴图》数段。'],
+    ['坐榻', '你日常理事的坐榻，榻边小几上一盏茶尚温。'],
+    ['名籍', function () { return '妾媵名籍：' + (S.people.filter(function (p) { return p.status !== 'gone'; }).map(function (p) { return p.call + '（' + RANKS[p.rank] + '）'; }).join('、') || '空') + '。输入「位份」可细看。'; }]
+  ],
+  dongxiang: [
+    ['织机', function () { return alive('ying') ? '阿蕖的织机上是一匹未完的素绢，梭子停在半途。' : '织机蒙着青布，久无人动。'; }],
+    ['箱笼', function () { return '本家带来的箱笼，封条上还印着' + CLAN_MIN[S.natal][0] + '氏的徽记。'; }]
+  ],
+  zhongting: [
+    ['古井', '井栏石上青苔斑驳，仆婢在此汲水，也在此交换消息。'],
+    ['紫藤', '一架老紫藤遮了半个中庭，花时满廊皆紫。']
+  ],
+  bishe: [
+    ['灶台', '灶下柴火未熄，几个小婢围着说闲话，见你来了立时噤声。'],
+    ['皂角', '一盆泡着皂角的衣裳，水已发黑。']
+  ],
+  kufang: [
+    ['账簿', function () { return '翻开账簿：女君私库现有' + S.me.zi + '缗。' + (S.flags.lostKey ? '库钥暂由旁人协理，账目你只能看副本。' : '库钥在你手中，出入皆经你点头。') + (S.flags.clue ? '页边记着' + cn(Math.min(S.flags.clue, 99)) + '处可疑的用度。' : ''); }],
+    ['库钥', function () { return S.flags.lostKey ? '钥匙架上空着一处，那原是你的库钥。' : '一串黄铜库钥，正系在你腰间。'; }]
+  ],
+  jiashu: [
+    ['习字纸', function () { const t = teachable(); return t.length ? '廊下挂着子弟习字的纸：' + t.map(function (k) { return k.name + '（经' + k.jing + ' 谈' + k.tan + ' 书' + k.shu + ' 仪' + k.yi + '）'; }).join('、') + '。' : '廊下空空，尚无子弟入塾。'; }],
+    ['戒尺', '塾师的竹戒尺，一头已被握得发亮。']
+  ],
+  fumen: [
+    ['门簿', function () { return '门吏的出入簿上，' + (S.walk.out ? '本旬已记下女君出府一笔。' : '本旬尚无女君出府的记录。') + '女眷出府，门吏须禀北堂。'; }],
+    ['乌头门', '两根黑漆门柱高过墙头，是士族门第的标志。']
+  ],
+  wuyixiang: [
+    ['朱门', function () { return '诸家朱门对街而立，' + CLAN_MIN[S.natal][0] + '家门前的石狮你自小便认得。'; }],
+    ['牛车', '巷中停着几辆通幰牛车，车夫倚着车辕打盹。']
+  ],
+  taoyedu: [
+    ['画舫', '画舫上笙歌隐约，舫灯上写着各家姓氏。'],
+    ['柳荫', '渡口老柳下拴着几条小船，石阶被往来的脚步磨得光滑。']
+  ],
+  dongshi: [
+    ['绢行', '吴绫蜀锦一匹匹挂在竹竿上，伙计扬声报价。'],
+    ['药肆', '药肆门口晒着当归与茯苓，坐堂医正替人诊脉。']
+  ],
+  waguansi: [
+    ['寺塔', '瓦官寺塔高耸，檐角铜铃随风作响。'],
+    ['功德簿', function () { return '功德簿上记着历年布施，' + CLAN_MIN[S.house][0] + '府女君之名也在其中。坊间评你贤名' + S.me.xian + '。'; }]
+  ]
+};
+const VERBS = [
+  ['look', ['看', '观', '瞧', '察看', 'look', 'l']],
+  ['exits', ['出口', 'exits']],
+  ['go', ['前往', '去', '往', '走', '到', 'go']],
+  ['who', ['人物', '谁', 'who']],
+  ['where', ['寻访', '寻', '找', 'where']],
+  ['talk', ['叙话', '叙', '谈', '见', 'talk']],
+  ['act', ['做', '行事', '事', 'do']],
+  ['stat', ['状态', '身况', 'score', 'st']],
+  ['time', ['时辰', 'time']],
+  ['kids', ['子嗣', '儿女', 'kids']],
+  ['teach', ['教养', '教', 'teach']],
+  ['rank', ['位份', '名册', 'rank']],
+  ['chron', ['纪事', 'chron']],
+  ['event', ['宅事', '处置', 'event']],
+  ['night', ['夜事', 'night']],
+  ['rest', ['结旬', '早歇', '歇', 'rest', 'sleep']],
+  ['skip', ['闲度', 'skip']],
+  ['promo', ['议位', '晋升', 'promo']],
+  ['map', ['舆图', '地图', 'map']],
+  ['clear', ['清屏', 'cls', 'clear']],
+  ['help', ['帮助', '指令', 'help', '?', '？']]
+];
+const VERB_LIST = [];
+VERBS.forEach(function (v) { v[1].forEach(function (a) { VERB_LIST.push([a, v[0]]); }); });
+VERB_LIST.sort(function (a, b) { return b[0].length - a[0].length; });
+
+function mudEsc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function mudLink(cmd, label) {
+  return '<button type="button" data-c="' + mudEsc(cmd) + '" onclick="mudRun(this.dataset.c)" class="text-dai underline decoration-dotted underline-offset-[3px] hover:text-zhu">' + label + '</button>';
+}
+function mudLine(m) { return '<div class="' + (MUD_CLS[m.k] || '') + '">' + m.h + '</div>'; }
+function mudOut(k, h) {
+  if (!S.mud) S.mud = [];
+  const m = { k: k, h: h };
+  S.mud.push(m);
+  if (S.mud.length > MUD_MAX) S.mud.splice(0, S.mud.length - MUD_MAX);
+  const box = document.getElementById('mudLog');
+  if (!box) return;
+  box.insertAdjacentHTML('beforeend', mudLine(m));
+  while (box.children.length > MUD_MAX) box.removeChild(box.firstChild);
+  box.scrollTop = box.scrollHeight;
+}
+function mudNorm(q) { return String(q || '').replace(/[\s，,。、·:：「」“”]/g, ''); }
+function mudDir(q) {
+  q = mudNorm(q);
+  q = DIR_ALIAS[q.toLowerCase()] || q;
+  return DIRS.indexOf(q) >= 0 ? q : null;
+}
+function findLoc(q) {
+  q = mudNorm(q);
+  if (!q) return null;
+  const ks = Object.keys(LOCS);
+  return ks.find(function (k) { return LOCS[k].name === q || k === q; }) ||
+    ks.find(function (k) { return q.indexOf(LOCS[k].name) >= 0 || (q.length >= 2 && LOCS[k].name.indexOf(q) >= 0); }) || null;
+}
+function findItem(q) {
+  q = mudNorm(q);
+  if (!q) return null;
+  return (ITEMS[S.walk.at] || []).find(function (i) { return i[0] === q || q.indexOf(i[0]) >= 0 || i[0].indexOf(q) >= 0; }) || null;
+}
+function itemText(i) { return typeof i[1] === 'function' ? i[1]() : i[1]; }
+function actorNames(a) {
+  const n = [a.n, a.t];
+  if (a.kind === 'conc') n.push(a.p.name);
+  if (a.kind === 'jia') n.push('阿家', '婆母', S.jia.name);
+  if (a.kind === 'lord') n.push('郎君', '夫君', S.lord.name, S.lord.zi);
+  if (a.kind === 'kid') n.push(a.k.title);
+  if (a.kind === 'npc') n.push(a.npc.name, a.npc.t);
+  return n.filter(Boolean);
+}
+function findActor(q, list) {
+  q = mudNorm(q);
+  if (!q) return null;
+  return list.find(function (a) { return actorNames(a).some(function (n) { return n === q; }); }) ||
+    list.find(function (a) { return actorNames(a).some(function (n) { return n.indexOf(q) >= 0 || q.indexOf(n) >= 0; }); }) || null;
+}
+function mudParse(v) {
+  const low = v.toLowerCase();
+  for (let i = 0; i < VERB_LIST.length; i++) {
+    const a = VERB_LIST[i][0];
+    if (low.indexOf(a) !== 0) continue;
+    const rest = v.slice(a.length);
+    if (/^[a-z?]+$/.test(a) && rest && !/^\s/.test(rest)) continue;
+    return { c: VERB_LIST[i][1], q: rest.trim() };
+  }
+  return { c: '', q: v };
+}
+function mudExitsHtml() {
+  const w = S.walk;
+  return '<span class="text-ink-400">出口：</span>' + G[w.at].map(function (e) {
+    return mudLink('去 ' + LOCS[e[0]].name, dirOf(w.at, e[0]) + '·' + LOCS[e[0]].name) + '<span class="text-[12px] text-ink-400">（' + cn(e[1]) + '时）</span>';
+  }).join('　');
+}
+function mudActsHtml(acts) {
+  if (!acts.length) return '<span class="text-ink-400">可行之事：</span>此处无事可做，可与人叙话，或往别处去。';
+  return '<span class="text-ink-400">可行之事：</span>' + (S.walk.ye ? '<span class="text-[12px] text-dai">（今旬夜事已定：' + nightName(S.walk.ye) + '）</span>' : '') + '<br>' + acts.map(function (o, i) {
+    return mudLink('做 ' + (i + 1), (i + 1) + '．' + o.n) + ' <span class="text-[12px] text-ink-400">' + (o.cost ? '耗' + cn(o.cost) + '时辰' : '不耗时') + ' · ' + o.fx + (o.why ? ' · <span class="text-zhu">' + o.why + '</span>' : '') + '</span>';
+  }).join('<br>');
+}
+function mudLook() {
+  scan();
+  const w = S.walk, L = LOCS[w.at], ph = phase(), hs = here(w.at);
+  const scene = w.left ? ['晨光熹微，廊下仆婢正洒扫。', '日影正中，院中一片蝉声。', '暮色四合，各院次第掌灯。', '夜漏渐深，更鼓自坊间传来。'][ph] : '本旬十二时辰已尽。';
+  let h = '<p class="font-kai text-[20px] text-ink leading-tight">【' + L.name + '】<span class="ml-1 font-song text-[12px] text-ink-400">' + L.sub + ' · ' + dateStr(S) + ' · ' + (w.left ? shiNow() + '时（' + PH[ph] + '）· 余' + cn(w.left) + '时辰' : '时辰已尽') + '</span></p>' +
+    '<p class="indent-[2em] text-ink-600">' + L.desc + scene + '</p>' +
+    '<p>' + mudExitsHtml() + '</p>' +
+    '<p><span class="text-ink-400">此间：</span>' + (hs.length ? hs.map(function (a) {
+      return (a.w.sleep ? '<b>' + a.n + '</b>' : mudLink('叙话 ' + a.n, '<b>' + a.n + '</b>')) + '<span class="text-[12px] text-ink-400">（' + a.t + '）</span>' + a.w.doing;
+    }).join('；') : '四下无人，唯闻风过廊檐。') + '</p>';
+  const its = ITEMS[w.at] || [];
+  if (its.length) h += '<p><span class="text-ink-400">物件：</span>' + its.map(function (i) { return mudLink('看 ' + i[0], i[0]); }).join('、') + '</p>';
+  h += '<p>' + mudActsHtml(actsHere()) + '</p>';
+  if (S.pending) {
+    const m = metaOf(S.pending);
+    if (m && m.loc === w.at) h += '<p class="text-zhu">' + m.who + '正在此候你发落。输入「宅事」或' + mudLink('宅事', '点此') + '处置「' + m.name + '」。</p>';
+    else if (m && LOCS[m.loc]) h += '<p class="text-zhu">宅事「' + m.name + '」待决于' + LOCS[m.loc].name + '。' + mudLink('去 ' + LOCS[m.loc].name, '前往') + '</p>';
+  }
+  if (S.ended) h += '<p class="text-jin">' + meName(S) + '一生已尽。<a href="chronicle.html" class="underline">往纪事观终章</a></p>';
+  mudOut('room', h);
+}
+function mudGo(q) {
+  const w = S.walk, d = mudDir(q);
+  if (d) {
+    const ex = G[w.at].filter(function (e) { return dirOf(w.at, e[0]) === d; });
+    if (!ex.length) { mudOut('warn', '往' + d + '无路可走。'); mudOut('ev', mudExitsHtml()); return; }
+    if (ex.length > 1) { mudOut('warn', '往' + d + '有' + cn(ex.length) + '条路：' + ex.map(function (e) { return mudLink('去 ' + LOCS[e[0]].name, LOCS[e[0]].name); }).join('、') + '，请指明去处。'); return; }
+    moveTo(ex[0][0]);
+    return;
+  }
+  const id = findLoc(q);
+  if (!id) { mudOut('warn', '府中与近处并无「' + mudEsc(q) + '」这个去处。'); return; }
+  if (id === w.at) { mudOut('warn', '你已在' + LOCS[id].name + '。'); return; }
+  moveTo(id);
+}
+function mudKids() {
+  const list = S.kids.filter(function (k) { return k.alive !== false; });
+  let h = '<b>膝下儿女</b><br>';
+  if (S.me.preg) h += '<span class="text-zhu">女君有娠' + cn(S.me.preg) + '旬，六旬而产；是男是女，听天由命。</span><br>';
+  S.people.forEach(function (p) { if (p.status !== 'gone' && p.preg) h += '<span class="text-zhu">' + p.call + '有娠' + cn(p.preg) + '旬。</span><br>'; });
+  if (!list.length) h += '膝下尚空。郎君宿于何处、谁人先有娠、生男生女，皆看天意。';
+  h += list.map(function (k) {
+    const own = k.raise === 'me' && k.age < 18 && !k.away;
+    const way = WAYS[k.way] || WAYS.li;
+    return (k.away ? '〔已出嫁〕' : '') + '<b>' + k.name + '</b>（' + k.title + '，' + k.age + '岁，' + k.trait + '）经' + k.jing + ' 谈' + k.tan + ' 书' + k.shu + ' 仪' + k.yi + ' · 亲近' + k.bond +
+      (k.age < 18 ? ' · 教养：' + way.n + (k.raise === 'me' ? '（女君亲养）' : '（' + momName(k.raise) + '所养）') : '') +
+      (own ? ' · 改为 ' + Object.keys(WAYS).filter(function (x) { return x !== k.way; }).map(function (x) { return mudLink('教养 ' + k.name + ' ' + WAYS[x].n, WAYS[x].n); }).join(' ') : '') +
+      (k.career ? ' · ' + k.career : '') + (k.spouse ? ' · 配' + k.spouse : '');
+  }).join('<br>');
+  if (teachable().length) h += '<br><span class="text-ink-400">亲教：晨昼时往' + mudLink('去 家塾', '家塾') + '可亲自课读（耗三时辰）。承嗣之望见右栏「子嗣养成」。</span>';
+  mudOut('ev', h);
+}
+function mudTeach(q) {
+  const ks = homeKids().filter(function (k) { return k.age < 18; });
+  if (!ks.length) { mudOut('warn', '膝下尚无待教养的儿女。'); return; }
+  const k = ks.find(function (x) { return q.indexOf(x.name) >= 0; }) || (ks.length === 1 ? ks[0] : null);
+  if (!k) { mudOut('warn', '教养谁？' + ks.map(function (x) { return mudLink('教养 ' + x.name, x.name); }).join('、')); return; }
+  if (k.raise !== 'me') { mudOut('warn', k.name + '由' + momName(k.raise) + '教养，其教养之道非女君所能左右；可于晨昼往家塾以礼法代课。'); return; }
+  const rest = q.replace(k.name, '');
+  const wk = Object.keys(WAYS).find(function (x) { return rest.indexOf(WAYS[x].n) >= 0 || rest.indexOf(WAYS[x].n.charAt(0)) >= 0; });
+  if (!wk) { mudOut('ev', k.name + '眼下的教养之道为「' + (WAYS[k.way] || WAYS.li).n + '」。可改为：' + Object.keys(WAYS).map(function (x) { return mudLink('教养 ' + k.name + ' ' + WAYS[x].n, WAYS[x].n) + '<span class="text-[12px] text-ink-400">（' + WAYS[x].d + '）</span>'; }).join('　')); return; }
+  setWay(k.id, wk);
+  mudOut('sys', '你定下' + k.name + '的教养之道为「' + WAYS[wk].n + '」：' + WAYS[wk].d + '。');
+}
+const MUD_CMD = {
+  look: function (q) {
+    if (!q) { mudLook(); return; }
+    scan();
+    const at = S.walk.at;
+    const a = findActor(q, here(at));
+    if (a) { mudOut('ev', '<b>' + a.n + '</b>（' + a.t + '）此刻' + a.w.doing + '。<span class="text-ink-600">' + persona(a) + '</span>' + (a.w.sleep ? '' : ' ' + mudLink('叙话 ' + a.n, '上前叙话'))); return; }
+    const it = findItem(q);
+    if (it) { mudOut('ev', '<b>' + it[0] + '</b>：' + itemText(it)); return; }
+    const id = mudDir(q) ? null : findLoc(q);
+    if (id) {
+      const L = LOCS[id], ns = here(id).map(function (x) { return x.n; });
+      mudOut('ev', '远望<b>' + L.name + '</b>（' + L.sub + '）：' + L.desc + (ns.length ? '此刻那里有' + ns.join('、') + '。' : '此刻那里似无人迹。') + (L.block ? '（' + L.block + '）' : (id !== at ? ' ' + mudLink('去 ' + L.name, '移步前往') : '')));
+      return;
+    }
+    mudOut('warn', '此处不见「' + mudEsc(q) + '」。');
+  },
+  exits: function () { mudOut('ev', mudExitsHtml()); },
+  go: function (q) { if (!q) { mudOut('ev', mudExitsHtml()); return; } mudGo(q); },
+  who: function () {
+    scan();
+    const hs = here(S.walk.at);
+    mudOut('ev', hs.length ? '此间人物：<br>' + hs.map(function (a) {
+      return '<b>' + a.n + '</b>（' + a.t + '）' + a.w.doing + '<span class="text-[12px] text-ink-400">' + relHint(a) + '</span> ' + (a.w.sleep ? '<span class="text-[12px] text-ink-400">已安寝</span>' : mudLink('叙话 ' + a.n, '叙话'));
+    }).join('<br>') : '此间四下无人。可用「寻 某人」打听去处。');
+  },
+  where: function (q) {
+    if (!q) { mudOut('warn', '寻谁？如「寻 郎君」「寻 桃叶」。'); return; }
+    scan();
+    const a = findActor(q, ALL);
+    if (!a) {
+      const b = findActor(q, actors());
+      mudOut('warn', b ? b.n + '此刻不知去向，或已歇下。' : '府中并无「' + mudEsc(q) + '」此人。');
+      return;
+    }
+    const L = LOCS[a.w.at], r = route(S.walk.at).d[a.w.at];
+    mudOut('ev', '打听得：<b>' + a.n + '</b>此刻在' + L.name + '，' + a.w.doing + '。' + (a.w.at === S.walk.at ? '就在你眼前。' : (L.block ? '那里' + L.block + '。' : mudLink('去 ' + L.name, '前往（' + cn(r) + '时辰）'))));
+  },
+  talk: function (q) {
+    scan();
+    const hs = here(S.walk.at);
+    if (!q) {
+      const ok = hs.filter(function (a) { return !a.w.sleep; });
+      if (ok.length === 1) q = ok[0].n;
+      else { mudOut('warn', ok.length ? '与谁叙话？' + ok.map(function (a) { return mudLink('叙话 ' + a.n, a.n); }).join('、') : '此间无人可叙话。'); return; }
+    }
+    const a = findActor(q, hs);
+    if (!a) {
+      const b = findActor(q, ALL);
+      mudOut('warn', b ? b.n + '不在此处。' + mudLink('寻 ' + b.n, '打听其去处') : '此间并无「' + mudEsc(q) + '」。');
+      return;
+    }
+    if (a.w.sleep) { mudOut('warn', a.n + '已安寝，不便惊扰。'); return; }
+    if (S.ended) { mudOut('warn', '一生已尽。'); return; }
+    if (S.walk.left < 1) { mudOut('warn', '时辰已尽，无暇叙话。'); return; }
+    openTalk(a.key, true);
+  },
+  act: function (q) {
+    const acts = actsHere();
+    if (!q) { mudOut('ev', mudActsHtml(acts)); return; }
+    let o = null;
+    if (/^\d+$/.test(q)) o = acts[parseInt(q, 10) - 1];
+    else {
+      const n = mudNorm(q);
+      o = acts.find(function (x) { return mudNorm(x.n) === n; }) || acts.find(function (x) { return x.n.indexOf(n) >= 0 || n.indexOf(mudNorm(x.n)) >= 0; });
+    }
+    if (!o) { mudOut('warn', '此处不能「' + mudEsc(q) + '」。'); mudOut('ev', mudActsHtml(acts)); return; }
+    if (o.why) { mudOut('warn', o.n + '：' + o.why + '。'); return; }
+    if (o.id === 'ev') { MUD_CMD.event(); return; }
+    mudOut('sys', '你决定' + o.n + (o.cost ? '（耗' + cn(o.cost) + '时辰）' : '') + '。');
+    doAct(o.id);
+  },
+  stat: function () {
+    const w = S.walk, m = S.me, ev = S.pending ? metaOf(S.pending) : null;
+    mudOut('ev', '<b>' + meName(S) + ' · 女君</b>　小字' + (m.xiao || '') + '，' + (m.age || 23) + '岁，' + dateStr(S) + '<br>' +
+      '威望 ' + m.wei + '　贤名 ' + m.xian + '　郎君之宠 ' + m.chong + '　阿家之意 ' + m.jia + '　私库 ' + m.zi + '缗<br>' +
+      '身在' + LOCS[w.at].name + '，' + (w.left ? '今' + shiNow() + '时，余' + cn(w.left) + '时辰' : '时辰已尽') + '；夜事：' + nightName(w.ye) +
+      (m.preg ? '；有娠' + cn(m.preg) + '旬' : '') + (ev ? '；<span class="text-zhu">宅事「' + ev.name + '」待决于' + pendPlace() + '</span>' : '') +
+      (S.asks.length ? '；家事待决' + S.asks.length + '桩（<a href="chronicle.html" class="underline text-dai">纪事</a>）' : '') + '。');
+  },
+  time: function () {
+    const u = usedShi(), w = S.walk;
+    mudOut('ev', '<b>' + dateStr(S) + '</b>　' + SHI.map(function (s, i) {
+      return i < u ? '<span class="text-ink-400 line-through">' + s + '</span>' : (i === u && w.left ? '<b class="text-zhu">〔' + s + '〕</b>' : s);
+    }).join(' ') + '<br><span class="text-[12px] text-ink-400">余' + cn(w.left) + '时辰。卯辰巳为晨、午未申为昼、酉戌亥为暮、子丑寅为夜；院内相邻一时辰，曲廊二时辰，出府二三时辰，叙话一时辰。</span>');
+  },
+  kids: function () { mudKids(); },
+  teach: function (q) { mudTeach(q); },
+  rank: function () {
+    const ps = S.people.filter(function (p) { return p.status !== 'gone'; }).sort(function (a, b) { return b.rank - a.rank; });
+    mudOut('ev', '<b>后宅位次</b>（女君' + meName(S) + '主中馈）<br>' + (ps.length ? ps.map(function (p) {
+      return RANKS[p.rank] + ' · <b>' + p.call + '</b>（' + p.name + '）居' + (LOCS[p.home] ? LOCS[p.home].name : '府中') + '，宠' + p.chong + ' 怨' + p.yuan + (p.status === 'yuan' ? ' · <span class="text-zhu">心怀怨望</span>' : '') + (p.preg ? ' · 有娠' + cn(p.preg) + '旬' : '') + ' ' + mudLink('寻 ' + p.call, '寻其所在');
+    }).join('<br>') : '后宅无人。') + '<br><a href="roster.html" class="underline text-dai">位份册</a> · <a href="promote.html" class="underline text-dai">月终议位</a>');
+  },
+  chron: function () {
+    const c = (S.chron || []).slice(0, 8);
+    mudOut('ev', '<b>家族纪事 · 近录</b><br>' + (c.length ? c.map(function (x) { return '<span class="text-zhu">' + x.t + (x.tag ? '〔' + x.tag + '〕' : '') + '</span> ' + x.x; }).join('<br>') : '尚无纪事。') +
+      (S.asks.length ? '<br><span class="text-zhu">家事待决' + S.asks.length + '桩。</span>' : '') + '<br><a href="chronicle.html" class="underline text-dai">展阅全卷纪事 · 子孙谱</a>');
+  },
+  event: function () {
+    if (!S.pending) { mudOut('sys', '宅中暂安，并无宅事待决。'); return; }
+    const m = metaOf(S.pending);
+    if (!m || m.loc === S.walk.at) {
+      mudOut('sys', (m ? m.who + '正在此候你发落，' : '') + '转入宅事……');
+      saveGame(S);
+      setTimeout(function () { location.href = 'event.html'; }, 400);
+      return;
+    }
+    mudOut('warn', '宅事「' + m.name + '」待决于' + pendPlace() + '（' + m.who + '），须亲往处置。' + (LOCS[m.loc] ? mudLink('去 ' + LOCS[m.loc].name, '前往') : ''));
+  },
+  night: function () {
+    mudOut('ev', '今旬夜事：' + nightName(S.walk.ye) + '。' + (S.walk.ye ? '' : '<span class="text-[12px] text-ink-400">暮夜时分可在正寝「遣婢请郎君 / 灯下陪儿女 / 闭门焚香」，或在书斋劝郎君往某处；郎君宿于何处，终由他自己定。</span>'));
+  },
+  rest: function () {
+    if (S.ended) { mudOut('warn', '一生已尽。'); return; }
+    if (!S.pending) mudOut('sys', S.walk.left ? '你吩咐掩门早歇，余下' + cn(S.walk.left) + '个时辰不再出行。' : '夜深，结旬。');
+    endXun();
+  },
+  skip: function (q) {
+    if (S.ended) { mudOut('warn', '一生已尽。'); return; }
+    if (S.pending) { mudOut('warn', '宅事未决，不能闲度：须先往' + pendPlace() + '处置。'); return; }
+    const n = q.indexOf('年') >= 0 ? 36 : 9;
+    mudOut('sys', '你按惯常日子闲度' + (n === 36 ? '一年' : '一季') + '，遇家事待决即停。');
+    skipTime(n);
+  },
+  promo: function () {
+    mudOut('sys', S.promoReady ? '月终议位之期已至，转入晋升页……' : '尚非月终，先往晋升页看看诸院位次……');
+    saveGame(S);
+    setTimeout(function () { location.href = 'promote.html'; }, 400);
+  },
+  map: function () { setView('map'); },
+  clear: function () {
+    S.mud = [];
+    document.getElementById('mudLog').innerHTML = '';
+    mudLook();
+  },
+  help: function () {
+    mudOut('ev', '<b>墨书指令</b><span class="text-[12px] text-ink-400">（指令与对象间可空格，亦可连写，如「去北堂」；带下划线的字句可直接点选）</span><br>' +
+      '<b>看</b> / l —— 观看此间；<b>看 某人 / 某物 / 某地</b> —— 细看或远望<br>' +
+      '<b>去 地名 / 方位</b>（东西南北、东北…或 n s e w）—— 移步，远处自动择近路；<b>出口</b> —— 列出出口<br>' +
+      '<b>谁</b> —— 此间人物；<b>寻 某人</b> —— 打听其此刻去处；<b>时辰</b> —— 本旬十二时辰<br>' +
+      '<b>叙话 某人</b> —— 当面叙话（耗一时辰，可用墨灵 AI）；叙话中直接输入言语，<b>告退</b> 结束<br>' +
+      '<b>事</b> —— 此处可行之事；<b>做 序号 / 事名</b>，或直接输入序号 —— 行事（耗时辰）<br>' +
+      '<b>宅事</b> —— 查看 / 处置待决宅事；<b>夜事</b> —— 今旬夜事<br>' +
+      '<b>状态</b> —— 女君身况；<b>子嗣</b> —— 儿女；<b>教养 儿名 严教/慈养/任其天性/礼法立身</b><br>' +
+      '<b>位份</b> —— 后宅位次；<b>议位</b> —— 月终议位；<b>纪事</b> —— 家族纪事<br>' +
+      '<b>结旬</b> / 歇 —— 早歇入下一旬；<b>闲度 季</b> / <b>闲度 年</b> —— 按惯常日子度日<br>' +
+      '<b>舆图</b> —— 切换地图；<b>清屏</b>；↑ ↓ 翻检旧指令');
+  }
+};
+function mudBare(v) {
+  if (/^\d+$/.test(v)) { MUD_CMD.act(v); return; }
+  if (mudDir(v)) { mudGo(v); return; }
+  if (Object.keys(LOCS).some(function (k) { return LOCS[k].name === mudNorm(v); })) { mudGo(v); return; }
+  scan();
+  if (findActor(v, here(S.walk.at)) || findItem(v)) { MUD_CMD.look(v); return; }
+  if (findLoc(v)) { mudGo(v); return; }
+  const n = mudNorm(v);
+  if (n.length >= 2 && actsHere().some(function (x) { return x.n.indexOf(n) >= 0; })) { MUD_CMD.act(v); return; }
+  mudOut('warn', '「' + mudEsc(v) + '」不明所以。输入「帮助」可查看指令。');
+}
+function mudTalkSync() {
+  const cur = T;
+  if (!cur) return;
+  while (cur.printed < cur.lines.length) {
+    const l = cur.lines[cur.printed++];
+    const t = mudEsc(l.t).replace(/\n/g, '<br>');
+    if (l.r === 'me') mudOut('me', '你说：「' + t + '」');
+    else if (l.r === 'sys') mudOut('warn', t);
+    else mudOut('npc', '<b class="font-song text-[13px] text-dai">' + cur.a.n + (l.mode ? '<span class="text-[11px] text-ink-400"> · ' + (l.mode === 'ai' ? '墨灵 AI' : '模拟') + '</span>' : '') + '</b>：' + t + (l.d ? ' <span class="font-song text-[12px] ' + (l.d > 0 ? 'text-dai' : 'text-zhu') + '">〔心意' + (l.d > 0 ? '+' : '') + l.d + '〕</span>' : ''));
+  }
+  renderMud();
+}
+function mudTalkInput(v) {
+  if (/^(告退|退下|退|辞别|bye|quit|q)$/i.test(v)) {
+    mudOut('cmd', '› ' + mudEsc(v));
+    mudOut('sys', '你向' + T.a.n + '颔首告退。');
+    closeTalk();
+    return;
+  }
+  if (T.busy) { mudOut('warn', '（' + T.a.n + '尚在思量，稍候。）'); return; }
+  if (T.n >= T.max) { mudOut('warn', '此番叙话将尽，请输入「告退」。'); return; }
+  talkSay(v);
+}
+function mudExec(raw) {
+  const v = String(raw || '').trim();
+  if (!v) return;
+  if (T && T.inline) { mudTalkInput(v); return; }
+  if (T) return;
+  mudOut('cmd', '› ' + mudEsc(v));
+  const p = mudParse(v);
+  const fn = MUD_CMD[p.c];
+  if (fn) fn(p.q);
+  else mudBare(v);
+  saveGame(S);
+  renderMud();
+}
+function mudRun(c) {
+  mudExec(c);
+  const inp = document.getElementById('mudIn');
+  if (inp && VIEW === 'mud') inp.focus();
+}
+function mudSubmit(e) {
+  e.preventDefault();
+  const inp = document.getElementById('mudIn');
+  const v = inp.value.trim();
+  inp.value = '';
+  if (!v) return false;
+  MUD_HIST.push(v);
+  if (MUD_HIST.length > 40) MUD_HIST.shift();
+  mudHi = MUD_HIST.length;
+  mudExec(v);
+  return false;
+}
+function renderMud() {
+  const pr = document.getElementById('mudPrompt'), qk = document.getElementById('mudQuick'), inp = document.getElementById('mudIn');
+  if (!pr || !qk) return;
+  const w = S.walk;
+  let btns = [];
+  if (T && T.inline) {
+    pr.textContent = '对' + T.a.n + '言' + (T.busy ? '（思量中）' : '') + ' ›';
+    inp.placeholder = '直接输入言语；输入「告退」结束（尚可言 ' + (T.max - T.n) + ' 句）';
+    btns = quickOf(T.a).map(function (q) { return [q, q, 2]; }).concat([['告退', '告退', 1]]);
+  } else {
+    scan();
+    pr.textContent = '【' + LOCS[w.at].name + ' · ' + (w.left ? shiNow() + '时' : '旬尽') + ' · 余' + cn(w.left) + '】›';
+    inp.placeholder = '输入指令，如：看 · 去 北堂 · 叙话 桃叶 · 做 1 · 帮助';
+    btns.push(['看', '看', 0]);
+    G[w.at].forEach(function (e) { btns.push(['去 ' + LOCS[e[0]].name, dirOf(w.at, e[0]) + '·' + LOCS[e[0]].name, 0]); });
+    here(w.at).forEach(function (a) { if (!a.w.sleep) btns.push(['叙话 ' + a.n, '叙话·' + a.n, 2]); });
+    actsHere().forEach(function (o, i) { if (!o.why) btns.push(['做 ' + (i + 1), o.n, 3]); });
+    if (S.pending) btns.push(['宅事', '宅事', 1]);
+    btns.push(['状态', '状态', 0], ['子嗣', '子嗣', 0], ['位份', '位份', 0], ['纪事', '纪事', 0]);
+    if (!S.ended) btns.push(['结旬', w.left ? '早歇·结旬' : '结旬', 1]);
+    btns.push(['帮助', '帮助', 0]);
+  }
+  const cls = ['border-ink/25 text-ink-600 hover:border-zhu hover:text-zhu', 'bg-zhu text-paper-light border-zhu', 'bg-dai/10 text-dai border-dai/30 hover:border-dai', 'bg-jin/10 text-jin border-jin/40 hover:border-jin'];
+  qk.innerHTML = btns.map(function (b) {
+    return '<button type="button" data-c="' + mudEsc(b[0]) + '" onclick="mudRun(this.dataset.c)" class="px-2 py-[3px] rounded-[2px] border text-[12px] ' + cls[b[2]] + '">' + mudEsc(b[1]) + '</button>';
+  }).join('');
+}
+function setView(v) {
+  VIEW = v === 'map' ? 'map' : 'mud';
+  try { localStorage.setItem(VIEW_KEY, VIEW); } catch (e) {}
+  const on = VIEW === 'mud', m = document.getElementById('mud');
+  document.getElementById('map').classList.toggle('hidden', on);
+  m.classList.toggle('hidden', !on);
+  m.classList.toggle('flex', on);
+  document.getElementById('viewTitle').textContent = on ? '府中墨书 · 踩点' : '府中舆图 · 踩点';
+  document.getElementById('viewHint').textContent = on ? '输入指令或点选字句，行走府中。' : '点地名或出口即移步；人各有作息。';
+  ['mud', 'map'].forEach(function (k) { document.getElementById('vw-' + k).className = VW_CLS + (k === VIEW ? ' bg-ink text-paper-light' : ' hover:bg-ink/10'); });
+  if (on) { const b = document.getElementById('mudLog'); b.scrollTop = b.scrollHeight; }
+}
+function mudInit() {
+  const box = document.getElementById('mudLog');
+  box.innerHTML = (S.mud || []).map(mudLine).join('');
+  if (!S.mud || !S.mud.length) mudOut('sys', '【墨书】此卷以文字行走' + CLAN_MIN[S.house][1] + CLAN_MIN[S.house][0] + '氏府中：看景、移步、寻人、叙话、行事，皆可输入指令，亦可点选带下划线的字句或下方快捷指令。输入「帮助」查看全部指令。');
+  mudOut('sys', '—— ' + dateStr(S) + ' · 展卷 ——');
+  mudLook();
+  document.getElementById('mudIn').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowUp' && MUD_HIST.length) { mudHi = Math.max(0, mudHi - 1); this.value = MUD_HIST[mudHi]; e.preventDefault(); }
+    else if (e.key === 'ArrowDown' && MUD_HIST.length) { mudHi = Math.min(MUD_HIST.length, mudHi + 1); this.value = MUD_HIST[mudHi] || ''; e.preventDefault(); }
+  });
+  setView(VIEW);
+  renderMud();
+}
+
+renderAll();
+mudInit();
+saveGame(S);
+</script>
+</body>
+</html>
